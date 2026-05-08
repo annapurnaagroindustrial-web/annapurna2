@@ -26,11 +26,11 @@ const AdminProducts = () => {
   const { toast } = useToast();
 
   const [form, setForm] = useState({
-    name: "", category: "", image: "", description: "", features: "", inStock: true,
+    name: "", category: "", images: [] as string[], description: "", features: "", inStock: true,
   });
 
   const resetForm = () => {
-    setForm({ name: "", category: "", image: "", description: "", features: "", inStock: true });
+    setForm({ name: "", category: "", images: [], description: "", features: "", inStock: true });
     setEditingProduct(null);
   };
 
@@ -39,7 +39,9 @@ const AdminProducts = () => {
     setForm({
       name: product.name,
       category: product.category,
-      image: product.image,
+      images: product.images && product.images.length > 0
+        ? product.images
+        : [product.image, ...(product.image2 ? [product.image2] : [])],
       description: product.description,
       features: product.features.join(", "),
       inStock: product.inStock,
@@ -48,7 +50,7 @@ const AdminProducts = () => {
   };
 
   const handleSave = async () => {
-    if (!form.name || !form.category || !form.image) {
+    if (!form.name || !form.category || form.images.length === 0) {
       toast({ title: "Please fill all required fields", variant: "destructive" });
       return;
     }
@@ -57,7 +59,9 @@ const AdminProducts = () => {
       const productData = {
         name: form.name,
         category: form.category,
-        image: form.image,
+        image: form.images[0],
+        image2: form.images[1],
+        images: form.images,
         description: form.description,
         features: form.features.split(",").map((f) => f.trim()).filter(Boolean),
         inStock: form.inStock,
@@ -154,8 +158,14 @@ const AdminProducts = () => {
                 </Select>
               </div>
               <div>
-                <Label>Product Image *</Label>
-                <ImageUpload value={form.image} onChange={(url) => setForm({ ...form, image: url })} />
+                <Label>Product Images *</Label>
+                <ImageUpload
+                  values={form.images}
+                  onChange={(urls) => setForm({ ...form, images: urls })}
+                  maxImages={6}
+                  maxSizeKB={80}
+                  label="Upload Product Images"
+                />
               </div>
               <div>
                 <Label>Description</Label>

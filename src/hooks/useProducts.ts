@@ -18,14 +18,19 @@ const fetchProducts = async (): Promise<Product[]> => {
     if (snap.empty) return staticProducts;
     return snap.docs.map((doc) => {
       const d = doc.data();
+      const images = Array.isArray(d.images) ? d.images.filter(Boolean) : [];
+      const fallbackImages = [d.image, d.image2].filter(Boolean);
+      const allImages = (images.length > 0 ? images : fallbackImages) as string[];
+
       return {
         id: doc.id,
         name: d.name || "",
         price: d.price,
         priceMax: d.priceMax,
         category: d.category || "",
-        image: d.image || "",
-        image2: d.image2,
+        image: allImages[0] || "",
+        image2: allImages[1],
+        images: allImages,
         description: d.description || "",
         features: d.features || [],
         inStock: d.inStock ?? true,

@@ -25,7 +25,10 @@ const ProductDetail = () => {
     );
   }
 
-  const images = [product.image, ...(product.image2 ? [product.image2] : [])];
+  const images =
+    product.images && product.images.length > 0
+      ? product.images
+      : [product.image, ...(product.image2 ? [product.image2] : [])];
   const relatedProducts = products.filter((p) => p.category === product.category && p.id !== product.id).slice(0, 4);
 
   const whatsappUrl = `https://wa.me/919052488499?text=${encodeURIComponent(`Hi! I'm interested in *${product.name}* (Category: ${product.category}).\n\nFeatures: ${product.features.join(', ')}\n\nPlease share pricing and availability details.`)}`;

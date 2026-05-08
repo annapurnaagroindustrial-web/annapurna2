@@ -3,9 +3,11 @@ import { Upload, X, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 interface ImageUploadProps {
-  value: string;
-  onChange: (url: string) => void;
+  values: string[];
+  onChange: (urls: string[]) => void;
   label?: string;
+  maxImages?: number;
+  maxSizeKB?: number;
 }
 
 const compressImage = (file: File, maxSizeKB = 15): Promise<string> => {
@@ -64,19 +66,33 @@ const compressImage = (file: File, maxSizeKB = 15): Promise<string> => {
   });
 };
 
-const ImageUpload = ({ value, onChange, label = "Upload Image" }: ImageUploadProps) => {
+const ImageUpload = ({
+  values,
+  onChange,
+  label = "Upload Images",
+  maxImages = 6,
+  maxSizeKB = 80,
+}: ImageUploadProps) => {
   const [loading, setLoading] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const handleFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+    const files = Array.from(e.target.files || []);
+    if (files.length === 0) return;
+
+    const availableSlots = Math.max(maxImages - values.length, 0);
+    const filesToProcess = files.slice(0, availableSlots);
+    if (filesToProcess.length === 0) {
+      if (inputRef.current) inputRef.current.value = "";
+      return;
+    }
+
     setLoading(true);
     try {
-      const compressed = await compressImage(file, 15);
-      const sizeKB = ((compressed.length * 3) / 4 / 1024).toFixed(1);
-      console.log(`Compressed to ${sizeKB}KB`);
-      onChange(compressed);
+      const compressedImages = await Promise.all(
+        filesToProcess.map((file) => compressImage(file, maxSizeKB))
+      );
+      onChange([...values, ...compressedImages]);
     } catch {
       console.error("Image compression failed");
     } finally {
@@ -90,46 +106,56 @@ const ImageUpload = ({ value, onChange, label = "Upload Image" }: ImageUploadPro
       <input
         ref={inputRef}
         type="file"
+        multiple
         accept="image/*"
         onChange={handleFile}
         className="hidden"
       />
-      {value ? (
-        <div className="relative w-full aspect-video rounded-lg overflow-hidden border border-border bg-muted">
-          <img src={value} alt="Preview" className="w-full h-full object-contain" />
-          <button
-            onClick={() => onChange("")}
-            className="absolute top-2 right-2 p-1 bg-destructive text-destructive-foreground rounded-full hover:opacity-80"
-          >
-            <X className="h-4 w-4" />
-          </button>
+      <button
+        type="button"
+        onClick={() => inputRef.current?.click()}
+        disabled={loading || values.length >= maxImages}
+        className="w-full flex flex-col items-center justify-center gap-2 py-8 border-2 border-dashed border-border rounded-lg hover:border-primary/50 hover:bg-muted/50 transition-colors text-muted-foreground disabled:opacity-60"
+      >
+        {loading ? (
+          <Loader2 className="h-8 w-8 animate-spin" />
+        ) : (
+          <Upload className="h-8 w-8" />
+        )}
+        <span className="text-sm font-medium">{loading ? "Compressing..." : label}</span>
+        <span className="text-xs">Auto-compressed to ~{maxSizeKB}KB each</span>
+      </button>
+
+      {values.length > 0 && (
+        <div className="grid grid-cols-2 gap-3">
+          {values.map((url, idx) => (
+            <div
+              key={`${url.slice(0, 32)}-${idx}`}
+              className="relative w-full aspect-video rounded-lg overflow-hidden border border-border bg-muted"
+            >
+              <img src={url} alt={`Preview ${idx + 1}`} className="w-full h-full object-contain" />
+              <button
+                onClick={() => onChange(values.filter((_, i) => i !== idx))}
+                className="absolute top-2 right-2 p-1 bg-destructive text-destructive-foreground rounded-full hover:opacity-80"
+                type="button"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+          ))}
         </div>
-      ) : (
-        <button
-          type="button"
-          onClick={() => inputRef.current?.click()}
-          disabled={loading}
-          className="w-full flex flex-col items-center justify-center gap-2 py-8 border-2 border-dashed border-border rounded-lg hover:border-primary/50 hover:bg-muted/50 transition-colors text-muted-foreground"
-        >
-          {loading ? (
-            <Loader2 className="h-8 w-8 animate-spin" />
-          ) : (
-            <Upload className="h-8 w-8" />
-          )}
-          <span className="text-sm font-medium">{loading ? "Compressing..." : label}</span>
-          <span className="text-xs">Auto-compressed to ~15KB</span>
-        </button>
       )}
-      {value && (
+
+      {values.length > 0 && (
         <Button
           type="button"
           variant="outline"
           size="sm"
           onClick={() => inputRef.current?.click()}
-          disabled={loading}
+          disabled={loading || values.length >= maxImages}
           className="w-full"
         >
-          {loading ? "Compressing..." : "Change Image"}
+          {loading ? "Compressing..." : values.length >= maxImages ? `Limit reached (${maxImages})` : "Add More Images"}
         </Button>
       )}
     </div>

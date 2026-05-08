@@ -6,6 +6,7 @@ export interface Product {
   category: string;
   image: string;
   image2?: string;
+  images?: string[];
   description: string;
   features: string[];
   inStock: boolean;
