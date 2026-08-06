@@ -30,4 +30,32 @@
     <image:image><image:loc>https://annapurnaagroindustries.com/images/categories/weeder.webp</image:loc><image:title>Power Weeder</image:title></image:image>
     <image:image><image:loc>https://annapurnaagroindustries.com/images/categories/wheels.webp</image:loc><image:title>Agricultural Tractor Wheels</image:title></image:image>
   </url>
+  <url>
+    <loc>https://annapurnaagroindustries.com/blog</loc>
+    <image:image>
+      <image:loc>https://annapurnaagroindustries.com/images/blog/ensuring-quality-freshness-farm-equipment.webp</image:loc>
+      <image:title>Ensuring Quality and Freshness in Farm Equipment</image:title>
+      <image:caption>Annapurna Agro quality inspection of durable agricultural machinery for Indian farmers.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://annapurnaagroindustries.com/images/blog/best-choice-indian-farmers-agro-equipment.webp</image:loc>
+      <image:title>Best Agricultural Equipment Choice for Indian Farmers</image:title>
+      <image:caption>An Indian farmer choosing dependable tractor-mounted agricultural equipment.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://annapurnaagroindustries.com/images/blog/quality-farming-tools-higher-productivity.webp</image:loc>
+      <image:title>Quality Farming Tools for Higher Productivity</image:title>
+      <image:caption>High-quality tillage equipment supporting efficient cultivation and improved crop productivity.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://annapurnaagroindustries.com/images/blog/top-five-farm-equipment-indian-farmers.webp</image:loc>
+      <image:title>Top Five Farm Equipment for Indian Farmers</image:title>
+      <image:caption>Essential tractor, rotavator, seed drill, sprayer and cultivator equipment for Indian farms.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://annapurnaagroindustries.com/images/blog/modern-equipment-revolutionizing-indian-agriculture.webp</image:loc>
+      <image:title>Modern Equipment Revolutionizing Indian Agriculture</image:title>
+      <image:caption>Modern seed drilling equipment helping Indian farmers improve field productivity.</image:caption>
+    </image:image>
+  </url>
 </urlset>

@@ -76,7 +76,7 @@ const Shop = () => {
     <main className="min-h-screen">
       {/* Farmer-focused shop hero */}
       <section
-        className="relative overflow-hidden bg-primary py-12 text-primary-foreground md:py-16"
+        className="relative hidden overflow-hidden bg-primary py-12 text-primary-foreground md:block md:py-16"
         style={{
           backgroundImage: "url('https://annapurnaagroindustries.com/wp-content/uploads/2025/04/6-8.jpg')",
           backgroundSize: "cover",
@@ -185,7 +185,7 @@ const Shop = () => {
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+              <div className="shop-products-grid grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-3">
                 {filteredProducts.map((product, i) => (
                   <ProductCard key={product.id} product={product} index={i} />
                 ))}

@@ -5,17 +5,19 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
-import { Leaf } from "lucide-react";
+import { Leaf, LockKeyhole } from "lucide-react";
 import { motion } from "framer-motion";
 
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const { login, loginWithGoogle } = useAuth();
+  const { login, loginAsAdmin, loginWithGoogle } = useAuth();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const redirectTo = searchParams.get("redirect") || "/account";
+  const requestedRedirect = searchParams.get("redirect");
+  const adminMode = searchParams.get("mode") === "admin" || requestedRedirect?.startsWith("/admin");
+  const redirectTo = adminMode ? "/admin" : requestedRedirect?.startsWith("/account") ? requestedRedirect : "/account";
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -25,12 +27,15 @@ const Login = () => {
     }
     setIsLoading(true);
     try {
-      await login(email, password);
-      toast.success("Welcome back!");
+      if (adminMode) await loginAsAdmin(email, password);
+      else await login(email, password);
+      toast.success(adminMode ? "Admin access verified" : "Welcome back!");
       navigate(redirectTo);
     } catch (error: any) {
       const msg =
-        error?.code === "auth/invalid-credential"
+        error?.code === "auth/not-admin"
+          ? "This Firebase account is not authorized as an administrator."
+          : error?.code === "auth/invalid-credential"
           ? "Invalid email or password"
           : error?.code === "auth/too-many-requests"
           ? "Too many attempts. Please try again later."
@@ -72,16 +77,16 @@ const Login = () => {
           {/* Icon */}
           <div className="flex flex-col items-center mb-6">
             <div className="w-14 h-14 rounded-full bg-primary flex items-center justify-center mb-4">
-              <Leaf className="w-7 h-7 text-primary-foreground" />
+              {adminMode ? <LockKeyhole className="w-7 h-7 text-primary-foreground" /> : <Leaf className="w-7 h-7 text-primary-foreground" />}
             </div>
-            <h1 className="text-xl font-bold text-foreground">Welcome Back</h1>
+            <h1 className="text-xl font-bold text-foreground">{adminMode ? "Admin Login" : "Welcome Back"}</h1>
             <p className="text-sm text-muted-foreground mt-1">
-              Sign in to your Annapurna Agro account
+              {adminMode ? "Use your authorized Firebase administrator account" : "Sign in to your Annapurna Agro account"}
             </p>
           </div>
 
           {/* Google Sign In */}
-          <Button
+          {!adminMode && <Button
             type="button"
             variant="outline"
             className="w-full mb-4 gap-2"
@@ -94,26 +99,26 @@ const Login = () => {
               <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
             </svg>
             Continue with Google
-          </Button>
+          </Button>}
 
           {/* Divider */}
-          <div className="relative my-5">
+          {!adminMode && <div className="relative my-5">
             <div className="absolute inset-0 flex items-center">
               <div className="w-full border-t border-border" />
             </div>
             <div className="relative flex justify-center text-xs">
               <span className="bg-card px-3 text-muted-foreground">or</span>
             </div>
-          </div>
+          </div>}
 
           {/* Email/Password Form */}
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email">{adminMode ? "Admin Login ID" : "Email"}</Label>
               <Input
                 id="email"
                 type="email"
-                placeholder="Enter your email"
+                placeholder={adminMode ? "Enter admin email" : "Enter your email"}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
@@ -139,7 +144,7 @@ const Login = () => {
                   Signing in...
                 </span>
               ) : (
-                "Sign In"
+                adminMode ? "Secure Admin Login" : "Sign In"
               )}
             </Button>
           </form>
@@ -152,12 +157,12 @@ const Login = () => {
           </div>
 
           {/* Sign Up link */}
-          <p className="text-sm text-muted-foreground text-center mt-5">
+          {!adminMode && <p className="text-sm text-muted-foreground text-center mt-5">
             Don't have an account?{" "}
             <Link to="/signup" className="text-primary font-medium hover:underline">
               Sign Up
             </Link>
-          </p>
+          </p>}
         </div>
       </motion.div>
     </div>

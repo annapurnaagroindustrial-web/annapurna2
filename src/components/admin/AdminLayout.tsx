@@ -29,11 +29,8 @@ const navItems = [
   { label: "Settings", icon: Settings, path: "/admin/settings" },
 ];
 
-const isLocalAdminBypass =
-  import.meta.env.DEV && ["localhost", "127.0.0.1", "::1"].includes(window.location.hostname);
-
 const AdminLayout = () => {
-  const { user, loading, logout } = useAuth();
+  const { user, isAdmin, loading, logout } = useAuth();
   const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
@@ -42,7 +39,7 @@ const AdminLayout = () => {
     navigate("/login");
   };
 
-  if (loading && !isLocalAdminBypass) {
+  if (loading) {
     return (
       <main className="min-h-screen flex items-center justify-center bg-background">
         <div className="w-8 h-8 border-4 border-primary/30 border-t-primary rounded-full animate-spin" />
@@ -50,8 +47,8 @@ const AdminLayout = () => {
     );
   }
 
-  if (!user && !isLocalAdminBypass) {
-    return <Navigate to="/login?redirect=/admin" replace />;
+  if (!user || !isAdmin) {
+    return <Navigate to="/login?redirect=/admin&mode=admin" replace />;
   }
 
   return (
@@ -105,18 +102,16 @@ const AdminLayout = () => {
 
         <div className="p-3 border-t border-border">
           <div className="px-3 py-2 text-xs text-muted-foreground truncate">
-            {isLocalAdminBypass ? "Local development admin" : user?.displayName || user?.email}
+            {user?.displayName || user?.email}
           </div>
-          {!isLocalAdminBypass && (
-            <Button
-              variant="ghost"
-              className="w-full justify-start gap-3 text-sm text-muted-foreground hover:text-destructive"
-              onClick={handleLogout}
-            >
-              <LogOut className="h-4 w-4" />
-              Logout
-            </Button>
-          )}
+          <Button
+            variant="ghost"
+            className="w-full justify-start gap-3 text-sm text-muted-foreground hover:text-destructive"
+            onClick={handleLogout}
+          >
+            <LogOut className="h-4 w-4" />
+            Logout
+          </Button>
         </div>
       </aside>
 

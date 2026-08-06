@@ -8,7 +8,7 @@ const blogPosts = [
     id: "ensuring-quality-and-freshness",
     title: "Ensuring Quality and Freshness: The Annapurna Agro Industries Approach",
     excerpt: "At Annapurna Agro Industries, we understand that quality and freshness are crucial not only in agriculture but also in the tools and equipment that farmers rely on. High-quality, reliable tools are essential for ensuring that farming operations run smoothly.",
-    image: "https://annapurnaagroindustries.com/wp-content/uploads/2025/04/ChatGPT-Image-Apr-21-2025-03_38_37-PM.png",
+    image: "/images/blog/ensuring-quality-freshness-farm-equipment.webp",
     date: "April 21, 2025",
     categories: ["Agriculture", "Annapurna Agro Industries"],
   },
@@ -16,7 +16,7 @@ const blogPosts = [
     id: "best-choice-for-farmers",
     title: "Why Annapurna Agro Industries is the Best Choice for Farmers?",
     excerpt: "In today's competitive farming industry, choosing the right agricultural equipment plays a vital role in improving productivity and efficiency. Annapurna Agro Industries stands out as the leading brand trusted by farmers nationwide.",
-    image: "https://annapurnaagroindustries.com/wp-content/uploads/2025/03/A-vibrant-agricultural-scene.webp",
+    image: "/images/blog/best-choice-indian-farmers-agro-equipment.webp",
     date: "March 14, 2025",
     categories: ["Agriculture", "Farm Equipment", "Modern Equipment"],
   },
@@ -24,7 +24,7 @@ const blogPosts = [
     id: "quality-farming-tools-productivity",
     title: "Why Quality Farming Tools are Important for Higher Productivity",
     excerpt: "In today's fast-paced agricultural industry, using high-quality farming tools is not a luxury but a necessity. Farmers who aim for higher crop yield and better productivity must understand the importance of investing in advanced and durable agricultural equipment.",
-    image: "https://annapurnaagroindustries.com/wp-content/uploads/2025/03/farming_tools_productivity_1792x1024.png",
+    image: "/images/blog/quality-farming-tools-higher-productivity.webp",
     date: "March 13, 2025",
     categories: ["Agriculture", "Farm Equipment"],
   },
@@ -32,7 +32,7 @@ const blogPosts = [
     id: "top-5-farm-equipment",
     title: "Top 5 Must-Have Farm Equipment for Every Indian Farmer",
     excerpt: "In today's modern era, agriculture is not just about hard work but also about smart work. With the right farming equipment, farmers can increase productivity, reduce effort, and get better crop yield.",
-    image: "https://annapurnaagroindustries.com/wp-content/uploads/2025/03/ChatGPT-Image-Apr-21-2025-02_41_04-PM.png",
+    image: "/images/blog/top-five-farm-equipment-indian-farmers.webp",
     date: "March 13, 2025",
     categories: ["Agriculture", "Farm Equipment"],
   },
@@ -40,7 +40,7 @@ const blogPosts = [
     id: "revolutionizing-indian-agriculture",
     title: "Revolutionizing Indian Agriculture with Modern Equipment",
     excerpt: "India's agricultural landscape is evolving at a rapid pace, thanks to the integration of modern farming equipment. With the country's vast population depending on agriculture for sustenance and employment, adopting advanced tools and machinery has become essential.",
-    image: "https://annapurnaagroindustries.com/wp-content/uploads/2025/03/ChatGPT-Image-Apr-21-2025-02_45_00-PM.png",
+    image: "/images/blog/modern-equipment-revolutionizing-indian-agriculture.webp",
     date: "March 13, 2025",
     categories: ["Agriculture", "Modern Equipment"],
   },
@@ -80,7 +80,7 @@ const Blog = () => {
       <section
         className="relative text-primary-foreground py-16"
         style={{
-          backgroundImage: "url('https://annapurnaagroindustries.com/wp-content/uploads/2025/03/A-vibrant-agricultural-scene.webp')",
+          backgroundImage: "url('/images/blog/modern-equipment-revolutionizing-indian-agriculture.webp')",
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}
@@ -117,7 +117,8 @@ const Blog = () => {
                       alt={`${post.title} - Annapurna Agro farming guide`}
                       width="800"
                       height="450"
-                      loading="lazy"
+                      loading={i === 0 ? "eager" : "lazy"}
+                      fetchPriority={i === 0 ? "high" : "auto"}
                       decoding="async"
                       className={`w-full ${i === 0 ? "h-64 md:h-full" : "h-48"} object-cover hover:scale-105 transition-transform duration-300`}
                     />

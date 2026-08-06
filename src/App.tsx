@@ -15,6 +15,7 @@ import CartDrawer from "@/components/CartDrawer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import ScrollToTop from "@/components/ScrollToTop";
 import SEO from "@/components/SEO";
+import MobileAppNav from "@/components/MobileAppNav";
 
 const Index = lazy(() => import("./pages/Index"));
 const Shop = lazy(() => import("./pages/Shop"));
@@ -107,6 +108,7 @@ const App = () => (
                       <Route path="*" element={<NotFound />} />
                     </Routes>
                     <Footer />
+                    <MobileAppNav />
                     <WhatsAppButton />
                   </>
                 }

@@ -1103,3 +1103,198 @@
     }
   }
 }
+
+/* Premium footer and app-like mobile shell. */
+@layer components {
+  .site-footer {
+    @apply relative overflow-hidden bg-[#062d1b] text-white;
+  }
+
+  .site-footer__backdrop {
+    @apply absolute inset-0;
+    background-image: linear-gradient(110deg, rgba(5, 45, 27, 0.97), rgba(7, 60, 36, 0.94)), url('/images/themes/annapurna-agro-editorial-harvest-tractor-hero.webp');
+    background-position: center;
+    background-size: cover;
+  }
+
+  .site-footer__backdrop::after {
+    content: "";
+    @apply absolute inset-0 opacity-10;
+    background-image: radial-gradient(circle at 20% 15%, rgba(245, 184, 24, 0.35), transparent 32%);
+  }
+
+  .site-footer__cta {
+    @apply flex flex-col gap-5 rounded-xl border border-white/10 bg-white/[0.05] p-5 backdrop-blur-sm md:flex-row md:items-center md:justify-between md:p-7;
+  }
+
+  .site-footer__cta span { @apply text-[10px] font-semibold tracking-[0.14em] text-secondary; }
+  .site-footer__cta h2 { @apply mt-2 text-xl font-semibold tracking-tight md:text-2xl; }
+  .site-footer__cta p { @apply mt-2 text-sm text-white/65; }
+  .site-footer__cta > a { @apply inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-[#25d366] px-5 text-sm font-semibold text-white transition hover:bg-[#20bd5b]; }
+
+  .site-footer__trust {
+    @apply grid grid-cols-3 gap-px overflow-hidden border-x border-b border-white/10 bg-white/10;
+  }
+
+  .site-footer__trust > div { @apply flex min-h-[72px] items-center justify-center gap-2 bg-[#07331f]/75 px-2 py-3 text-center sm:text-left; }
+  .site-footer__trust svg { @apply h-5 w-5 shrink-0 text-secondary sm:h-6 sm:w-6; }
+  .site-footer__trust span { @apply flex flex-col; }
+  .site-footer__trust strong { @apply text-[10px] font-semibold leading-tight sm:text-xs; }
+  .site-footer__trust small { @apply mt-1 hidden text-[10px] text-white/55 sm:block; }
+
+  .site-footer__grid { @apply grid gap-8 py-10 md:grid-cols-2 lg:grid-cols-[1.25fr_.7fr_1fr_1.2fr] lg:gap-10 lg:py-14; }
+  .site-footer__grid h4 { @apply mb-4 text-xs font-semibold uppercase tracking-[0.1em] text-secondary; }
+  .site-footer__grid ul { @apply space-y-3 text-sm text-white/65; }
+  .site-footer__grid li { @apply flex items-center gap-2; }
+  .site-footer__grid li a { @apply flex w-full items-center justify-between transition hover:translate-x-1 hover:text-white; }
+  .site-footer__grid li a svg { @apply h-3 w-3 opacity-0 transition group-hover:opacity-100; }
+  .site-footer__dot { @apply h-1.5 w-1.5 rounded-full bg-secondary; }
+
+  .site-footer__logo { @apply flex items-center gap-3; }
+  .site-footer__logo > span { @apply flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-white p-1.5; }
+  .site-footer__logo img { @apply h-full w-full object-contain; }
+  .site-footer__logo h3 { @apply text-sm font-semibold leading-tight; }
+  .site-footer__logo p { @apply mt-1 text-[9px] font-medium uppercase tracking-wider text-secondary; }
+  .site-footer__brand > p { @apply mt-5 max-w-sm text-sm leading-6 text-white/65; }
+  .site-footer__contact { @apply min-w-0; }
+  .site-footer__contact > a, .site-footer__contact > div { @apply mb-2 flex min-w-0 items-start gap-3 border-b border-white/10 py-3 text-sm transition hover:text-white; }
+  .site-footer__contact svg { @apply mt-0.5 h-4 w-4 shrink-0 text-secondary; }
+  .site-footer__contact span { @apply min-w-0 break-words text-white/80; }
+  .site-footer__contact small { @apply mb-0.5 block text-[10px] uppercase tracking-wider text-white/45; }
+
+  .site-footer__mobile-menus { @apply space-y-2; }
+  .site-footer__mobile-menus details { @apply overflow-hidden rounded-lg border border-white/10; }
+  .site-footer__mobile-menus summary { @apply flex min-h-11 cursor-pointer list-none items-center justify-between px-4 text-sm font-medium [&::-webkit-details-marker]:hidden; }
+  .site-footer__mobile-menus summary svg { @apply h-4 w-4 transition group-open:rotate-180; }
+  .site-footer__mobile-menus details ul { @apply space-y-0 border-t border-white/10 px-4 py-2; }
+  .site-footer__mobile-menus details li, .site-footer__mobile-menus details a { @apply block py-2 text-sm; }
+
+  .site-footer__bottom { @apply relative z-10 border-t border-white/10 bg-black/15; }
+  .site-footer__bottom > div { @apply flex flex-col items-center justify-between gap-2 py-5 text-center text-[11px] text-white/50 md:flex-row md:text-left; }
+  .site-footer__bottom a { @apply font-bold text-secondary underline-offset-4 hover:underline; }
+
+  .mobile-app-nav { @apply fixed inset-x-3 bottom-2 z-[60] grid grid-cols-4 overflow-hidden rounded-xl border border-border/80 bg-background/95 p-1 shadow-lg backdrop-blur-xl md:hidden; padding-bottom: max(.25rem, env(safe-area-inset-bottom)); }
+  .mobile-app-nav a { @apply relative flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-lg text-[9px] font-medium text-muted-foreground transition active:scale-95; }
+  .mobile-app-nav a svg { @apply h-[18px] w-[18px]; }
+  .mobile-app-nav a.is-active { @apply bg-primary/10 font-semibold text-primary; }
+  .mobile-app-nav a:last-child { @apply text-[#128c4a]; }
+
+  @media (max-width: 767px) {
+    body { @apply bg-[#eef2ed]; }
+    #root { @apply mx-auto min-h-screen max-w-[520px] overflow-x-clip bg-background shadow-2xl; }
+    .site-header { position: sticky !important; top: 0; z-index: 70; }
+    .site-header__main { @apply bg-card/95 backdrop-blur-lg; }
+    .site-footer { @apply mb-[74px]; }
+    .site-footer__grid { @apply gap-6 py-8; }
+    .site-footer__contact { @apply order-2; }
+    .site-footer__mobile-menus { @apply order-3; }
+    .site-footer__bottom > div span:last-child { @apply block; }
+    a[aria-label="Chat on WhatsApp"] { @apply hidden; }
+
+    .shop-products-grid { @apply gap-2.5; }
+    .shop-products-grid .product-card { @apply rounded-lg; }
+    .shop-products-grid .product-card > div:first-child img { @apply p-1.5; }
+    .shop-products-grid .product-card > div:last-child { @apply space-y-1.5 p-2.5; }
+    .shop-products-grid .product-card > div:last-child > span:first-child { @apply hidden; }
+    .shop-products-grid .product-card h3 { @apply mt-0 text-[12px] leading-[1.25]; }
+    .shop-products-grid .product-card a[target="_blank"] { @apply min-h-9 gap-1 px-1 py-2 text-[9px] normal-case tracking-normal; }
+    .shop-products-grid .product-card a[target="_blank"] svg { @apply h-3 w-3; }
+  }
+}
+
+/* Theme 1 mobile hero keeps the message visible without hiding the tractor. */
+@layer components {
+  @media (max-width: 767px) {
+    :root[data-site-theme="editorial"] .home-hero {
+      @apply min-h-[500px];
+    }
+
+    :root[data-site-theme="editorial"] .home-hero__media {
+      @apply absolute inset-0 h-full;
+    }
+
+    :root[data-site-theme="editorial"] .home-hero__media img {
+      object-position: 66% center;
+    }
+
+    :root[data-site-theme="editorial"] .home-hero__overlay {
+      background: linear-gradient(180deg, rgba(2, 44, 23, 0.04) 22%, rgba(2, 35, 20, 0.5) 58%, rgba(2, 25, 15, 0.94) 100%);
+    }
+
+    :root[data-site-theme="editorial"] .home-hero__inner {
+      @apply min-h-[500px] items-end bg-transparent pb-6 pt-36;
+    }
+
+    :root[data-site-theme="editorial"] .home-hero__copy {
+      @apply rounded-xl border border-white/15 bg-black/55 p-4 text-white shadow-xl backdrop-blur-[2px];
+    }
+
+    :root[data-site-theme="editorial"] .home-hero__eyebrow {
+      @apply mb-2 text-[10px] font-bold text-secondary;
+    }
+
+    :root[data-site-theme="editorial"] .home-hero__copy h1 {
+      @apply max-w-[330px] text-[27px] leading-[1.05] text-white;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    :root[data-site-theme="editorial"] .home-hero__copy h1 strong,
+    :root[data-site-theme="editorial"] .home-hero__copy h1 span {
+      @apply text-white;
+    }
+
+    :root[data-site-theme="editorial"] .home-hero__description {
+      @apply mt-2 max-w-[350px] text-xs leading-[1.15rem] text-white;
+    }
+
+    :root[data-site-theme="editorial"] .home-hero__actions {
+      @apply mt-3;
+    }
+
+    :root[data-site-theme="editorial"] .home-hero__secondary {
+      @apply border-white/70 bg-white/10 text-white backdrop-blur-sm;
+    }
+  }
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    :root[data-site-theme="editorial"] .home-hero__inner {
+      @apply min-h-[560px] py-10;
+    }
+
+    :root[data-site-theme="editorial"] .home-hero__media img {
+      object-position: 63% center;
+    }
+
+    :root[data-site-theme="editorial"] .home-hero__overlay {
+      background: linear-gradient(90deg, rgba(246, 244, 237, 0.92) 0%, rgba(246, 244, 237, 0.76) 48%, rgba(246, 244, 237, 0.05) 76%);
+    }
+
+    :root[data-site-theme="editorial"] .home-hero__copy {
+      @apply max-w-[500px] rounded-2xl border border-white/70 bg-background/90 p-7 text-foreground shadow-2xl backdrop-blur-md;
+    }
+
+    :root[data-site-theme="editorial"] .home-hero__eyebrow {
+      @apply mb-3 text-xs text-primary;
+    }
+
+    :root[data-site-theme="editorial"] .home-hero__copy h1 {
+      @apply text-[40px] leading-[1.02];
+    }
+
+    :root[data-site-theme="editorial"] .home-hero__description {
+      @apply mt-4 max-w-[430px] text-sm leading-6 text-muted-foreground;
+    }
+
+    :root[data-site-theme="editorial"] .home-hero__proof {
+      @apply mt-5;
+    }
+
+    :root[data-site-theme="editorial"] .home-hero__proof span {
+      @apply gap-2 px-4 text-[11px];
+    }
+
+    :root[data-site-theme="editorial"] .home-hero__actions {
+      @apply mt-5;
+    }
+  }
+}
