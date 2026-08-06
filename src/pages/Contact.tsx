@@ -7,9 +7,17 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
+import { useLanguage } from "@/context/LanguageContext";
 
 const Contact = () => {
   const { toast } = useToast();
+  const { language, t } = useLanguage();
+  const text = {
+    en: { subtitle: "Get in touch with us", reach: "Reach out to us", address: "Address", call: "Call us at", hours: "Business hours", hoursValue: "Mon - Sat: 10:00 AM - 8:00 PM", chat: "Chat on WhatsApp", quick: "Quick response guaranteed", send: "Send us a message", name: "Name", namePlaceholder: "Your full name", mobile: "Mobile", message: "Your message", messagePlaceholder: "How can we help you?", submit: "Submit form", sending: "Sending...", sent: "Message sent!", reply: "We'll get back to you soon." },
+    te: { subtitle: "మాతో సంప్రదించండి", reach: "మమ్మల్ని సంప్రదించండి", address: "చిరునామా", call: "కాల్ చేయండి", hours: "పని సమయాలు", hoursValue: "సోమ - శని: ఉదయం 10 - రాత్రి 8", chat: "వాట్సాప్‌లో చాట్ చేయండి", quick: "త్వరిత స్పందన అందుబాటులో ఉంది", send: "మాకు సందేశం పంపండి", name: "పేరు", namePlaceholder: "మీ పూర్తి పేరు", mobile: "మొబైల్", message: "మీ సందేశం", messagePlaceholder: "మేము మీకు ఎలా సహాయం చేయగలం?", submit: "సమర్పించండి", sending: "పంపుతోంది...", sent: "సందేశం పంపబడింది!", reply: "త్వరలో మిమ్మల్ని సంప్రదిస్తాము." },
+    hi: { subtitle: "हमसे संपर्क करें", reach: "संपर्क विवरण", address: "पता", call: "हमें कॉल करें", hours: "कार्य समय", hoursValue: "सोम - शनि: सुबह 10 - रात 8", chat: "व्हाट्सऐप पर चैट करें", quick: "त्वरित उत्तर उपलब्ध", send: "हमें संदेश भेजें", name: "नाम", namePlaceholder: "आपका पूरा नाम", mobile: "मोबाइल", message: "आपका संदेश", messagePlaceholder: "हम आपकी कैसे सहायता कर सकते हैं?", submit: "फॉर्म भेजें", sending: "भेजा जा रहा है...", sent: "संदेश भेज दिया गया!", reply: "हम जल्द आपसे संपर्क करेंगे।" },
+    kn: { subtitle: "ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ", reach: "ಸಂಪರ್ಕ ವಿವರಗಳು", address: "ವಿಳಾಸ", call: "ನಮಗೆ ಕರೆ ಮಾಡಿ", hours: "ವ್ಯವಹಾರ ಸಮಯ", hoursValue: "ಸೋಮ - ಶನಿ: ಬೆಳಿಗ್ಗೆ 10 - ರಾತ್ರಿ 8", chat: "ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಚಾಟ್ ಮಾಡಿ", quick: "ತ್ವರಿತ ಪ್ರತಿಕ್ರಿಯೆ ಲಭ್ಯ", send: "ನಮಗೆ ಸಂದೇಶ ಕಳುಹಿಸಿ", name: "ಹೆಸರು", namePlaceholder: "ನಿಮ್ಮ ಪೂರ್ಣ ಹೆಸರು", mobile: "ಮೊಬೈಲ್", message: "ನಿಮ್ಮ ಸಂದೇಶ", messagePlaceholder: "ನಾವು ನಿಮಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡಬಹುದು?", submit: "ಫಾರ್ಮ್ ಸಲ್ಲಿಸಿ", sending: "ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ...", sent: "ಸಂದೇಶ ಕಳುಹಿಸಲಾಗಿದೆ!", reply: "ನಾವು ಶೀಘ್ರದಲ್ಲೇ ಸಂಪರ್ಕಿಸುತ್ತೇವೆ." },
+  }[language];
   const [form, setForm] = useState({ name: "", email: "", mobile: "", message: "" });
   const [loading, setLoading] = useState(false);
 
@@ -17,7 +25,7 @@ const Contact = () => {
     e.preventDefault();
     setLoading(true);
     setTimeout(() => {
-      toast({ title: "Message Sent!", description: "We'll get back to you soon." });
+      toast({ title: text.sent, description: text.reply });
       setForm({ name: "", email: "", mobile: "", message: "" });
       setLoading(false);
     }, 1000);
@@ -28,7 +36,7 @@ const Contact = () => {
       {/* Breadcrumb */}
       <div className="bg-card border-b border-border">
         <div className="container py-3 text-sm text-muted-foreground">
-          <Link to="/" className="hover:text-foreground">Home</Link> / <span className="text-foreground font-medium">Contact Us</span>
+          <Link to="/" className="hover:text-foreground">{t("nav.home")}</Link> / <span className="text-foreground font-medium">{t("nav.contact")}</span>
         </div>
       </div>
 
@@ -48,9 +56,9 @@ const Contact = () => {
             animate={{ opacity: 1, y: 0 }}
             className="text-3xl md:text-4xl font-bold mb-4"
           >
-            Contact Us
+            {t("nav.contact")}
           </motion.h1>
-          <p className="text-lg opacity-80">Get In Touch With Us</p>
+          <p className="text-lg opacity-80">{text.subtitle}</p>
         </div>
       </section>
 
@@ -59,12 +67,12 @@ const Contact = () => {
           <div className="grid md:grid-cols-2 gap-10 max-w-5xl mx-auto">
             {/* Contact Info */}
             <div className="space-y-6">
-              <h2 className="text-2xl font-bold text-foreground mb-6">Reach Out to Us</h2>
+              <h2 className="text-2xl font-bold text-foreground mb-6">{text.reach}</h2>
               {[
-                { icon: MapPin, title: "Address", value: "Kalwakurthy, Telangana", href: undefined },
-                { icon: Phone, title: "Call Us At", value: "+91-9052488499", href: "tel:+919052488499" },
+                { icon: MapPin, title: text.address, value: "Kalwakurthy, Telangana", href: undefined },
+                { icon: Phone, title: text.call, value: "+91-9885291682", href: "tel:+919885291682" },
                 { icon: Mail, title: "Email", value: "info@annapurnaagroindustries.com", href: "mailto:info@annapurnaagroindustries.com" },
-                { icon: Clock, title: "Business Hours", value: "Mon - Sat: 10:00 AM - 8:00 PM", href: undefined },
+                { icon: Clock, title: text.hours, value: text.hoursValue, href: undefined },
               ].map((item) => (
                 <motion.div
                   key={item.title}
@@ -87,7 +95,7 @@ const Contact = () => {
 
               {/* WhatsApp */}
               <a
-                href="https://wa.me/919052488499"
+                href="https://wa.me/919885291682"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-3 p-4 bg-green-500/10 border border-green-500/20 rounded-xl hover:bg-green-500/20 transition-colors"
@@ -96,22 +104,22 @@ const Contact = () => {
                   <WhatsAppIcon className="h-5 w-5 text-white" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-foreground">Chat on WhatsApp</h3>
-                  <p className="text-sm text-muted-foreground">Quick response guaranteed</p>
+                  <h3 className="font-semibold text-foreground">{text.chat}</h3>
+                  <p className="text-sm text-muted-foreground">{text.quick}</p>
                 </div>
               </a>
             </div>
 
             {/* Contact Form */}
             <div>
-              <h2 className="text-2xl font-bold text-foreground mb-6">Send us a Message</h2>
+              <h2 className="text-2xl font-bold text-foreground mb-6">{text.send}</h2>
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <label className="text-sm font-medium text-foreground mb-1 block">Name</label>
+                  <label className="text-sm font-medium text-foreground mb-1 block">{text.name}</label>
                   <Input
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    placeholder="Your full name"
+                    placeholder={text.namePlaceholder}
                     required
                   />
                 </div>
@@ -126,7 +134,7 @@ const Contact = () => {
                   />
                 </div>
                 <div>
-                  <label className="text-sm font-medium text-foreground mb-1 block">Mobile</label>
+                  <label className="text-sm font-medium text-foreground mb-1 block">{text.mobile}</label>
                   <Input
                     type="tel"
                     value={form.mobile}
@@ -136,18 +144,18 @@ const Contact = () => {
                   />
                 </div>
                 <div>
-                  <label className="text-sm font-medium text-foreground mb-1 block">Your Message</label>
+                  <label className="text-sm font-medium text-foreground mb-1 block">{text.message}</label>
                   <Textarea
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
-                    placeholder="How can we help you?"
+                    placeholder={text.messagePlaceholder}
                     rows={4}
                     required
                   />
                 </div>
                 <Button type="submit" className="w-full" disabled={loading}>
                   <Send className="h-4 w-4 mr-2" />
-                  {loading ? "Sending..." : "Submit Form"}
+                  {loading ? text.sending : text.submit}
                 </Button>
               </form>
             </div>

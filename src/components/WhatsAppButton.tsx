@@ -1,6 +1,6 @@
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 
-const WHATSAPP_NUMBER = "919052488499";
+const WHATSAPP_NUMBER = "919885291682";
 const WHATSAPP_MESSAGE = "Hi! I'm interested in your agricultural equipment. Can you help me?";
 
 const WhatsAppButton = () => {

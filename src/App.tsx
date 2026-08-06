@@ -2,56 +2,66 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { CartProvider } from "@/context/CartContext";
 import { AuthProvider } from "@/context/AuthContext";
+import { SiteThemeProvider } from "@/context/SiteThemeContext";
+import { LanguageProvider } from "@/context/LanguageContext";
+import LanguageWelcomeModal from "@/components/LanguageWelcomeModal";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CartDrawer from "@/components/CartDrawer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import ScrollToTop from "@/components/ScrollToTop";
-import Index from "./pages/Index";
-import Shop from "./pages/Shop";
-import ProductDetail from "./pages/ProductDetail";
-import Cart from "./pages/Cart";
-import About from "./pages/About";
-import Contact from "./pages/Contact";
-import Blog from "./pages/Blog";
-import NotFound from "./pages/NotFound";
-import Login from "./pages/Login";
-import Signup from "./pages/Signup";
-import ForgotPassword from "./pages/ForgotPassword";
+import SEO from "@/components/SEO";
+
+const Index = lazy(() => import("./pages/Index"));
+const Shop = lazy(() => import("./pages/Shop"));
+const ProductDetail = lazy(() => import("./pages/ProductDetail"));
+const About = lazy(() => import("./pages/About"));
+const Contact = lazy(() => import("./pages/Contact"));
+const Blog = lazy(() => import("./pages/Blog"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const Login = lazy(() => import("./pages/Login"));
+const Signup = lazy(() => import("./pages/Signup"));
+const ForgotPassword = lazy(() => import("./pages/ForgotPassword"));
 
 // Customer Account
-import CustomerLayout from "./components/customer/CustomerLayout";
-import AccountOrders from "./pages/account/AccountOrders";
-import AccountProfile from "./pages/account/AccountProfile";
-import AccountAddresses from "./pages/account/AccountAddresses";
-import AccountWishlist from "./pages/account/AccountWishlist";
+const CustomerLayout = lazy(() => import("./components/customer/CustomerLayout"));
+const AccountOrders = lazy(() => import("./pages/account/AccountOrders"));
+const AccountProfile = lazy(() => import("./pages/account/AccountProfile"));
+const AccountAddresses = lazy(() => import("./pages/account/AccountAddresses"));
+const AccountWishlist = lazy(() => import("./pages/account/AccountWishlist"));
 
 // Admin
-import AdminLayout from "./components/admin/AdminLayout";
-import AdminDashboard from "./pages/admin/AdminDashboard";
-import AdminProducts from "./pages/admin/AdminProducts";
-import AdminCategories from "./pages/admin/AdminCategories";
-import AdminInventory from "./pages/admin/AdminInventory";
-import AdminOrders from "./pages/admin/AdminOrders";
-import AdminCustomers from "./pages/admin/AdminCustomers";
-import AdminContent from "./pages/admin/AdminContent";
-import AdminReports from "./pages/admin/AdminReports";
-import AdminSettings from "./pages/admin/AdminSettings";
+const AdminLayout = lazy(() => import("./components/admin/AdminLayout"));
+const AdminDashboard = lazy(() => import("./pages/admin/AdminDashboard"));
+const AdminProducts = lazy(() => import("./pages/admin/AdminProducts"));
+const AdminCategories = lazy(() => import("./pages/admin/AdminCategories"));
+const AdminInventory = lazy(() => import("./pages/admin/AdminInventory"));
+const AdminOrders = lazy(() => import("./pages/admin/AdminOrders"));
+const AdminCustomers = lazy(() => import("./pages/admin/AdminCustomers"));
+const AdminContent = lazy(() => import("./pages/admin/AdminContent"));
+const AdminReports = lazy(() => import("./pages/admin/AdminReports"));
+const AdminSettings = lazy(() => import("./pages/admin/AdminSettings"));
 
 const queryClient = new QueryClient();
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
-      <AuthProvider>
-        <CartProvider>
+      <LanguageProvider>
+      <LanguageWelcomeModal />
+      <SiteThemeProvider>
+        <AuthProvider>
+          <CartProvider>
           <Toaster />
           <Sonner />
           <BrowserRouter>
             <ScrollToTop />
+            <SEO />
+            <Suspense fallback={<div className="min-h-screen bg-[#fffdf7]" aria-label="Loading page" />}>
             <Routes>
               {/* Admin routes - no header/footer */}
               <Route path="/admin" element={<AdminLayout />}>
@@ -72,12 +82,11 @@ const App = () => (
                 element={
                   <>
                     <Header />
-                    <CartDrawer />
                     <Routes>
                       <Route path="/" element={<Index />} />
                       <Route path="/shop" element={<Shop />} />
                       <Route path="/product/:id" element={<ProductDetail />} />
-                      <Route path="/cart" element={<Cart />} />
+                      <Route path="/cart" element={<Navigate to="/" replace />} />
                       <Route path="/about" element={<About />} />
                       <Route path="/contact" element={<Contact />} />
                       <Route path="/blog" element={<Blog />} />
@@ -103,9 +112,12 @@ const App = () => (
                 }
               />
             </Routes>
+            </Suspense>
           </BrowserRouter>
-        </CartProvider>
-      </AuthProvider>
+          </CartProvider>
+        </AuthProvider>
+      </SiteThemeProvider>
+      </LanguageProvider>
     </TooltipProvider>
   </QueryClientProvider>
 );

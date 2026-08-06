@@ -1,137 +1,133 @@
-import { useState, useEffect, useCallback, useRef } from "react";
 import { Link } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Shield, Truck, Award } from "lucide-react";
-
-const slides = [
-  {
-    tag: "Welcome to Annapurna Agro Industries",
-    title: "Innovating Agriculture for a",
-    highlight: "Better Tomorrow!",
-    cta: { label: "Shop Now", link: "/shop" },
-    bg: "/images/hero-slide-1.jpg",
-  },
-  {
-    tag: "Best Sellers",
-    title: "High Performance",
-    highlight: "Rotavators",
-    cta: { label: "View Rotavators", link: "/shop?category=Rotovators" },
-    bg: "/images/hero-slide-2.jpg",
-  },
-  {
-    tag: "New Arrival",
-    title: "Premium Quality",
-    highlight: "Ploughs & Tools",
-    cta: { label: "Shop Ploughs", link: "/shop?category=Ploughs" },
-    bg: "/images/hero-slide-3.jpg",
-  },
-];
+import { motion } from "framer-motion";
+import { ArrowRight, Award, Headphones, Shield, Truck, Landmark, Search } from "lucide-react";
+import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
+import { useSiteTheme } from "@/context/SiteThemeContext";
+import { useLanguage } from "@/context/LanguageContext";
 
 const trustBadges = [
-  { icon: Shield, text: "Govt. Subsidy Available" },
-  { icon: Truck, text: "Door Step Service" },
-  { icon: Award, text: "1 Year Warranty" },
-  { icon: Shield, text: "ISO Certified" },
+  { icon: Shield, title: "Government Subsidy", detail: "Approved assistance available" },
+  { icon: Truck, title: "Door Step Service", detail: "Reliable support at your farm" },
+  { icon: Award, title: "1 Year Warranty", detail: "Assured quality and peace of mind" },
+  { icon: Headphones, title: "Expert Guidance", detail: "Help choosing the right machine" },
 ];
 
+const themeContent = {
+  editorial: {
+    eyebrow: "Welcome to Annapurna Agro Industries",
+    titleLead: "Innovating Agriculture",
+    titleRest: "for a Better Tomorrow",
+    description: "Discover a wide range of premium farming and agriculture equipment built for performance, durability and higher productivity.",
+    image: "/images/themes/annapurna-agro-editorial-harvest-tractor-hero.webp",
+    primary: "Shop Equipment",
+  },
+  showroom: {
+    eyebrow: "High-performance agricultural machinery",
+    titleLead: "Built for",
+    titleRest: "Every Field",
+    description: "Powerful equipment designed for Indian farms, backed by expert service and dependable after-sales support.",
+    image: "/images/themes/annapurna-agro-premium-farm-equipment-showroom.webp",
+    primary: "Explore Equipment",
+  },
+  marketplace: {
+    eyebrow: "Trusted equipment. Expert guidance.",
+    titleLead: "The Right Equipment",
+    titleRest: "for Every Farm",
+    description: "Find practical, reliable machinery with personal guidance from people who understand the needs of farmers.",
+    image: "/images/themes/annapurna-agro-farm-machinery-marketplace.webp",
+    primary: "Find Your Equipment",
+  },
+};
+
 const HeroBanner = () => {
-  const [current, setCurrent] = useState(0);
-  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
-
-  const resetTimer = useCallback(() => {
-    if (timerRef.current) clearInterval(timerRef.current);
-    timerRef.current = setInterval(() => setCurrent((p) => (p + 1) % slides.length), 5000);
-  }, []);
-
-  useEffect(() => {
-    resetTimer();
-    return () => { if (timerRef.current) clearInterval(timerRef.current); };
-  }, [resetTimer]);
-
-  const goTo = (index: number) => { setCurrent(index); resetTimer(); };
-
-  const slide = slides[current];
+  const { theme } = useSiteTheme();
+  const { language, t } = useLanguage();
+  const content = themeContent[theme];
+  const localizedContent = language === "en" ? content : {
+    ...content,
+    eyebrow: t("hero.eyebrow"),
+    titleLead: t("hero.lead"),
+    titleRest: t("hero.rest"),
+    description: t("hero.description"),
+    primary: t("hero.shop"),
+  };
 
   return (
-    <section className="relative">
-      {/* Full-width background image hero */}
-      <div className="relative w-full overflow-hidden" style={{ minHeight: "500px" }}>
-        {/* Background images */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={current}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.6 }}
-            className="absolute inset-0"
-          >
-            <img
-              src={slide.bg}
-              alt={slide.highlight}
-              className="w-full h-full object-cover"
-            />
-            {/* Dark overlay for text readability */}
-            <div className="absolute inset-0 bg-black/50" />
-          </motion.div>
-        </AnimatePresence>
-
-        {/* Text content */}
-        <div className="relative z-10 flex items-center justify-start w-full h-full" style={{ minHeight: "500px" }}>
-          <div className="px-6 sm:px-10 md:px-16 lg:px-24 py-16 max-w-2xl">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={current}
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.5, delay: 0.1 }}
-              >
-                <p className="text-primary-foreground/80 text-sm md:text-base mb-3">
-                  {slide.tag}
-                </p>
-                <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-primary-foreground leading-tight mb-4">
-                  {slide.title}
-                  <br />
-                  <span className="text-secondary">{slide.highlight}</span>
-                </h1>
-                <Link
-                  to={slide.cta.link}
-                  className="inline-flex items-center gap-2 px-8 py-3 bg-secondary text-secondary-foreground font-bold rounded-sm hover:brightness-110 transition-all text-sm md:text-base shadow-lg"
-                >
-                  {slide.cta.label}
-                </Link>
-              </motion.div>
-            </AnimatePresence>
+    <section className="home-hero" data-theme-hero={theme}>
+      <div className="home-hero__media">
+        <img
+          src={localizedContent.image}
+          alt="Annapurna Agro tractor and agricultural equipment working in an Indian farm"
+          width="1920"
+          height="1080"
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
+        />
+        <div className="home-hero__overlay" />
+      </div>
+      <div className="container home-hero__inner">
+        <motion.div
+          key={theme}
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55 }}
+          className="home-hero__copy"
+        >
+          <p className="home-hero__eyebrow">{localizedContent.eyebrow}</p>
+          <h1><strong>{localizedContent.titleLead}</strong><span>{localizedContent.titleRest}</span></h1>
+          <p className="home-hero__description">{localizedContent.description}</p>
+          {theme === "editorial" && (
+            <div className="home-hero__proof">
+              <span><Landmark className="h-6 w-6" /> Government<br />Subsidy Available</span>
+              <span><Truck className="h-6 w-6" /> Door Step<br />Service</span>
+              <span><Shield className="h-6 w-6" /> 1 Year<br />Warranty</span>
+            </div>
+          )}
+          {theme === "marketplace" && (
+            <form className="home-hero__finder" action="/shop">
+              <Search className="h-5 w-5" />
+              <input name="search" placeholder="Find Your Equipment" aria-label="Find your equipment" />
+              <button type="submit">Shop Now</button>
+            </form>
+          )}
+          <div className="home-hero__actions">
+            <Link to="/shop" className="home-hero__primary">
+              {localizedContent.primary}<ArrowRight className="h-4 w-4" />
+            </Link>
+            <a
+              href="https://wa.me/919885291682?text=Hi!%20I%20need%20help%20choosing%20agricultural%20equipment."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="home-hero__secondary"
+            >
+              <WhatsAppIcon className="h-4 w-4" /> {t("hero.expert")}
+            </a>
           </div>
-        </div>
-
-        {/* Dots */}
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex gap-2">
-          {slides.map((_, i) => (
-            <button
-              key={i}
-              onClick={() => goTo(i)}
-              className={`h-2.5 rounded-full transition-all duration-300 ${
-                i === current ? "w-8 bg-secondary" : "w-2.5 bg-primary-foreground/40"
-              }`}
-              aria-label={`Go to slide ${i + 1}`}
-            />
-          ))}
-        </div>
+        </motion.div>
+        <div className="home-hero__dots" aria-hidden="true"><span /><span /><span /></div>
       </div>
 
-      {/* Trust badges */}
-      <div className="bg-card border-t border-border">
-        <div className="container py-3">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-            {trustBadges.map((item, i) => (
-              <div key={i} className="flex items-center gap-2 justify-center py-1">
-                <item.icon className="h-4 w-4 text-accent shrink-0" />
-                <span className="text-xs md:text-sm font-medium text-foreground">{item.text}</span>
+      {theme === "showroom" && (
+        <form className="home-showroom-search" action="/shop">
+          <strong><Search className="h-7 w-7" /> Search by product or category</strong>
+          <select name="category" aria-label="Select category"><option value="">Select Category</option><option>Sprayer</option><option>Rotovators</option><option>Ploughs</option></select>
+          <select name="type" aria-label="Select equipment type"><option value="">Select Equipment Type</option><option>Tractor Mounted</option><option>Self Propelled</option></select>
+          <button type="submit">Search Equipment</button>
+        </form>
+      )}
+
+      <div className="home-trust">
+        <div className="container home-trust__grid">
+          {trustBadges.map(({ icon: Icon, title, detail }) => (
+            <div key={title} className="home-trust__item">
+              <Icon className="h-5 w-5" />
+              <div>
+                <p>{title}</p>
+                <span>{detail}</span>
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

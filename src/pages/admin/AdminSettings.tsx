@@ -3,9 +3,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
+import { Check, Loader2, Palette } from "lucide-react";
+import { siteThemes, useSiteTheme, type SiteTheme } from "@/context/SiteThemeContext";
 
 const AdminSettings = () => {
   const { toast } = useToast();
+  const { theme, saving, setTheme } = useSiteTheme();
   const [company, setCompany] = useState({
     name: "Annapurna Agro Industries",
     email: "info@annapurnaagro.com",
@@ -22,6 +25,14 @@ const AdminSettings = () => {
 
   const handleSaveCompany = () => toast({ title: "Company info saved!" });
   const handleSaveSite = () => toast({ title: "Site settings saved!" });
+  const handleThemeChange = async (nextTheme: SiteTheme) => {
+    try {
+      await setTheme(nextTheme);
+      toast({ title: "Website theme updated", description: "The new design is now live for customers." });
+    } catch (error: any) {
+      toast({ title: "Could not update theme", description: error?.message, variant: "destructive" });
+    }
+  };
 
   return (
     <div className="space-y-6">
@@ -29,6 +40,50 @@ const AdminSettings = () => {
         <h1 className="text-2xl font-bold text-foreground">Settings</h1>
         <p className="text-sm text-muted-foreground">Configure your store</p>
       </div>
+
+      <section className="bg-card border border-border rounded-xl overflow-hidden">
+        <div className="flex items-start gap-3 border-b border-border p-5 md:p-6">
+          <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+            <Palette className="h-5 w-5" />
+          </span>
+          <div>
+            <h2 className="font-semibold text-foreground">Customer Website Theme</h2>
+            <p className="text-sm text-muted-foreground">Choose the design customers see across the website.</p>
+          </div>
+        </div>
+        <div className="grid gap-5 p-5 md:grid-cols-3 md:p-6">
+          {siteThemes.map((option) => {
+            const selected = theme === option.id;
+            return (
+              <button
+                key={option.id}
+                type="button"
+                onClick={() => handleThemeChange(option.id)}
+                disabled={saving}
+                className={`group overflow-hidden rounded-xl border-2 bg-background text-left transition-all hover:-translate-y-0.5 hover:shadow-lg disabled:cursor-wait disabled:opacity-70 ${
+                  selected ? "border-primary ring-2 ring-primary/15" : "border-border hover:border-primary/40"
+                }`}
+              >
+                <div className="relative aspect-[16/10] overflow-hidden bg-muted">
+                  <img src={option.preview} alt={`${option.name} theme preview`} className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]" />
+                  {selected && (
+                    <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg">
+                      {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />}
+                    </span>
+                  )}
+                </div>
+                <div className="p-4">
+                  <div className="flex items-center justify-between gap-3">
+                    <h3 className="font-semibold text-foreground">{option.name}</h3>
+                    {selected && <span className="text-xs font-semibold text-primary">Active</span>}
+                  </div>
+                  <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{option.description}</p>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </section>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Company Info */}

@@ -21,6 +21,9 @@ const statusColors: Record<string, string> = {
   Cancelled: "bg-red-100 text-red-700",
 };
 
+const isLocalAdminBypass =
+  import.meta.env.DEV && ["localhost", "127.0.0.1", "::1"].includes(window.location.hostname);
+
 interface Order {
   id: string;
   userName: string;
@@ -33,7 +36,7 @@ const AdminDashboard = () => {
   const { products, refetch } = useProducts();
   const [orders, setOrders] = useState<Order[]>([]);
   const [customerCount, setCustomerCount] = useState(0);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!isLocalAdminBypass);
   const [migrating, setMigrating] = useState(false);
   const { toast } = useToast();
 
@@ -51,6 +54,7 @@ const AdminDashboard = () => {
   };
 
   useEffect(() => {
+    if (isLocalAdminBypass) return;
     const fetchData = async () => {
       try {
         const { db } = await import("@/lib/firebase");
@@ -104,10 +108,12 @@ const AdminDashboard = () => {
           <h1 className="text-2xl font-bold text-foreground">Dashboard</h1>
           <p className="text-sm text-muted-foreground">Welcome back! Here's what's happening.</p>
         </div>
-        <Button onClick={handleMigrate} disabled={migrating} variant="outline">
-          {migrating ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Upload className="h-4 w-4 mr-2" />}
-          Upload Products to Database
-        </Button>
+        {!isLocalAdminBypass && (
+          <Button onClick={handleMigrate} disabled={migrating} variant="outline">
+            {migrating ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Upload className="h-4 w-4 mr-2" />}
+            Upload Products to Database
+          </Button>
+        )}
       </div>
 
       {/* Stats Grid */}

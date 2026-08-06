@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://annapurnaagroindustries.com/</loc>
+    <image:image>
+      <image:loc>https://annapurnaagroindustries.com/images/themes/annapurna-agro-editorial-harvest-tractor-hero.webp</image:loc>
+      <image:title>Annapurna Agro Editorial Harvest Tractor and Farm Equipment</image:title>
+      <image:caption>Agricultural tractor and farming equipment from Annapurna Agro Industries in India.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://annapurnaagroindustries.com/images/themes/annapurna-agro-premium-farm-equipment-showroom.webp</image:loc>
+      <image:title>Premium Agricultural Equipment Showroom</image:title>
+      <image:caption>Premium farm machinery and agricultural equipment supplied across India.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://annapurnaagroindustries.com/images/themes/annapurna-agro-farm-machinery-marketplace.webp</image:loc>
+      <image:title>Indian Farm Machinery Marketplace</image:title>
+      <image:caption>Sprayers, rotavators, ploughs and agricultural machinery for Indian farmers.</image:caption>
+    </image:image>
+    <image:image><image:loc>https://annapurnaagroindustries.com/images/categories/rotavators.webp</image:loc><image:title>Rotavators</image:title></image:image>
+    <image:image><image:loc>https://annapurnaagroindustries.com/images/categories/sprayers.webp</image:loc><image:title>Agricultural Sprayers</image:title></image:image>
+    <image:image><image:loc>https://annapurnaagroindustries.com/images/categories/ploughs.webp</image:loc><image:title>Agricultural Ploughs</image:title></image:image>
+    <image:image><image:loc>https://annapurnaagroindustries.com/images/categories/balers.webp</image:loc><image:title>Agricultural Balers</image:title></image:image>
+    <image:image><image:loc>https://annapurnaagroindustries.com/images/categories/chaff-cutters.webp</image:loc><image:title>Chaff Cutters</image:title></image:image>
+    <image:image><image:loc>https://annapurnaagroindustries.com/images/categories/seed-drills.webp</image:loc><image:title>Seed Drilling Equipment</image:title></image:image>
+    <image:image><image:loc>https://annapurnaagroindustries.com/images/categories/harvester-attachments.webp</image:loc><image:title>Harvester Attachments</image:title></image:image>
+    <image:image><image:loc>https://annapurnaagroindustries.com/images/categories/construction-equipment.webp</image:loc><image:title>Construction and Agricultural Equipment</image:title></image:image>
+    <image:image><image:loc>https://annapurnaagroindustries.com/images/categories/thresher.webp</image:loc><image:title>Multicrop Thresher</image:title></image:image>
+    <image:image><image:loc>https://annapurnaagroindustries.com/images/categories/weeder.webp</image:loc><image:title>Power Weeder</image:title></image:image>
+    <image:image><image:loc>https://annapurnaagroindustries.com/images/categories/wheels.webp</image:loc><image:title>Agricultural Tractor Wheels</image:title></image:image>
+  </url>
+</urlset>

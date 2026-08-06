@@ -11,8 +11,8 @@ const AdminContent = () => {
   const [aboutText, setAboutText] = useState("Annapurna Agro Industries is a leading provider of agricultural equipment and machinery. We are committed to empowering Indian farmers with world-class tools.");
   const [contactInfo, setContactInfo] = useState({ phone: "+91 98765 43210", email: "info@annapurnaagro.com", address: "Industrial Area, Hyderabad, Telangana" });
   const [banners, setBanners] = useState([
-    { id: "1", title: "Rabi Season Sale", subtitle: "Flat 30% off on Rotavators", image: "/images/hero-slide-1.jpg" },
-    { id: "2", title: "New Arrivals", subtitle: "Check out our latest equipment", image: "/images/hero-slide-2.jpg" },
+    { id: "1", title: "Rabi Season Sale", subtitle: "Flat 30% off on Rotavators", image: "/images/rabi-season-rotavator-offer-banner.jpg" },
+    { id: "2", title: "New Arrivals", subtitle: "Check out our latest equipment", image: "/images/new-farm-equipment-arrivals-banner.jpg" },
   ]);
 
   const handleSaveAbout = () => toast({ title: "About Us content saved!" });

@@ -4,6 +4,42 @@ import { Product, products as staticProducts, categories as staticCategories } f
 let cachedProducts: Product[] | null = null;
 let listeners: Array<(products: Product[]) => void> = [];
 
+const isLocalDevelopment =
+  import.meta.env.DEV && ["localhost", "127.0.0.1", "::1"].includes(window.location.hostname);
+const LOCAL_PRODUCT_OVERRIDES_KEY = "annapurna-local-product-overrides";
+
+type LocalProductOverride = Partial<Product> & { __deleted?: boolean };
+
+const readLocalOverrides = (): Record<string, LocalProductOverride> => {
+  if (!isLocalDevelopment) return {};
+  try {
+    const saved = localStorage.getItem(LOCAL_PRODUCT_OVERRIDES_KEY);
+    if (!saved) return {};
+    const parsed = JSON.parse(saved);
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch {
+    return {};
+  }
+};
+
+const applyLocalOverrides = (products: Product[]): Product[] => {
+  if (!isLocalDevelopment) return products;
+  const overrides = readLocalOverrides();
+  const existing = products
+    .filter((product) => !overrides[product.id]?.__deleted)
+    .map((product) => ({ ...product, ...overrides[product.id], id: product.id }));
+  const added = Object.entries(overrides)
+    .filter(([id, value]) => id.startsWith("local-") && !value.__deleted)
+    .map(([id, value]) => ({ ...value, id } as Product));
+  return [...existing, ...added];
+};
+
+const saveLocalOverride = (id: string, data: LocalProductOverride) => {
+  const overrides = readLocalOverrides();
+  overrides[id] = { ...overrides[id], ...data };
+  localStorage.setItem(LOCAL_PRODUCT_OVERRIDES_KEY, JSON.stringify(overrides));
+};
+
 const notify = (products: Product[]) => {
   cachedProducts = products;
   listeners.forEach((l) => l(products));
@@ -15,16 +51,21 @@ const fetchProducts = async (): Promise<Product[]> => {
     if (!db) throw new Error("No db");
     const { collection, getDocs, orderBy, query } = await import("firebase/firestore");
     const snap = await getDocs(query(collection(db, "products"), orderBy("name")));
-    if (snap.empty) return staticProducts;
-    return snap.docs.map((doc) => {
+    if (snap.empty) return applyLocalOverrides(staticProducts);
+    const fetchedProducts = snap.docs.filter((doc) => doc.id !== "_site_appearance" && doc.data().kind !== "siteAppearance").map((doc) => {
       const d = doc.data();
       const images = Array.isArray(d.images) ? d.images.filter(Boolean) : [];
       const fallbackImages = [d.image, d.image2].filter(Boolean);
       const allImages = (images.length > 0 ? images : fallbackImages) as string[];
 
+      const staticProd = staticProducts.find(
+        (sp) => sp.id === doc.id || sp.id === d.legacyId || sp.name === d.name
+      );
+
       return {
         id: doc.id,
         name: d.name || "",
+        slug: d.slug || staticProd?.slug || "",
         price: d.price,
         priceMax: d.priceMax,
         category: d.category || "",
@@ -36,11 +77,16 @@ const fetchProducts = async (): Promise<Product[]> => {
         inStock: d.inStock ?? true,
         rating: d.rating ?? 4.0,
         reviews: d.reviews ?? 0,
+        testimonials: Array.isArray(d.testimonials) ? d.testimonials : staticProd?.testimonials,
         badge: d.badge,
+        youtubeUrl: d.youtubeUrl || staticProd?.youtubeUrl || "",
+        videoAutoplay: d.videoAutoplay ?? staticProd?.videoAutoplay ?? false,
+        videoMuted: d.videoMuted ?? staticProd?.videoMuted ?? true,
       } as Product;
     });
+    return applyLocalOverrides(fetchedProducts);
   } catch {
-    return staticProducts;
+    return applyLocalOverrides(staticProducts);
   }
 };
 
@@ -85,6 +131,12 @@ export const useProducts = () => {
 };
 
 export const addProduct = async (product: Omit<Product, "id">): Promise<string> => {
+  if (isLocalDevelopment) {
+    const id = `local-${Date.now()}`;
+    saveLocalOverride(id, product);
+    notify(applyLocalOverrides(cachedProducts || staticProducts));
+    return id;
+  }
   const { db } = await import("@/lib/firebase");
   const { collection, addDoc } = await import("firebase/firestore");
   const ref = await addDoc(collection(db, "products"), product);
@@ -94,6 +146,11 @@ export const addProduct = async (product: Omit<Product, "id">): Promise<string> 
 };
 
 export const updateProduct = async (id: string, data: Partial<Product>): Promise<void> => {
+  if (isLocalDevelopment) {
+    saveLocalOverride(id, data);
+    notify(applyLocalOverrides(cachedProducts || staticProducts));
+    return;
+  }
   const { db } = await import("@/lib/firebase");
   const { doc, updateDoc } = await import("firebase/firestore");
   const { id: _, ...rest } = data;
@@ -103,6 +160,11 @@ export const updateProduct = async (id: string, data: Partial<Product>): Promise
 };
 
 export const deleteProduct = async (id: string): Promise<void> => {
+  if (isLocalDevelopment) {
+    saveLocalOverride(id, { __deleted: true });
+    notify(applyLocalOverrides(cachedProducts || staticProducts));
+    return;
+  }
   const { db } = await import("@/lib/firebase");
   const { doc, deleteDoc } = await import("firebase/firestore");
   await deleteDoc(doc(db, "products", id));

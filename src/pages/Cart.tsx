@@ -4,6 +4,7 @@ import { Trash2, Plus, Minus, ShoppingBag, ArrowLeft, MessageCircle } from "luci
 import { useCart } from "@/context/CartContext";
 import { useAuth } from "@/context/AuthContext";
 import { toast } from "sonner";
+import { slugify } from "@/lib/utils";
 
 const Cart = () => {
   const { items, removeFromCart, updateQuantity, totalPrice, totalItems, clearCart } = useCart();
@@ -62,7 +63,7 @@ const Cart = () => {
   };
 
   // WhatsApp order enquiry
-  const whatsappOrderUrl = `https://wa.me/919052488499?text=${encodeURIComponent(
+  const whatsappOrderUrl = `https://wa.me/919885291682?text=${encodeURIComponent(
     `Hi! I'd like to place an order for:\n\n${items.map((item) => `• ${item.product.name} (Qty: ${item.quantity})`).join("\n")}\n\nPlease share pricing and availability details.`
   )}`;
 
@@ -96,11 +97,11 @@ const Cart = () => {
           <div className="lg:col-span-2 space-y-4">
             {items.map((item) => (
               <div key={item.product.id} className="flex gap-4 bg-card rounded-lg border border-border p-4">
-                <Link to={`/product/${item.product.id}`}>
+                <Link to={`/product/${item.product.slug || slugify(item.product.name)}`}>
                   <img src={item.product.image} alt={item.product.name} className="w-28 h-28 object-cover rounded-md" />
                 </Link>
                 <div className="flex-1 min-w-0">
-                  <Link to={`/product/${item.product.id}`}>
+                  <Link to={`/product/${item.product.slug || slugify(item.product.name)}`}>
                     <h3 className="font-semibold text-foreground hover:text-primary transition-colors">{item.product.name}</h3>
                   </Link>
                   <p className="text-xs text-muted-foreground mt-1">{item.product.category}</p>
