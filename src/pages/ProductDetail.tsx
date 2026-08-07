@@ -1,299 +1,77 @@
 import { useState } from "react";
-import { useParams, Link } from "react-router-dom";
-import { Star, Shield, Truck, Phone, CheckCircle, ChevronLeft, ChevronRight, PlayCircle, Quote, MapPin } from "lucide-react";
+import { Link, useParams } from "react-router-dom";
+import { Check, ChevronLeft, ChevronRight, Expand, Globe2, Headphones, Info, PlayCircle, ShieldCheck, Star, Tractor, Truck, Users } from "lucide-react";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
-import { useProducts } from "@/hooks/useProducts";
 import ProductCard from "@/components/ProductCard";
-import { motion } from "framer-motion";
+import { useProducts } from "@/hooks/useProducts";
 import { slugify } from "@/lib/utils";
 import { getYouTubeEmbedUrl } from "@/lib/youtube";
-import { DEFAULT_TELUGU_TESTIMONIALS } from "@/data/testimonials";
 import { useLanguage } from "@/context/LanguageContext";
 
 const ProductDetail = () => {
   const { id } = useParams();
   const { products } = useProducts();
-  const { t, language } = useLanguage();
-  const product = products.find((p) => p.id === id || (p.slug && p.slug === id) || slugify(p.name) === id);
+  const { t } = useLanguage();
+  const [selected, setSelected] = useState(0);
+  const [zoomed, setZoomed] = useState(false);
+  const product = products.find((p) => p.id === id || p.slug === id || slugify(p.name) === id);
 
-  const [selectedImage, setSelectedImage] = useState(0);
+  if (!product) return <main className="grid min-h-[55vh] place-items-center"><div className="text-center"><h1 className="text-2xl font-bold">Product not found</h1><Link to="/shop" className="mt-3 inline-block text-primary underline">Back to shop</Link></div></main>;
 
-  if (!product) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-center">
-          <p className="text-xl font-bold text-foreground mb-4">Product not found</p>
-          <Link to="/shop" className="text-primary hover:underline">Back to Shop</Link>
+  const images = product.images?.length ? product.images : [product.image, ...(product.image2 ? [product.image2] : [])];
+  const embed = getYouTubeEmbedUrl(product.youtubeUrl);
+  const items = [...images.map(url => ({ type: "image" as const, url })), ...(embed ? [{ type: "video" as const, url: `${embed}?autoplay=${product.videoAutoplay ? 1 : 0}&mute=${product.videoMuted === false ? 0 : 1}&controls=1&playsinline=1&rel=0` }] : [])];
+  const current = items[selected] || items[0];
+  const related = products.filter(p => p.id !== product.id && p.category === product.category).slice(0, 4);
+  const fallbackRelated = products.filter(p => p.id !== product.id).slice(0, 4);
+  const relatedProducts = related.length >= 4 ? related : fallbackRelated;
+  const features = product.features?.slice(0, 4) || [];
+  const specs = [
+    ["Category", product.category], ["Model", product.name.split(" ").slice(-3).join(" ")],
+    ["Build", features[0] || "Heavy Duty"], ["Application", features[1] || "Agriculture"],
+    ["Operation", features[2] || "Tractor Compatible"], ["Grade", features[3] || "Professional"],
+    ["Availability", product.inStock ? "In Stock" : "On Request"], ["Support", "Pan India Service"],
+  ];
+  const whatsappUrl = `https://wa.me/919885291682?text=${encodeURIComponent(`Hello Annapurna Agro Industries! I am interested in ${product.name}. Please share price, subsidy, availability and delivery details.`)}`;
+  const go = (direction: number) => setSelected((selected + direction + items.length) % items.length);
+
+  return <main className="premium-product-detail bg-[#fbfaf6]">
+    <nav className="border-b border-[#e5e2da] bg-white" aria-label="Breadcrumb"><div className="container flex h-11 items-center gap-2 overflow-hidden whitespace-nowrap text-xs text-[#6e716f]"><Link to="/">Home</Link><span>/</span><Link to="/shop">Shop</Link><span>/</span><Link to={`/shop?category=${encodeURIComponent(product.category)}`}>{product.category}</Link><span>/</span><strong className="truncate font-semibold text-[#222]">{product.name}</strong></div></nav>
+
+    <section className="container grid gap-7 py-5 lg:grid-cols-[.88fr_1.12fr] lg:py-4">
+      <div className="product-gallery rounded-xl border border-[#ddd9d0] bg-white p-3 lg:p-4">
+        <div className="group relative flex aspect-[1.22/1] items-center justify-center overflow-hidden rounded-lg bg-white">
+          {current?.type === "video" ? <iframe src={current.url} title={`${product.name} product video`} className="h-full w-full border-0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowFullScreen /> : <button className="h-full w-full cursor-zoom-in" onClick={() => setZoomed(true)} aria-label="Zoom product image"><img src={current?.url} alt={`${product.name} by Annapurna Agro Industries`} className="h-full w-full object-contain p-3 lg:p-7" /></button>}
+          {items.length > 1 && <><button onClick={() => go(-1)} aria-label="Previous image" className="gallery-arrow left-1"><ChevronLeft /></button><button onClick={() => go(1)} aria-label="Next image" className="gallery-arrow right-1"><ChevronRight /></button></>}
         </div>
-      </div>
-    );
-  }
-
-  const localizedDescription = language === "en" ? product.description : {
-    te: `${product.name} రైతుల రోజువారీ అవసరాలకు అనుగుణంగా రూపొందించిన మన్నికైన ${t(`category.${product.category}`, product.category)} పరికరం. ధర, లభ్యత మరియు సబ్సిడీ వివరాల కోసం మమ్మల్ని సంప్రదించండి.`,
-    hi: `${product.name} किसानों की रोज़मर्रा की जरूरतों के लिए बनाया गया मजबूत ${t(`category.${product.category}`, product.category)} उपकरण है। कीमत, उपलब्धता और सब्सिडी की जानकारी के लिए हमसे संपर्क करें।`,
-    kn: `${product.name} ರೈತರ ದೈನಂದಿನ ಅಗತ್ಯಗಳಿಗೆ ವಿನ್ಯಾಸಗೊಳಿಸಿದ ಬಾಳಿಕೆಯ ${t(`category.${product.category}`, product.category)} ಉಪಕರಣವಾಗಿದೆ. ಬೆಲೆ, ಲಭ್ಯತೆ ಮತ್ತು ಸಬ್ಸಿಡಿ ವಿವರಗಳಿಗೆ ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ.`,
-  }[language];
-
-  const localizedFeatures = language === "en" ? product.features : ({
-    te: ["మన్నికైన నాణ్యమైన నిర్మాణం", "భారతీయ వ్యవసాయ పరిస్థితులకు అనుకూలం", "సులభమైన వినియోగం మరియు నిర్వహణ", "సర్వీస్ మరియు విడిభాగాల సహాయం"],
-    hi: ["मजबूत और गुणवत्तापूर्ण निर्माण", "भारतीय खेती की परिस्थितियों के अनुकूल", "आसान उपयोग और रखरखाव", "सेवा और स्पेयर पार्ट सहायता"],
-    kn: ["ಬಾಳಿಕೆಯ ಗುಣಮಟ್ಟದ ನಿರ್ಮಾಣ", "ಭಾರತೀಯ ಕೃಷಿ ಪರಿಸ್ಥಿತಿಗಳಿಗೆ ಸೂಕ್ತ", "ಸುಲಭ ಬಳಕೆ ಮತ್ತು ನಿರ್ವಹಣೆ", "ಸೇವೆ ಮತ್ತು ಬಿಡಿಭಾಗಗಳ ಬೆಂಬಲ"],
-  } as const)[language];
-
-  const images =
-    product.images && product.images.length > 0
-      ? product.images
-      : [product.image, ...(product.image2 ? [product.image2] : [])];
-
-  const youtubeEmbedUrl = getYouTubeEmbedUrl(product.youtubeUrl);
-  const videoSrc = youtubeEmbedUrl
-    ? `${youtubeEmbedUrl}?autoplay=${product.videoAutoplay ? 1 : 0}&mute=${product.videoMuted === false ? 0 : 1}&controls=1&playsinline=1&rel=0`
-    : null;
-  const imageItems = images.map((url) => ({ type: "image" as const, url }));
-  const videoItem = videoSrc ? { type: "video" as const, url: videoSrc } : null;
-  const galleryItems = videoItem && product.videoAutoplay
-    ? [videoItem, ...imageItems]
-    : [...imageItems, ...(videoItem ? [videoItem] : [])];
-
-  const relatedProducts = products.filter((p) => p.category === product.category && p.id !== product.id).slice(0, 4);
-  const testimonials = product.testimonials?.length ? product.testimonials : DEFAULT_TELUGU_TESTIMONIALS;
-  const scrollingTestimonials = [...testimonials, ...testimonials];
-
-  const whatsappUrl = `https://wa.me/919885291682?text=${encodeURIComponent(`Hi! I'm interested in *${product.name}* (Category: ${product.category}).\n\nFeatures: ${product.features.join(', ')}\n\nPlease share pricing and availability details.`)}`;
-
-  return (
-    <main className="min-h-screen">
-      {/* Breadcrumb */}
-      <div className="bg-card border-b border-border">
-        <div className="container py-3 text-sm text-muted-foreground">
-          <Link to="/" className="hover:text-foreground">Home</Link> /{" "}
-          <Link to="/shop" className="hover:text-foreground">Shop</Link> /{" "}
-          <Link to={`/shop?category=${encodeURIComponent(product.category)}`} className="hover:text-foreground">{product.category}</Link> /{" "}
-          <span className="text-foreground font-medium">{product.name}</span>
+        <div className="mt-2 flex justify-center gap-2 overflow-x-auto pb-1">
+          {items.map((item, i) => <button key={`${item.url}-${i}`} onClick={() => setSelected(i)} className={`h-14 w-[4.5rem] shrink-0 overflow-hidden rounded-lg border-2 bg-white p-1 ${selected === i ? "border-[#f2ae00]" : "border-[#dedbd3]"}`} aria-label={`View item ${i + 1}`}>{item.type === "video" ? <span className="grid h-full place-items-center text-primary"><PlayCircle /></span> : <img src={item.url} alt="" className="h-full w-full object-contain" />}</button>)}
         </div>
+        {current?.type === "image" && <button onClick={() => setZoomed(true)} className="mx-auto mt-2 flex items-center gap-2 text-xs text-[#696d6b]"><Expand className="h-3.5 w-3.5" /> Click image to zoom</button>}
       </div>
 
-      <div className="container py-8">
-        <div className="grid md:grid-cols-2 gap-8">
-          {/* Images */}
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-4">
-            <div className={`bg-card border border-border rounded-xl overflow-hidden relative flex items-center justify-center transition-all duration-300 group/gallery w-full ${
-              galleryItems[selectedImage]?.type === "video" ? "aspect-video" : "h-[320px] md:h-auto md:aspect-square"
-            }`}>
-              {galleryItems[selectedImage]?.type === "video" ? (
-                <iframe
-                  src={galleryItems[selectedImage].url}
-                  title={`${product.name} product video`}
-                  className="absolute inset-0 h-full w-full border-0"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowFullScreen
-                />
-              ) : (
-                <img
-                  src={galleryItems[selectedImage]?.url}
-                  alt={`${product.name} farm equipment front view`}
-                  width="900"
-                  height="900"
-                  loading="eager"
-                  fetchPriority="high"
-                  decoding="async"
-                  className="w-full h-full object-contain p-2 md:p-4"
-                />
-              )}
-
-              {/* Side Navigation Buttons */}
-              {galleryItems.length > 1 && (
-                <>
-                  <button
-                    onClick={(e) => {
-                      e.preventDefault();
-                      setSelectedImage((prev) => (prev === 0 ? galleryItems.length - 1 : prev - 1));
-                    }}
-                    className="absolute left-4 top-1/2 -translate-y-1/2 p-2 bg-background/80 hover:bg-background border border-border rounded-full shadow-md text-foreground opacity-0 group-hover/gallery:opacity-100 transition-opacity duration-300 z-10"
-                    aria-label="Previous image"
-                  >
-                    <ChevronLeft className="h-5 w-5" />
-                  </button>
-                  <button
-                    onClick={(e) => {
-                      e.preventDefault();
-                      setSelectedImage((prev) => (prev === galleryItems.length - 1 ? 0 : prev + 1));
-                    }}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 p-2 bg-background/80 hover:bg-background border border-border rounded-full shadow-md text-foreground opacity-0 group-hover/gallery:opacity-100 transition-opacity duration-300 z-10"
-                    aria-label="Next image"
-                  >
-                    <ChevronRight className="h-5 w-5" />
-                  </button>
-                </>
-              )}
-            </div>
-            {galleryItems.length > 1 && (
-              <div className="flex flex-wrap gap-2 md:gap-3">
-                {galleryItems.map((item, i) => (
-                  <button
-                    key={i}
-                    onClick={() => setSelectedImage(i)}
-                    className={`w-16 h-16 md:w-20 md:h-20 rounded-lg overflow-hidden border-2 transition-colors relative flex items-center justify-center bg-card ${
-                      selectedImage === i ? "border-secondary" : "border-border"
-                    }`}
-                  >
-                    {item.type === "video" ? (
-                      <span className="flex h-full w-full flex-col items-center justify-center bg-muted text-primary">
-                        <PlayCircle className="h-7 w-7 md:h-8 md:w-8" />
-                        <span className="mt-1 text-[9px] font-bold uppercase md:text-[10px]">Video</span>
-                      </span>
-                    ) : (
-                      <img
-                        src={item.url}
-                        alt={`${product.name} additional product view ${i + 1}`}
-                        width="160"
-                        height="160"
-                        loading="lazy"
-                        decoding="async"
-                        className="w-full h-full object-contain p-1"
-                      />
-                    )}
-                  </button>
-                ))}
-              </div>
-            )}
-
-            {/* Mobile-only action buttons after image */}
-            <div className="flex md:hidden">
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full flex items-center justify-center gap-2 py-3 bg-[#25D366] text-white font-bold rounded-lg hover:opacity-90 transition-opacity"
-              >
-                <WhatsAppIcon className="h-5 w-5" />
-                {t("product.enquire")}
-              </a>
-            </div>
-          </motion.div>
-
-          {/* Details */}
-          <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="space-y-5">
-            {product.badge && (
-              <span className="inline-block px-3 py-1 bg-secondary text-secondary-foreground text-xs font-bold rounded">
-                {product.badge}
-              </span>
-            )}
-            <h1 className="text-2xl md:text-3xl font-bold text-foreground">{product.name}</h1>
-
-            {/* Rating */}
-            <div className="flex items-center gap-2">
-              <div className="flex items-center gap-1 bg-accent text-accent-foreground px-2 py-1 rounded text-sm font-bold">
-                <span>{product.rating}</span>
-                <Star className="h-4 w-4 fill-current" />
-              </div>
-              <span className="text-sm text-muted-foreground">{product.reviews} {language === "te" ? "రేటింగ్‌లు మరియు సమీక్షలు" : language === "hi" ? "रेटिंग और समीक्षाएं" : language === "kn" ? "ರೇಟಿಂಗ್ ಮತ್ತು ವಿಮರ್ಶೆಗಳು" : "ratings & reviews"}</span>
-            </div>
-
-
-            {/* Description */}
-            <p className="text-muted-foreground leading-relaxed">{localizedDescription}</p>
-
-            {/* Features */}
-            <div>
-              <h3 className="font-semibold text-foreground mb-2">{t("product.features")}</h3>
-              <ul className="space-y-1.5">
-                {localizedFeatures.map((f) => (
-                  <li key={f} className="flex items-center gap-2 text-sm text-muted-foreground">
-                    <CheckCircle className="h-4 w-4 text-accent shrink-0" />
-                    {f}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Action Buttons - desktop only */}
-            <div className="hidden md:flex">
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full flex items-center justify-center gap-2 py-3 bg-[#25D366] text-white font-bold rounded-lg hover:opacity-90 transition-opacity"
-              >
-                <WhatsAppIcon className="h-5 w-5" />
-                {t("product.enquire")}
-              </a>
-            </div>
-
-            {/* Trust */}
-            <div className="grid grid-cols-3 gap-3 pt-4 border-t border-border">
-              {[
-                { icon: Shield, label: t("header.warranty") },
-                { icon: Truck, label: t("header.delivery") },
-                { icon: Phone, label: language === "te" ? "24/7 సహాయం" : language === "hi" ? "24/7 सहायता" : language === "kn" ? "24/7 ಸಹಾಯ" : "24/7 Support" },
-              ].map(({ icon: Icon, label }) => (
-                <div key={label} className="flex flex-col items-center gap-1 text-center">
-                  <Icon className="h-5 w-5 text-accent" />
-                  <span className="text-xs text-muted-foreground">{label}</span>
-                </div>
-              ))}
-            </div>
-          </motion.div>
+      <div className="pt-1 lg:pl-7">
+        <h1 className="text-2xl font-extrabold leading-tight text-[#075c35] sm:text-3xl lg:text-[30px]">{product.name}</h1>
+        <div className="mt-3 flex items-center gap-2"><span className="flex items-center gap-1 rounded bg-[#087243] px-2 py-1 text-sm font-bold text-white">{product.rating}<Star className="h-3.5 w-3.5 fill-white" /></span><span className="text-sm text-[#6d706e]">{product.reviews} ratings & reviews</span></div>
+        <p className="mt-4 max-w-xl text-[15px] leading-7 text-[#696d6b]">{product.description}</p>
+        <div className="my-4 border-t border-[#ddd9d0]" />
+        <h2 className="text-base font-bold text-[#075c35]">Key Features</h2>
+        <div className="mt-3 grid grid-cols-2 gap-x-7 gap-y-3">{features.map(feature => <div key={feature} className="flex items-center gap-2 text-sm text-[#5f6461]"><Check className="h-4 w-4 shrink-0 rounded-full border border-[#0b7043] p-0.5 text-[#0b7043]" />{feature}</div>)}</div>
+        <a href={whatsappUrl} target="_blank" rel="noreferrer" className="mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#08a957] font-bold text-white shadow-sm transition hover:bg-[#078b49]"><WhatsAppIcon className="h-5 w-5" /> Enquire on WhatsApp</a>
+        <div className="mt-4 grid grid-cols-2 border-y border-[#ddd9d0] py-3 text-[11px] font-semibold text-[#303431] sm:grid-cols-4">
+          <span className="trust-chip"><ShieldCheck />1 Year Warranty</span><span className="trust-chip"><Truck />Door Step Service</span><span className="trust-chip"><Headphones />24/7 Support</span><span className="trust-chip"><Tractor />Govt. Subsidy</span>
         </div>
-
-        {/* Telugu farmer testimonials */}
-        <section className="product-testimonials mt-14 overflow-hidden rounded-2xl border border-border bg-primary py-8 text-primary-foreground md:mt-16 md:py-10" aria-labelledby="farmer-testimonials-title">
-          <div className="container mb-6 flex flex-col gap-2 px-5 md:mb-8 md:flex-row md:items-end md:justify-between">
-            <div>
-              <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.16em] text-secondary">{t("product.testimonials")}</p>
-              <h2 id="farmer-testimonials-title" className="text-lg font-bold md:text-xl">{t("product.testimonials")}</h2>
-            </div>
-            <p className="max-w-md text-xs text-primary-foreground/75">{t("product.testimonialText")}</p>
-          </div>
-
-          <div className="product-testimonials__viewport" tabIndex={0} aria-label="Telugu farmer testimonials. Animation pauses when focused or hovered.">
-            <div className="product-testimonials__track">
-              {scrollingTestimonials.map((testimonial, index) => (
-                <article
-                  key={`${testimonial.name}-${index}`}
-                  className="product-testimonials__card"
-                  lang="te"
-                  aria-hidden={index >= testimonials.length}
-                >
-                  <div className="flex items-start justify-between gap-3">
-                    <Quote className="h-8 w-8 fill-secondary/20 text-secondary" />
-                    <div className="flex" aria-label={`${testimonial.rating} out of 5 stars`}>
-                      {[1, 2, 3, 4, 5].map((star) => (
-                        <Star key={star} className={`h-3.5 w-3.5 ${star <= testimonial.rating ? "fill-secondary text-secondary" : "text-primary-foreground/25"}`} />
-                      ))}
-                    </div>
-                  </div>
-                  <p className="mt-4 line-clamp-4 min-h-[6.5rem] text-[15px] leading-7 text-primary-foreground/90">“{testimonial.message}”</p>
-                  <div className="mt-5 border-t border-primary-foreground/15 pt-4">
-                    <p className="font-bold text-primary-foreground">{testimonial.name}</p>
-                    <p className="mt-1 flex items-center gap-1.5 text-xs text-primary-foreground/65">
-                      <MapPin className="h-3.5 w-3.5 text-secondary" />
-                      {testimonial.location}
-                    </p>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Related */}
-        {relatedProducts.length > 0 && (
-          <section className="mt-16">
-            <h2 className="text-2xl font-bold text-foreground mb-6">{t("product.related")}</h2>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              {relatedProducts.map((p, i) => (
-                <ProductCard key={p.id} product={p} index={i} />
-              ))}
-            </div>
-          </section>
-        )}
+        <div className="mt-4"><h2 className="text-base font-bold text-[#075c35]">Specifications</h2><div className="mt-2 grid grid-cols-1 gap-x-7 sm:grid-cols-2">{specs.map(([label,value]) => <div key={label} className="grid grid-cols-[105px_1fr] border-b border-[#dedbd3] py-2 text-xs"><strong className="font-semibold text-[#363a38]">{label}</strong><span className="text-[#555a57]">{value}</span></div>)}</div><p className="mt-3 flex items-center gap-1.5 text-[10px] text-[#777b78]"><Info className="h-3 w-3" /> Specifications are indicative and subject to change without prior notice.</p></div>
       </div>
+    </section>
 
-    </main>
-  );
+    <section className="border-t border-[#e2dfd7] bg-white py-7"><div className="container grid gap-7 lg:grid-cols-[.43fr_.57fr]">
+      <div className="lg:border-r lg:border-[#ddd9d0] lg:pr-7"><h2 className="text-lg font-bold text-[#075c35]">Why Annapurna Agro?</h2><div className="mt-5 grid grid-cols-2 gap-5 text-xs"><div className="why-item"><Users/><span><b>Trusted by Farmers</b><small>Serving thousands of farmers across India.</small></span></div><div className="why-item"><ShieldCheck/><span><b>Reliable Machines</b><small>High performance and long durability.</small></span></div><div className="why-item"><Headphones/><span><b>Expert Support</b><small>Guidance from experts at every step.</small></span></div><div className="why-item"><Globe2/><span><b>Nationwide Reach</b><small>Strong service network across India.</small></span></div></div></div>
+      <div><h2 className="mb-4 text-lg font-bold text-[#075c35]">You May Also Like</h2><div className="grid grid-cols-2 gap-3 sm:grid-cols-4">{relatedProducts.map((p,i)=><ProductCard key={p.id} product={p} index={i}/>)}</div></div>
+    </div></section>
+
+    {zoomed && current?.type === "image" && <div className="fixed inset-0 z-[100] grid place-items-center bg-black/80 p-4" role="dialog" aria-modal="true" onClick={() => setZoomed(false)}><button className="absolute right-5 top-5 text-3xl text-white" aria-label="Close zoom">×</button><img src={current.url} alt={product.name} className="max-h-[90vh] max-w-[94vw] rounded-xl bg-white object-contain" /></div>}
+  </main>;
 };
 
 export default ProductDetail;

@@ -41,10 +41,10 @@ const Shop = () => {
 
     switch (sort) {
       case "price-asc":
-        result.sort((a, b) => a.price - b.price);
+        result.sort((a, b) => (a.price ?? Number.MAX_SAFE_INTEGER) - (b.price ?? Number.MAX_SAFE_INTEGER));
         break;
       case "price-desc":
-        result.sort((a, b) => b.price - a.price);
+        result.sort((a, b) => (b.price ?? 0) - (a.price ?? 0));
         break;
       case "rating":
         result.sort((a, b) => b.rating - a.rating);
@@ -73,7 +73,7 @@ const Shop = () => {
   };
 
   return (
-    <main className="min-h-screen">
+    <main className="premium-shop-page min-h-screen">
       {/* Farmer-focused shop hero */}
       <section
         className="relative hidden overflow-hidden bg-primary py-12 text-primary-foreground md:block md:py-16"

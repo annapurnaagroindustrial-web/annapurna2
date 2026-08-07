@@ -19,6 +19,12 @@ const LanguageWelcomeModal = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
+    const queryLanguage = new URLSearchParams(window.location.search).get("lang");
+    if (queryLanguage && choices.some((choice) => choice.code === queryLanguage)) {
+      localStorage.setItem("annapurna-language-selected", "true");
+      document.body.style.overflow = "";
+      return;
+    }
     if (!localStorage.getItem("annapurna-language-selected")) {
       setIsOpen(true);
       document.body.style.overflow = "hidden";

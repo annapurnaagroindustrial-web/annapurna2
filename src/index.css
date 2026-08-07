@@ -1104,6 +1104,43 @@
   }
 }
 
+/* Premium commerce system — product catalogue and product detail */
+.premium-product-detail { color: #242825; }
+.premium-product-detail .gallery-arrow {
+  @apply absolute top-1/2 z-10 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-[#dedbd3] bg-white/95 text-[#123f2b] shadow-sm transition hover:border-[#0a6a3e] hover:text-[#0a6a3e];
+}
+.premium-product-detail .gallery-arrow svg { @apply h-5 w-5; }
+.premium-product-detail .trust-chip { @apply flex items-center gap-1.5 border-[#dedbd3] px-2 py-1; }
+.premium-product-detail .trust-chip svg { @apply h-4 w-4 shrink-0 text-[#087243]; }
+.premium-product-detail .why-item { @apply flex items-start gap-3; }
+.premium-product-detail .why-item > svg { @apply h-8 w-8 shrink-0 stroke-[1.5] text-[#087243]; }
+.premium-product-detail .why-item span { @apply flex flex-col gap-1; }
+.premium-product-detail .why-item b { @apply text-[#174a33]; }
+.premium-product-detail .why-item small { @apply leading-5 text-[#707571]; }
+.premium-product-detail .product-card { @apply rounded-lg shadow-none; }
+.premium-product-detail .product-card > div:first-child { @apply aspect-[4/3]; }
+.premium-product-detail .product-card > div:last-child { @apply p-3; }
+.premium-product-detail .product-card a[target="_blank"],
+.premium-product-detail .product-card span[class*="uppercase tracking-widest"],
+.premium-product-detail .product-card div[class*="items-center gap-1.5"] { @apply hidden; }
+.premium-product-detail .product-card h3 { @apply text-[11px] font-bold uppercase leading-[1.25]; }
+
+/* Shopify-inspired catalogue cards, restrained to the shop page. */
+.premium-shop-page { background: #fbfaf6; }
+.premium-shop-page .product-card { @apply rounded-xl border-[#e2ded5] bg-white shadow-none; }
+.premium-shop-page .product-card:hover { box-shadow: 0 14px 35px rgba(16, 75, 45, .09); transform: translateY(-2px); }
+.premium-shop-page .product-card > div:first-child { @apply bg-white; }
+
+@media (max-width: 767px) {
+  .premium-product-detail { padding-bottom: 70px; }
+  .premium-product-detail .container { @apply px-3; }
+  .premium-product-detail .product-gallery { @apply p-2; }
+  .premium-product-detail .product-gallery > div:first-child { aspect-ratio: 1 / .88; }
+  .premium-product-detail .gallery-arrow { @apply h-8 w-8 opacity-100; }
+  .premium-product-detail .trust-chip { @apply border-b; }
+  .premium-product-detail .why-item small { @apply text-[10px] leading-4; }
+}
+
 /* Premium footer and app-like mobile shell. */
 @layer components {
   .site-footer {
