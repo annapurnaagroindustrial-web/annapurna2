@@ -38,14 +38,14 @@ const ProductDetail = () => {
   return <main className="premium-product-detail bg-[#fbfaf6]">
     <nav className="border-b border-[#e5e2da] bg-white" aria-label="Breadcrumb"><div className="container flex h-11 items-center gap-2 overflow-hidden whitespace-nowrap text-xs text-[#6e716f]"><Link to="/">Home</Link><span>/</span><Link to="/shop">Shop</Link><span>/</span><Link to={`/shop?category=${encodeURIComponent(product.category)}`}>{product.category}</Link><span>/</span><strong className="truncate font-semibold text-[#222]">{product.name}</strong></div></nav>
 
-    <section className="container grid gap-8 py-5 lg:grid-cols-[1.03fr_.97fr] lg:py-4">
+    <section className="container grid gap-7 py-5 lg:grid-cols-[.88fr_1.12fr] lg:py-4">
       <div className="product-gallery rounded-xl border border-[#ddd9d0] bg-white p-3 lg:p-4">
-        <div className="group relative flex aspect-[1.08/1] items-center justify-center overflow-hidden rounded-lg bg-white">
+        <div className="group relative flex aspect-[1.22/1] items-center justify-center overflow-hidden rounded-lg bg-white">
           {current?.type === "video" ? <iframe src={current.url} title={`${product.name} product video`} className="h-full w-full border-0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowFullScreen /> : <button className="h-full w-full cursor-zoom-in" onClick={() => setZoomed(true)} aria-label="Zoom product image"><img src={current?.url} alt={`${product.name} by Annapurna Agro Industries`} className="h-full w-full object-contain p-3 lg:p-7" /></button>}
           {items.length > 1 && <><button onClick={() => go(-1)} aria-label="Previous image" className="gallery-arrow left-1"><ChevronLeft /></button><button onClick={() => go(1)} aria-label="Next image" className="gallery-arrow right-1"><ChevronRight /></button></>}
         </div>
         <div className="mt-2 flex justify-center gap-2 overflow-x-auto pb-1">
-          {items.map((item, i) => <button key={`${item.url}-${i}`} onClick={() => setSelected(i)} className={`h-16 w-20 shrink-0 overflow-hidden rounded-lg border-2 bg-white p-1 ${selected === i ? "border-[#f2ae00]" : "border-[#dedbd3]"}`} aria-label={`View item ${i + 1}`}>{item.type === "video" ? <span className="grid h-full place-items-center text-primary"><PlayCircle /></span> : <img src={item.url} alt="" className="h-full w-full object-contain" />}</button>)}
+          {items.map((item, i) => <button key={`${item.url}-${i}`} onClick={() => setSelected(i)} className={`h-14 w-[4.5rem] shrink-0 overflow-hidden rounded-lg border-2 bg-white p-1 ${selected === i ? "border-[#f2ae00]" : "border-[#dedbd3]"}`} aria-label={`View item ${i + 1}`}>{item.type === "video" ? <span className="grid h-full place-items-center text-primary"><PlayCircle /></span> : <img src={item.url} alt="" className="h-full w-full object-contain" />}</button>)}
         </div>
         {current?.type === "image" && <button onClick={() => setZoomed(true)} className="mx-auto mt-2 flex items-center gap-2 text-xs text-[#696d6b]"><Expand className="h-3.5 w-3.5" /> Click image to zoom</button>}
       </div>
