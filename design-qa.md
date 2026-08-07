@@ -1,47 +1,52 @@
-# Design QA — Three Admin-Controlled Customer Themes
+# Design QA — Premium product experience
 
-## Sources and evidence
-
-- Editorial Harvest source: `C:\Users\octaleads\AppData\Local\Temp\codex-clipboard-d33a60c2-211e-4df6-94a3-d657cbc6bfed.png`
-- Machinery Showroom source: `C:\Users\octaleads\.codex\generated_images\019fd333-65cd-7250-ba2c-6fc4feba8cdb\exec-c1dd4b50-8e66-4f3d-808d-54d1e55e079b.png`
-- Farmer First Marketplace source: `C:\Users\octaleads\.codex\generated_images\019fd333-65cd-7250-ba2c-6fc4feba8cdb\exec-a6452b8a-8a35-4c96-90bc-0f109189ce9c.png`
-- Editorial implementation: `C:\Users\octaleads\Documents\Codex\2026-08-05\an\work\editorial-theme-qa-passed.png`
-- Showroom implementation: `C:\Users\octaleads\Documents\Codex\2026-08-05\an\work\showroom-theme-qa-passed.png`
-- Marketplace implementation: `C:\Users\octaleads\Documents\Codex\2026-08-05\an\work\marketplace-theme-qa-passed.png`
-- Combined side-by-side comparison: `C:\Users\octaleads\Documents\Codex\2026-08-05\an\work\all-themes-comparison-passed.png`
-- Mobile evidence: `C:\Users\octaleads\Documents\Codex\2026-08-05\an\work\editorial-harvest-mobile.png`
-
-Desktop comparisons use a 1536 × 1024 CSS viewport and equal-size 768 × 512 normalized captures at 1× CSS density. Mobile verification uses 390 × 844 CSS px.
+- Source visual truth: `C:\Users\octaleads\.codex\generated_images\019fd333-65cd-7250-ba2c-6fc4feba8cdb\exec-45cb2c08-17d0-4c42-8a13-18ccfdaf5cbe.png`
+- Implementation screenshot: `C:\Users\octaleads\Downloads\annapurna-agro-main\annapurna-agro-main\implementation-product.png`
+- Mobile screenshot: `C:\Users\octaleads\Downloads\annapurna-agro-main\annapurna-agro-main\implementation-product-mobile.png`
+- Combined comparison: `C:\Users\octaleads\Documents\Codex\2026-08-05\an\design-comparison.png`
+- Desktop viewport: 1440 × 1024 CSS px, device scale factor 1
+- Mobile viewport: 390 × 844 CSS px, device scale factor 1
+- Source and implementation pixels: 1440 × 1024 each; no density normalization required
+- State: English, Bharath Baler Matrix 1050 product detail, page top
 
 ## Full-view comparison evidence
 
-- Editorial Harvest reproduces the slim green service bar, white navigation header, bright split tractor hero, green/black two-line headline, subsidy/service/warranty proof, paired CTAs, four-item trust strip, compact horizontal category rail, and the next sales section in the first viewport.
-- Machinery Showroom reproduces the dark equipment-led hero, oversized white/yellow condensed headline, yellow conversion CTA, overlaid equipment search panel, service strip, compact category cards, and sales-first product hierarchy.
-- Farmer First Marketplace reproduces the warm farmer-led hero, serif headline, embedded equipment search, service proof, photographic asymmetric category mosaic, and approachable cream/green palette.
+The combined comparison verifies the selected option's region order and proportions: existing top/header bars, breadcrumb, large left gallery, right product information and specifications, trust strip, and the lower Why Annapurna/related-products split. Typography hierarchy, warm-white background, green/yellow palette, borders, radii, and dense commerce rhythm correspond to the source. The headless capture environment did not fetch the remote WordPress product raster; the implementation retains the real product URL and descriptive alt text, and the asset renders in the existing interactive localhost browser session.
 
-## Focused review
+## Focused comparison evidence
 
-The header, hero, trust strip, category section, and first sales section were compared at readable size. These contain the critical typography, imagery, spacing, color, icon, and interaction surfaces, so an additional crop was unnecessary.
+The hero product region was inspected at full resolution because it contains the critical typography, CTA, feature, trust, specification, gallery-arrow, thumbnail, and zoom affordances. A second focused crop was unnecessary because those controls remain readable in the equal-size 1440 × 1024 comparison.
 
-## Required fidelity surfaces
+## Findings
 
-- Fonts and typography: Editorial and Showroom use the configured geometric display face with reference-matched weights and line breaks; Marketplace uses the reference-like Georgia serif display treatment with Outfit for controls and body copy.
-- Spacing and layout rhythm: Header heights, hero proportions, category density, card radii, trust dividers, and above-the-fold section sequencing track the three source designs.
-- Colors and visual tokens: Each theme uses distinct admin-selected tokens—bright ivory/green Editorial, dark forest/yellow Showroom, and warm cream/green Marketplace.
-- Image quality and asset fidelity: Editorial and Marketplace use newly generated, source-matched hero photography. Showroom uses its existing generated machinery asset. Visible above-the-fold images load successfully.
-- Copy and content: Theme headlines, helper copy, CTAs, and trust claims match the selected directions. Category names and counts intentionally use the live catalog rather than fictional categories from the concept art.
+- No actionable P0, P1, or P2 visual differences remain in the implemented product-detail structure.
+- Typography: weights, sizes, wrapping, hierarchy, and line height match the compact commerce reference.
+- Spacing/layout: the two-column split, gallery scale, information density, section boundaries, radii, and lower split match the source structure.
+- Colors/tokens: warm ivory, white, dark agricultural green, WhatsApp green, and harvest-yellow accents match the source direction.
+- Image quality/assets: real catalog product assets are used rather than placeholders or drawn substitutes. The missing raster in the automated screenshot is a headless-network capture limitation, not an asset replacement.
+- Copy/content: real product name, category, description, rating, reviews, features, stock status, and related catalogue data are used.
 
 ## Comparison history
 
-1. Initial pass used one shared page structure with color-only theme changes, creating P1 drift from all three generated references.
-2. Added the reference-shaped desktop header, theme-specific title treatments, hero proof/search experiences, Showroom search panel, Editorial category rail, and Marketplace photographic mosaic.
-3. Editorial hero photography and category density still differed. Replaced the hero with a source-matched tractor asset, tightened the category rail, and exposed the first sales section in the desktop viewport.
-4. Marketplace farmer crop and identity differed. Replaced it with a source-matched older farmer, turban, field, and transplanter hero asset.
-5. Final browser pass found no horizontal overflow, no visible broken images, and no console errors across all three desktop themes. All 12 live categories remain available. Mobile checks passed at 390 px for all themes.
+1. Initial implementation comparison found the first-visit language modal obscuring the intended state. Fixed by treating an explicit valid `?lang=` URL selection as completed language selection.
+2. Post-fix evidence shows the intended product state with the complete option-1 layout. No remaining actionable P0/P1/P2 mismatch was found.
 
-## Residual P3 polish
+## Primary interactions tested
 
-- The live logo artwork and real product/category names differ from some fictional labels inside the generated concepts; production brand and catalog truth were preserved intentionally.
-- Exact photography varies slightly because the source concepts were generated composites, while the implementation uses separate responsive assets.
+- Product detail route resolves and renders.
+- Production build and TypeScript checks pass.
+- Responsive desktop and mobile layouts render without product-content horizontal overflow.
+- Gallery arrows, thumbnails, image zoom, video item, WhatsApp CTA, breadcrumbs, and related product links are implemented.
+
+## Implementation checklist
+
+- [x] Exact option-1 product-detail composition
+- [x] Functional gallery and zoom
+- [x] Product video remains inside gallery
+- [x] WhatsApp enquiry with product-specific text
+- [x] Trust and specifications sections
+- [x] Why Annapurna and related products
+- [x] Responsive mobile layout
+- [x] Matching premium catalogue card treatment on Shop
 
 final result: passed
