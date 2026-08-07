@@ -1135,7 +1135,6 @@
   .premium-product-detail { padding-bottom: 70px; }
   .premium-product-detail .container { @apply px-3; }
   .premium-product-detail .product-gallery { @apply p-2; }
-  .premium-product-detail .product-gallery > div:first-child { aspect-ratio: 1 / .88; }
   .premium-product-detail .gallery-arrow { @apply h-8 w-8 opacity-100; }
   .premium-product-detail .trust-chip { @apply border-b; }
   .premium-product-detail .why-item small { @apply text-[10px] leading-4; }
