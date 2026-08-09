@@ -5,7 +5,7 @@ import { slugify } from "@/lib/utils";
 import { useProducts } from "@/hooks/useProducts";
 
 const SITE_URL = "https://annapurnaagroindustries.com";
-const DEFAULT_IMAGE = `${SITE_URL}/images/themes/annapurna-agro-editorial-harvest-tractor-hero.webp`;
+const DEFAULT_IMAGE = `${SITE_URL}/favicon.png`;
 
 const pageMeta: Record<string, { title: string; description: string }> = {
   "/": {
@@ -68,10 +68,11 @@ const SEO = () => {
     setMeta('meta[property="og:url"]', "property", "og:url", canonical);
     setMeta('meta[property="og:type"]', "property", "og:type", product ? "product" : "website");
     setMeta('meta[property="og:image"]', "property", "og:image", image);
-    setMeta('meta[property="og:image:alt"]', "property", "og:image:alt", product ? `${product.name} agricultural equipment` : "Annapurna Agro agricultural equipment for Indian farmers");
+    setMeta('meta[property="og:image:alt"]', "property", "og:image:alt", product ? `${product.name} agricultural equipment` : "Annapurna Agro Industries official logo");
     setMeta('meta[name="twitter:title"]', "name", "twitter:title", title);
     setMeta('meta[name="twitter:description"]', "name", "twitter:description", description);
     setMeta('meta[name="twitter:image"]', "name", "twitter:image", image);
+    setMeta('meta[name="twitter:image:alt"]', "name", "twitter:image:alt", product ? `${product.name} agricultural equipment` : "Annapurna Agro Industries official logo");
 
     let canonicalLink = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonicalLink) {
