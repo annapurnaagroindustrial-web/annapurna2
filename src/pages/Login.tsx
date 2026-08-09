@@ -12,7 +12,7 @@ const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const { login, loginAsAdmin, loginWithGoogle } = useAuth();
+  const { login, loginWithGoogle } = useAuth();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const requestedRedirect = searchParams.get("redirect");
@@ -27,15 +27,12 @@ const Login = () => {
     }
     setIsLoading(true);
     try {
-      if (adminMode) await loginAsAdmin(email, password);
-      else await login(email, password);
-      toast.success(adminMode ? "Admin access verified" : "Welcome back!");
+      await login(email, password);
+      toast.success("Welcome back!");
       navigate(redirectTo);
     } catch (error: any) {
       const msg =
-        error?.code === "auth/not-admin"
-          ? "This Firebase account is not authorized as an administrator."
-          : error?.code === "auth/invalid-credential"
+        error?.code === "auth/invalid-credential"
           ? "Invalid email or password"
           : error?.code === "auth/too-many-requests"
           ? "Too many attempts. Please try again later."
@@ -48,13 +45,15 @@ const Login = () => {
 
   const handleGoogleLogin = async () => {
     try {
-      await loginWithGoogle();
-      toast.success("Welcome back!");
+      await loginWithGoogle(adminMode);
+      toast.success(adminMode ? "Admin access verified" : "Welcome back!");
       navigate(redirectTo);
     } catch (error: any) {
       console.error("Google sign-in error:", error?.code, error?.message, error);
       const msg =
-        error?.code === "auth/unauthorized-domain"
+        error?.code === "auth/not-admin"
+          ? "Access denied. Sign in with annapurnaagroindustrial@gmail.com only."
+          : error?.code === "auth/unauthorized-domain"
           ? "This domain is not authorized. Add it to Firebase Console → Authentication → Settings → Authorized domains."
           : error?.code === "auth/popup-blocked"
           ? "Popup was blocked. Please allow popups for this site."
@@ -81,12 +80,12 @@ const Login = () => {
             </div>
             <h1 className="text-xl font-bold text-foreground">{adminMode ? "Admin Login" : "Welcome Back"}</h1>
             <p className="text-sm text-muted-foreground mt-1">
-              {adminMode ? "Use your authorized Firebase administrator account" : "Sign in to your Annapurna Agro account"}
+              {!adminMode && "Sign in to your Annapurna Agro account"}
             </p>
           </div>
 
           {/* Google Sign In */}
-          {!adminMode && <Button
+          <Button
             type="button"
             variant="outline"
             className="w-full mb-4 gap-2"
@@ -98,8 +97,8 @@ const Login = () => {
               <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
               <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
             </svg>
-            Continue with Google
-          </Button>}
+            {adminMode ? "Continue with authorized Gmail" : "Continue with Google"}
+          </Button>
 
           {/* Divider */}
           {!adminMode && <div className="relative my-5">
@@ -112,13 +111,13 @@ const Login = () => {
           </div>}
 
           {/* Email/Password Form */}
-          <form onSubmit={handleSubmit} className="space-y-4">
+          {!adminMode && <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="email">{adminMode ? "Admin Login ID" : "Email"}</Label>
+              <Label htmlFor="email">Email</Label>
               <Input
                 id="email"
                 type="email"
-                placeholder={adminMode ? "Enter admin email" : "Enter your email"}
+                placeholder="Enter your email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
@@ -144,17 +143,17 @@ const Login = () => {
                   Signing in...
                 </span>
               ) : (
-                adminMode ? "Secure Admin Login" : "Sign In"
+                "Sign In"
               )}
             </Button>
-          </form>
+          </form>}
 
           {/* Forgot Password */}
-          <div className="text-right mt-3">
+          {!adminMode && <div className="text-right mt-3">
             <Link to="/forgot-password" className="text-sm text-primary hover:underline">
               Forgot password?
             </Link>
-          </div>
+          </div>}
 
           {/* Sign Up link */}
           {!adminMode && <p className="text-sm text-muted-foreground text-center mt-5">
