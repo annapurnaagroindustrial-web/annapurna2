@@ -7,15 +7,22 @@ interface AuthContextType {
   isAdmin: boolean;
   loading: boolean;
   login: (email: string, password: string) => Promise<void>;
-  loginAsAdmin: (email: string, password: string) => Promise<void>;
   signup: (email: string, password: string, displayName: string) => Promise<void>;
-  loginWithGoogle: () => Promise<void>;
+  loginWithGoogle: (adminOnly?: boolean) => Promise<void>;
   logout: () => Promise<void>;
   resetPassword: (email: string) => Promise<void>;
   firebaseReady: boolean;
 }
 
 const AuthContext = createContext<AuthContextType>({} as AuthContextType);
+const ADMIN_EMAIL = "annapurnaagroindustrial@gmail.com";
+
+const isAuthorizedAdmin = (candidate: User | null) =>
+  Boolean(
+    candidate?.email?.toLowerCase() === ADMIN_EMAIL &&
+    candidate.emailVerified &&
+    candidate.providerData.some((provider) => provider.providerId === "google.com")
+  );
 
 export const useAuth = () => useContext(AuthContext);
 
@@ -35,15 +42,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         const { onAuthStateChanged } = await import("firebase/auth");
         setFirebaseReady(true);
         unsubscribe = onAuthStateChanged(auth, async (u) => {
-          let admin = false;
-          if (u) {
-            try {
-              const token = await u.getIdTokenResult();
-              admin = token.claims.admin === true;
-            } catch (error) {
-              console.warn("Unable to verify administrator privileges:", error);
-            }
-          }
+          const admin = isAuthorizedAdmin(u);
           setUser(u);
           setIsAdmin(admin);
           setLoading(false);
@@ -86,24 +85,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     await saveCustomerProfile(result.user);
   };
 
-  const loginAsAdmin = async (email: string, password: string) => {
-    if (!firebaseReady) throw new Error("auth/firebase-not-ready");
-    const { auth } = await import("@/lib/firebase");
-    const { signInWithEmailAndPassword, signOut } = await import("firebase/auth");
-    const result = await signInWithEmailAndPassword(auth, email, password);
-    const token = await result.user.getIdTokenResult(true);
-    if (token.claims.admin !== true) {
-      await signOut(auth);
-      setUser(null);
-      setIsAdmin(false);
-      const error = new Error("This account does not have administrator access.") as Error & { code: string };
-      error.code = "auth/not-admin";
-      throw error;
-    }
-    setUser(result.user);
-    setIsAdmin(true);
-  };
-
   const signup = async (email: string, password: string, displayName: string) => {
     if (!firebaseReady) { toast.error("Firebase not configured"); return; }
     const { auth } = await import("@/lib/firebase");
@@ -113,16 +94,28 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     await saveCustomerProfile({ ...result.user, displayName } as User);
   };
 
-  const loginWithGoogle = async () => {
+  const loginWithGoogle = async (adminOnly = false) => {
     if (!firebaseReady) { toast.error("Firebase not configured"); return; }
     const { auth } = await import("@/lib/firebase");
-    const { GoogleAuthProvider, signInWithPopup, signInWithRedirect } = await import("firebase/auth");
+    const { GoogleAuthProvider, signInWithPopup, signInWithRedirect, signOut } = await import("firebase/auth");
     const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
     try {
       const result = await signInWithPopup(auth, provider);
+      if (adminOnly && !isAuthorizedAdmin(result.user)) {
+        await signOut(auth);
+        setUser(null);
+        setIsAdmin(false);
+        const error = new Error(`Only ${ADMIN_EMAIL} can access the admin panel.`) as Error & { code: string };
+        error.code = "auth/not-admin";
+        throw error;
+      }
+      setUser(result.user);
+      setIsAdmin(isAuthorizedAdmin(result.user));
       await saveCustomerProfile(result.user);
     } catch (popupError: any) {
       if (popupError?.code === "auth/popup-blocked" || popupError?.code === "auth/cancelled-popup-request" || popupError?.code === "auth/popup-closed-by-user") {
+        if (adminOnly) throw popupError;
         await signInWithRedirect(auth, provider);
       } else {
         throw popupError;
@@ -146,7 +139,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   return (
-    <AuthContext.Provider value={{ user, isAdmin, loading, login, loginAsAdmin, signup, loginWithGoogle, logout, resetPassword, firebaseReady }}>
+    <AuthContext.Provider value={{ user, isAdmin, loading, login, signup, loginWithGoogle, logout, resetPassword, firebaseReady }}>
       {children}
     </AuthContext.Provider>
   );

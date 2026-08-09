@@ -1,6 +1,6 @@
 import { useState, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
-import { SlidersHorizontal, Search, Leaf, ShieldCheck, Truck, X, PackageSearch } from "lucide-react";
+import { SlidersHorizontal, Search, X, PackageSearch } from "lucide-react";
 import { useProducts } from "@/hooks/useProducts";
 import ProductCard from "@/components/ProductCard";
 import { useLanguage } from "@/context/LanguageContext";
@@ -74,33 +74,6 @@ const Shop = () => {
 
   return (
     <main className="premium-shop-page min-h-screen">
-      {/* Farmer-focused shop hero */}
-      <section
-        className="relative hidden overflow-hidden bg-primary py-12 text-primary-foreground md:block md:py-16"
-        style={{
-          backgroundImage: "url('https://annapurnaagroindustries.com/wp-content/uploads/2025/04/6-8.jpg')",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
-      >
-        <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/95 to-primary/65" />
-        <div className="absolute -right-16 -top-20 h-72 w-72 rounded-full border-[45px] border-secondary/10" />
-        <div className="container relative z-10">
-          <div className="max-w-2xl">
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold backdrop-blur-sm">
-              <Leaf className="h-3.5 w-3.5 text-secondary" /> {t("shop.badge")}
-            </div>
-            <h1 className="text-3xl font-black tracking-tight sm:text-4xl md:text-5xl">{t("shop.title")}</h1>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-primary-foreground/80 md:text-base">{t("shop.description")}</p>
-            <div className="mt-6 grid max-w-xl grid-cols-3 gap-2 text-[11px] font-semibold sm:text-sm">
-              <span className="flex items-center gap-1.5 rounded-lg bg-black/15 px-2.5 py-2.5"><ShieldCheck className="h-4 w-4 shrink-0 text-secondary" /> {t("shop.quality")}</span>
-              <span className="flex items-center gap-1.5 rounded-lg bg-black/15 px-2.5 py-2.5"><Truck className="h-4 w-4 shrink-0 text-secondary" /> {t("shop.delivery")}</span>
-              <span className="flex items-center gap-1.5 rounded-lg bg-black/15 px-2.5 py-2.5"><Leaf className="h-4 w-4 shrink-0 text-secondary" /> {t("shop.trusted")}</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <div className="container py-6 md:py-10">
         <div className="mb-6 rounded-2xl border border-border/70 bg-card p-3 shadow-sm md:p-4">
           <div className="flex flex-col gap-3 sm:flex-row">
