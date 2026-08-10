@@ -29,11 +29,11 @@ const AdminProducts = () => {
   const { toast } = useToast();
 
   const [form, setForm] = useState({
-    name: "", slug: "", category: "", images: [] as string[], description: "", features: "", inStock: true, youtubeUrl: "", videoPlayback: "click", rating: 4.5, reviews: 0, testimonials: createDefaultTestimonials(),
+    name: "", slug: "", category: "", images: [] as string[], description: "", features: [""] as string[], inStock: true, youtubeUrl: "", videoPlayback: "click", rating: 4.5, reviews: 0, testimonials: createDefaultTestimonials(),
   });
 
   const resetForm = () => {
-    setForm({ name: "", slug: "", category: "", images: [], description: "", features: "", inStock: true, youtubeUrl: "", videoPlayback: "click", rating: 4.5, reviews: 0, testimonials: createDefaultTestimonials() });
+    setForm({ name: "", slug: "", category: "", images: [], description: "", features: [""], inStock: true, youtubeUrl: "", videoPlayback: "click", rating: 4.5, reviews: 0, testimonials: createDefaultTestimonials() });
     setEditingProduct(null);
   };
 
@@ -47,7 +47,7 @@ const AdminProducts = () => {
         ? product.images
         : [product.image, ...(product.image2 ? [product.image2] : [])],
       description: product.description,
-      features: product.features.join(", "),
+      features: product.features?.length ? [...product.features] : [""],
       inStock: product.inStock,
       youtubeUrl: product.youtubeUrl || "",
       videoPlayback: product.videoAutoplay ? (product.videoMuted === false ? "autoplay-sound" : "autoplay-muted") : "click",
@@ -81,7 +81,7 @@ const AdminProducts = () => {
         image2: form.images[1],
         images: form.images,
         description: form.description,
-        features: form.features.split(",").map((f) => f.trim()).filter(Boolean),
+        features: form.features.map((feature) => feature.trim()).filter(Boolean),
         inStock: form.inStock,
         rating: Math.min(5, Math.max(1, Number(form.rating) || 1)),
         reviews: Math.max(0, Number(form.reviews) || 0),
@@ -203,9 +203,27 @@ const AdminProducts = () => {
                 <Label>Description</Label>
                 <Textarea value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} placeholder="Product description" rows={3} />
               </div>
-              <div>
-                <Label>Features (comma-separated)</Label>
-                <Input value={form.features} onChange={(e) => setForm({ ...form, features: e.target.value })} placeholder="Feature 1, Feature 2" />
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-3">
+                  <div>
+                    <Label>Key Features</Label>
+                    <p className="mt-1 text-[11px] text-muted-foreground">Add each product feature as a separate block.</p>
+                  </div>
+                  <Button type="button" variant="outline" size="sm" onClick={() => setForm({ ...form, features: [...form.features, ""] })}>
+                    <Plus className="mr-1 h-3.5 w-3.5" /> Add Feature
+                  </Button>
+                </div>
+                {form.features.map((feature, index) => (
+                  <div key={index} className="rounded-xl border border-border p-3">
+                    <div className="mb-2 flex items-center justify-between gap-2">
+                      <span className="text-xs font-semibold text-primary">Feature {index + 1}</span>
+                      <Button type="button" variant="ghost" size="icon" className="h-7 w-7 text-destructive" onClick={() => setForm({ ...form, features: form.features.length === 1 ? [""] : form.features.filter((_, itemIndex) => itemIndex !== index) })} aria-label={`Remove feature ${index + 1}`}>
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </Button>
+                    </div>
+                    <Input value={feature} onChange={(e) => setForm({ ...form, features: form.features.map((item, itemIndex) => itemIndex === index ? e.target.value : item) })} placeholder={`Enter feature ${index + 1}`} />
+                  </div>
+                ))}
               </div>
               <div>
                 <Label>Inventory Status</Label>
