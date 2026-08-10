@@ -25,7 +25,10 @@ const ProductDetail = () => {
   const related = products.filter(p => p.id !== product.id && p.category === product.category).slice(0, 4);
   const fallbackRelated = products.filter(p => p.id !== product.id).slice(0, 4);
   const relatedProducts = related.length >= 4 ? related : fallbackRelated;
-  const features = product.features?.slice(0, 4) || [];
+  const features = (product.features || [])
+    .map((feature) => feature.trim())
+    .filter(Boolean)
+    .slice(0, 4);
   const specs = [
     ["Category", product.category], ["Model", product.name.split(" ").slice(-3).join(" ")],
     ["Build", features[0] || "Heavy Duty"], ["Application", features[1] || "Agriculture"],
@@ -52,9 +55,11 @@ const ProductDetail = () => {
         <h1 className="text-2xl font-extrabold leading-tight text-[#075c35] sm:text-3xl lg:text-[30px]">{product.name}</h1>
         <div className="mt-3 flex items-center gap-2"><span className="flex items-center gap-1 rounded bg-[#087243] px-2 py-1 text-sm font-bold text-white">{product.rating}<Star className="h-3.5 w-3.5 fill-white" /></span><span className="text-sm text-[#6d706e]">{product.reviews} ratings & reviews</span></div>
         <p className="mt-4 max-w-xl text-[15px] leading-7 text-[#696d6b]">{product.description}</p>
-        <div className="my-4 border-t border-[#ddd9d0]" />
-        <h2 className="text-base font-bold text-[#075c35]">Key Features</h2>
-        <div className="mt-3 grid grid-cols-2 gap-x-7 gap-y-3">{features.map(feature => <div key={feature} className="flex items-center gap-2 text-sm text-[#5f6461]"><Check className="h-4 w-4 shrink-0 rounded-full border border-[#0b7043] p-0.5 text-[#0b7043]" />{feature}</div>)}</div>
+        {features.length > 0 && <>
+          <div className="my-4 border-t border-[#ddd9d0]" />
+          <h2 className="text-base font-bold text-[#075c35]">Key Features</h2>
+          <div className="mt-3 grid grid-cols-2 gap-x-7 gap-y-3">{features.map(feature => <div key={feature} className="flex items-center gap-2 text-sm text-[#5f6461]"><Check className="h-4 w-4 shrink-0 rounded-full border border-[#0b7043] p-0.5 text-[#0b7043]" />{feature}</div>)}</div>
+        </>}
         <div className="mt-5 flex gap-3">
           <a href={whatsappUrl} target="_blank" rel="noreferrer" className="flex h-12 flex-1 items-center justify-center gap-2 rounded-lg bg-[#08a957] px-4 font-bold text-white shadow-sm transition hover:bg-[#078b49]"><WhatsAppIcon className="h-5 w-5" /> Enquire on WhatsApp</a>
           <a href="tel:+919885291682" className="hidden h-12 min-w-40 items-center justify-center gap-2 rounded-lg bg-[#f4b400] px-5 font-bold text-[#123d23] shadow-sm transition hover:bg-[#dda400] lg:flex"><PhoneCall className="h-5 w-5" /> Call Now</a>
