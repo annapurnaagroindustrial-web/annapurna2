@@ -1,17 +1,13 @@
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import { CartProvider } from "@/context/CartContext";
 import { AuthProvider } from "@/context/AuthContext";
 import { SiteThemeProvider } from "@/context/SiteThemeContext";
 import { LanguageProvider } from "@/context/LanguageContext";
 import LanguageWelcomeModal from "@/components/LanguageWelcomeModal";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import CartDrawer from "@/components/CartDrawer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import ScrollToTop from "@/components/ScrollToTop";
 import SEO from "@/components/SEO";
@@ -47,16 +43,10 @@ const AdminContent = lazy(() => import("./pages/admin/AdminContent"));
 const AdminReports = lazy(() => import("./pages/admin/AdminReports"));
 const AdminSettings = lazy(() => import("./pages/admin/AdminSettings"));
 
-const queryClient = new QueryClient();
-
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <LanguageProvider>
+  <LanguageProvider>
       <LanguageWelcomeModal />
       <SiteThemeProvider>
-        <AuthProvider>
-          <CartProvider>
           <Toaster />
           <Sonner />
           <BrowserRouter>
@@ -65,7 +55,7 @@ const App = () => (
             <Suspense fallback={<div className="min-h-screen bg-[#fffdf7]" aria-label="Loading page" />}>
             <Routes>
               {/* Admin routes - no header/footer */}
-              <Route path="/admin" element={<AdminLayout />}>
+              <Route path="/admin" element={<AuthProvider><AdminLayout /></AuthProvider>}>
                 <Route index element={<AdminDashboard />} />
                 <Route path="products" element={<AdminProducts />} />
                 <Route path="categories" element={<AdminCategories />} />
@@ -91,12 +81,12 @@ const App = () => (
                       <Route path="/about" element={<About />} />
                       <Route path="/contact" element={<Contact />} />
                       <Route path="/blog" element={<Blog />} />
-                      <Route path="/login" element={<Login />} />
-                      <Route path="/signup" element={<Signup />} />
-                      <Route path="/forgot-password" element={<ForgotPassword />} />
+                      <Route path="/login" element={<AuthProvider><Login /></AuthProvider>} />
+                      <Route path="/signup" element={<AuthProvider><Signup /></AuthProvider>} />
+                      <Route path="/forgot-password" element={<AuthProvider><ForgotPassword /></AuthProvider>} />
 
                       {/* Customer Account */}
-                      <Route path="/account" element={<CustomerLayout />}>
+                      <Route path="/account" element={<AuthProvider><CustomerLayout /></AuthProvider>}>
                         <Route index element={<Navigate to="orders" replace />} />
                         <Route path="orders" element={<AccountOrders />} />
                         <Route path="profile" element={<AccountProfile />} />
@@ -116,12 +106,8 @@ const App = () => (
             </Routes>
             </Suspense>
           </BrowserRouter>
-          </CartProvider>
-        </AuthProvider>
       </SiteThemeProvider>
-      </LanguageProvider>
-    </TooltipProvider>
-  </QueryClientProvider>
+  </LanguageProvider>
 );
 
 export default App;

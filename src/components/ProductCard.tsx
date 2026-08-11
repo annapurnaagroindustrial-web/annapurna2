@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { Star } from "lucide-react";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import { Product } from "@/data/products";
-import { motion } from "framer-motion";
 import { slugify } from "@/lib/utils";
 import { useLanguage } from "@/context/LanguageContext";
 import { localizeProductName } from "@/lib/productLocalization";
@@ -13,7 +12,7 @@ interface ProductCardProps {
   index?: number;
 }
 
-const ProductCard = ({ product, index = 0 }: ProductCardProps) => {
+const ProductCard = ({ product }: ProductCardProps) => {
   const [isHovered, setIsHovered] = useState(false);
   const [secondaryImageFailed, setSecondaryImageFailed] = useState(false);
   const [primaryImageFailed, setPrimaryImageFailed] = useState(false);
@@ -25,11 +24,9 @@ const ProductCard = ({ product, index = 0 }: ProductCardProps) => {
   const showSecondaryImage = isHovered && Boolean(product.image2) && !secondaryImageFailed;
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3, delay: index * 0.05 }}
+    <div
       className="product-card group flex h-full flex-col overflow-hidden rounded-xl border border-border/60 bg-card transition-all duration-300 hover:border-primary/30 hover:shadow-[var(--shadow-card-hover)]"
+      style={{ contentVisibility: "auto", containIntrinsicSize: "360px" }}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -102,7 +99,7 @@ const ProductCard = ({ product, index = 0 }: ProductCardProps) => {
           </a>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 };
 

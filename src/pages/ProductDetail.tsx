@@ -8,6 +8,22 @@ import { slugify } from "@/lib/utils";
 import { getYouTubeEmbedUrl } from "@/lib/youtube";
 import { useLanguage } from "@/context/LanguageContext";
 import { localizeProductName } from "@/lib/productLocalization";
+import { products as staticProducts } from "@/data/products";
+
+const categoryImageFallback: Record<string, string> = {
+  "Baling Machines": "/images/categories/balers.webp",
+  "Chaff Cutter": "/images/categories/chaff-cutters.webp",
+  "Construction Materials": "/images/categories/construction-equipment.webp",
+  Cultivator: "/images/categories/rotavators.webp",
+  "Harvester Attachments": "/images/categories/harvester-attachments.webp",
+  Ploughs: "/images/categories/ploughs.webp",
+  Rotovators: "/images/categories/rotavators.webp",
+  "Seed Drilling Equipment": "/images/categories/seed-drills.webp",
+  Sprayer: "/images/categories/sprayers.webp",
+  Thresher: "/images/categories/thresher.webp",
+  Weeder: "/images/categories/weeder.webp",
+  Wheels: "/images/categories/wheels.webp",
+};
 
 const ProductDetail = () => {
   const { id } = useParams();
@@ -15,11 +31,13 @@ const ProductDetail = () => {
   const { language, t } = useLanguage();
   const [selected, setSelected] = useState(0);
   const [zoomed, setZoomed] = useState(false);
-  const product = products.find((p) => p.id === id || p.slug === id || slugify(p.name) === id);
+  const matchesRoute = (p: (typeof products)[number]) => p.id === id || p.slug === id || slugify(p.name) === id;
+  const product = products.find(matchesRoute) || staticProducts.find(matchesRoute);
 
   if (!product) return <main className="grid min-h-[55vh] place-items-center"><div className="text-center"><h1 className="text-2xl font-bold">{t("product.notFound")}</h1><Link to="/shop" className="mt-3 inline-block text-primary underline">{t("product.back")}</Link></div></main>;
 
   const localizedName = localizeProductName(product.name, language);
+  const fallbackImage = categoryImageFallback[product.category] || "/favicon.png";
   const images = product.images?.length ? product.images : [product.image, ...(product.image2 ? [product.image2] : [])];
   const embed = getYouTubeEmbedUrl(product.youtubeUrl);
   const items = [...images.map(url => ({ type: "image" as const, url })), ...(embed ? [{ type: "video" as const, url: `${embed}?autoplay=${product.videoAutoplay ? 1 : 0}&mute=${product.videoMuted === false ? 0 : 1}&controls=1&playsinline=1&rel=0` }] : [])];
@@ -44,11 +62,11 @@ const ProductDetail = () => {
     <section className="container grid max-w-[1180px] gap-7 py-4 lg:grid-cols-[.86fr_1.14fr] lg:py-3">
       <div className="product-gallery self-start rounded-xl border border-[#ddd9d0] bg-white p-3">
         <div className="group relative flex h-[260px] items-center justify-center overflow-hidden rounded-lg bg-white sm:h-[290px] lg:h-[300px]">
-          {current?.type === "video" ? <iframe src={current.url} title={`${localizedName} product video`} className="h-full w-full border-0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowFullScreen /> : <button className="h-full w-full cursor-zoom-in" onClick={() => setZoomed(true)} aria-label="Zoom product image"><img src={current?.url} alt={`${localizedName} by Annapurna Agro Industries`} className="h-full w-full object-contain p-3 lg:p-7" /></button>}
+          {current?.type === "video" ? <iframe src={current.url} title={`${localizedName} product video`} className="h-full w-full border-0" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowFullScreen /> : <button className="h-full w-full cursor-zoom-in" onClick={() => setZoomed(true)} aria-label="Zoom product image"><img src={current?.url} alt={`${localizedName} by Annapurna Agro Industries`} className="h-full w-full object-contain p-3 lg:p-7" width="640" height="480" loading="eager" decoding="async" fetchPriority="high" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = fallbackImage; }} /></button>}
           {items.length > 1 && <><button onClick={() => go(-1)} aria-label="Previous image" className="gallery-arrow left-1"><ChevronLeft /></button><button onClick={() => go(1)} aria-label="Next image" className="gallery-arrow right-1"><ChevronRight /></button></>}
         </div>
         <div className="mt-2 flex justify-center gap-2 overflow-x-auto pb-1">
-          {items.map((item, i) => <button key={`${item.url}-${i}`} onClick={() => setSelected(i)} className={`h-12 w-16 shrink-0 overflow-hidden rounded-md border-2 bg-white p-1 ${selected === i ? "border-[#f2ae00]" : "border-[#dedbd3]"}`} aria-label={`View item ${i + 1}`}>{item.type === "video" ? <span className="grid h-full place-items-center text-primary"><PlayCircle /></span> : <img src={item.url} alt="" className="h-full w-full object-contain" />}</button>)}
+          {items.map((item, i) => <button key={`${item.url}-${i}`} onClick={() => setSelected(i)} className={`h-12 w-16 shrink-0 overflow-hidden rounded-md border-2 bg-white p-1 ${selected === i ? "border-[#f2ae00]" : "border-[#dedbd3]"}`} aria-label={`View item ${i + 1}`}>{item.type === "video" ? <span className="grid h-full place-items-center text-primary"><PlayCircle /></span> : <img src={item.url} alt="" className="h-full w-full object-contain" width="64" height="48" loading="lazy" decoding="async" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = fallbackImage; }} />}</button>)}
         </div>
         {current?.type === "image" && <button onClick={() => setZoomed(true)} className="mx-auto mt-2 flex items-center gap-2 text-xs text-[#696d6b]"><Expand className="h-3.5 w-3.5" /> {t("product.zoom")}</button>}
       </div>

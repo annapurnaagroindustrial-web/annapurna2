@@ -67,6 +67,7 @@ export const SiteThemeProvider = ({ children }: { children: React.ReactNode }) =
   useEffect(() => {
     if (getPreviewTheme()) return;
     let unsubscribe: (() => void) | undefined;
+    let timeoutId: number | undefined;
 
     const subscribe = async () => {
       try {
@@ -88,8 +89,19 @@ export const SiteThemeProvider = ({ children }: { children: React.ReactNode }) =
       }
     };
 
-    subscribe();
-    return () => unsubscribe?.();
+    const scheduleSubscription = () => subscribe();
+    if ("requestIdleCallback" in window) {
+      timeoutId = window.requestIdleCallback(scheduleSubscription, { timeout: 2000 });
+    } else {
+      timeoutId = window.setTimeout(scheduleSubscription, 1200);
+    }
+    return () => {
+      if (timeoutId !== undefined) {
+        if ("cancelIdleCallback" in window) window.cancelIdleCallback(timeoutId);
+        else window.clearTimeout(timeoutId);
+      }
+      unsubscribe?.();
+    };
   }, [applyTheme]);
 
   const setTheme = useCallback(async (nextTheme: SiteTheme) => {
