@@ -83,4 +83,3 @@ const ProductDetail = () => {
 };
 
 export default ProductDetail;
-  const localizedName = localizeProductName(product.name, language);
