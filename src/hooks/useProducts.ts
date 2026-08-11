@@ -79,9 +79,9 @@ const fetchProducts = async (): Promise<Product[]> => {
         reviews: d.reviews ?? 0,
         testimonials: Array.isArray(d.testimonials) ? d.testimonials : staticProd?.testimonials,
         badge: d.badge,
-        youtubeUrl: d.youtubeUrl || staticProd?.youtubeUrl || "",
-        videoAutoplay: d.videoAutoplay ?? staticProd?.videoAutoplay ?? false,
-        videoMuted: d.videoMuted ?? staticProd?.videoMuted ?? true,
+        youtubeUrl: typeof d.youtubeUrl === "string" ? d.youtubeUrl.trim() : "",
+        videoAutoplay: d.videoAutoplay ?? false,
+        videoMuted: d.videoMuted ?? true,
       } as Product;
     });
     return applyLocalOverrides(fetchedProducts);

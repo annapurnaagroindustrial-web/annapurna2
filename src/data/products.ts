@@ -41,7 +41,6 @@ export const products: Product[] = [
     rating: 4.5,
     reviews: 23,
     badge: "Best Seller",
-    youtubeUrl: "https://www.youtube.com/embed/aqz-KE-bpKQ",
   },
   {
     id: "2",
@@ -81,7 +80,6 @@ export const products: Product[] = [
     rating: 4.8,
     reviews: 42,
     badge: "Top Rated",
-    youtubeUrl: "https://www.youtube.com/embed/aqz-KE-bpKQ",
   },
   {
     id: "5",
@@ -134,7 +132,6 @@ export const products: Product[] = [
     rating: 4.7,
     reviews: 9,
     badge: "Premium",
-    youtubeUrl: "https://www.youtube.com/embed/aqz-KE-bpKQ",
   },
   {
     id: "9",
