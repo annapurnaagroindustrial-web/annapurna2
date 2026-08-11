@@ -1,5 +1,5 @@
 import { useState, useRef } from "react";
-import { Upload, X, Loader2 } from "lucide-react";
+import { Upload, X, Loader2, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 interface ImageUploadProps {
@@ -76,6 +76,14 @@ const ImageUpload = ({
   const [loading, setLoading] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
+  const moveImage = (fromIndex: number, toIndex: number) => {
+    if (toIndex < 0 || toIndex >= values.length) return;
+    const reordered = [...values];
+    const [image] = reordered.splice(fromIndex, 1);
+    reordered.splice(toIndex, 0, image);
+    onChange(reordered);
+  };
+
   const handleFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files || []);
     if (files.length === 0) return;
@@ -127,20 +135,37 @@ const ImageUpload = ({
       </button>
 
       {values.length > 0 && (
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {values.map((url, idx) => (
             <div
               key={`${url.slice(0, 32)}-${idx}`}
-              className="relative w-full aspect-video rounded-lg overflow-hidden border border-border bg-muted"
+              className="overflow-hidden rounded-lg border border-border bg-card"
             >
-              <img src={url} alt={`Preview ${idx + 1}`} className="w-full h-full object-contain" />
-              <button
-                onClick={() => onChange(values.filter((_, i) => i !== idx))}
-                className="absolute top-2 right-2 p-1 bg-destructive text-destructive-foreground rounded-full hover:opacity-80"
-                type="button"
-              >
-                <X className="h-4 w-4" />
-              </button>
+              <div className="relative aspect-video bg-muted">
+                <img src={url} alt={`Product image ${idx + 1}`} className="h-full w-full object-contain" />
+                <span className="absolute left-2 top-2 rounded-full bg-foreground/80 px-2 py-1 text-[10px] font-semibold text-background">
+                  {idx === 0 ? "Primary image" : `Image ${idx + 1}`}
+                </span>
+                <button
+                  onClick={() => onChange(values.filter((_, i) => i !== idx))}
+                  className="absolute right-2 top-2 rounded-full bg-destructive p-1 text-destructive-foreground hover:opacity-80"
+                  type="button"
+                  aria-label={`Remove image ${idx + 1}`}
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+              <div className="flex items-center justify-between gap-2 border-t border-border p-2">
+                <span className="text-xs text-muted-foreground">Position {idx + 1} of {values.length}</span>
+                <div className="flex gap-1">
+                  <Button type="button" variant="outline" size="icon" className="h-8 w-8" onClick={() => moveImage(idx, idx - 1)} disabled={idx === 0} aria-label={`Move image ${idx + 1} left`}>
+                    <ChevronLeft className="h-4 w-4" />
+                  </Button>
+                  <Button type="button" variant="outline" size="icon" className="h-8 w-8" onClick={() => moveImage(idx, idx + 1)} disabled={idx === values.length - 1} aria-label={`Move image ${idx + 1} right`}>
+                    <ChevronRight className="h-4 w-4" />
+                  </Button>
+                </div>
+              </div>
             </div>
           ))}
         </div>
