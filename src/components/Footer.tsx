@@ -4,15 +4,13 @@ import logo from "@/assets/annapurna-agro-industries-logo.png";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import { useLanguage } from "@/context/LanguageContext";
 
-const quickLinks = [
-  ["Home", "/"], ["Products", "/shop"], ["About Us", "/about"],
-  ["Blog", "/blog"], ["Contact Us", "/contact"],
-];
-
-const services = ["Government Subsidy Guidance", "Loan Facility Support", "Door Step Service", "1 Year Warranty", "Spare Parts & Expert Support"];
-
 const Footer = () => {
   const { t } = useLanguage();
+  const quickLinks = [
+    [t("nav.home"), "/"], [t("common.products"), "/shop"], [t("nav.about"), "/about"],
+    [t("nav.blog"), "/blog"], [t("nav.contact"), "/contact"],
+  ];
+  const services = [t("footer.subsidyService"), t("footer.loanService"), t("header.delivery"), t("header.warranty"), t("footer.spareService")];
 
   return (
     <footer className="site-footer">
@@ -20,26 +18,26 @@ const Footer = () => {
       <div className="container relative z-10 pt-10 md:pt-14">
         <div className="site-footer__cta">
           <div>
-            <span>FARM EQUIPMENT GUIDANCE</span>
-            <h2>Not sure which machine fits your farm?</h2>
-            <p>Speak directly with our agricultural equipment experts.</p>
+            <span>{t("footer.guidance")}</span>
+            <h2>{t("footer.ctaTitle")}</h2>
+            <p>{t("footer.ctaText")}</p>
           </div>
           <a href="https://wa.me/919885291682?text=Hi!%20I%20need%20help%20choosing%20farm%20equipment." target="_blank" rel="noopener noreferrer">
-            <WhatsAppIcon className="h-5 w-5" /> Chat with an Expert <ArrowRight className="h-4 w-4" />
+            <WhatsAppIcon className="h-5 w-5" /> {t("footer.chat")} <ArrowRight className="h-4 w-4" />
           </a>
         </div>
 
         <div className="site-footer__trust">
-          <div><ShieldCheck /><span><strong>Trusted Quality</strong><small>Durable farm machinery</small></span></div>
-          <div><Truck /><span><strong>Door Step Service</strong><small>Support at your farm</small></span></div>
-          <div><Award /><span><strong>1 Year Warranty</strong><small>Reliable after-sales care</small></span></div>
+          <div><ShieldCheck /><span><strong>{t("footer.trusted")}</strong><small>{t("footer.trustedText")}</small></span></div>
+          <div><Truck /><span><strong>{t("header.delivery")}</strong><small>{t("footer.deliveryText")}</small></span></div>
+          <div><Award /><span><strong>{t("header.warranty")}</strong><small>{t("footer.warrantyText")}</small></span></div>
         </div>
 
         <div className="site-footer__grid">
           <div className="site-footer__brand">
             <div className="site-footer__logo">
               <span><img src={logo} alt="Annapurna Agro Industries logo" width="150" height="60" loading="lazy" decoding="async" /></span>
-              <div><h3>Annapurna Agro Industries</h3><p>ISO Certified &amp; Govt. Approved</p></div>
+              <div><h3>Annapurna Agro Industries</h3><p>{t("footer.certified")}</p></div>
             </div>
             <p>{t("footer.description")}</p>
           </div>
@@ -56,9 +54,9 @@ const Footer = () => {
 
           <div className="site-footer__contact">
             <h4>{t("footer.contact")}</h4>
-            <a href="tel:+919885291682"><Phone /><span><small>Call our team</small>+91-9885291682</span></a>
-            <a href="mailto:info@annapurnaagroindustries.com"><Mail /><span><small>Email us</small>info@annapurnaagroindustries.com</span></a>
-            <div><MapPin /><span><small>Visit us</small>Kalwakurthy, Telangana, India</span></div>
+            <a href="tel:+919885291682"><Phone /><span><small>{t("footer.callTeam")}</small>+91-9885291682</span></a>
+            <a href="mailto:info@annapurnaagroindustries.com"><Mail /><span><small>{t("footer.emailUs")}</small>info@annapurnaagroindustries.com</span></a>
+            <div><MapPin /><span><small>{t("footer.visitUs")}</small>{t("footer.location")}</span></div>
           </div>
 
           <div className="site-footer__mobile-menus md:hidden">

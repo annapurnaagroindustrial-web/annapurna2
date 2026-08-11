@@ -198,7 +198,7 @@ const Header = () => {
       <nav className="site-header__nav hidden bg-primary text-primary-foreground">
         <div className="container flex items-center gap-1 overflow-x-auto py-2">
           <Link to="/shop" className="px-3 py-1.5 text-sm font-medium hover:bg-primary-foreground/10 rounded transition-colors whitespace-nowrap">
-            All Products
+            {t("home.allProducts")}
           </Link>
           {categories.filter(c => c.name !== "All").slice(0, 6).map((cat) => (
             <Link
@@ -206,12 +206,12 @@ const Header = () => {
               to={`/shop?category=${encodeURIComponent(cat.name)}`}
               className="px-3 py-1.5 text-sm hover:bg-primary-foreground/10 rounded transition-colors whitespace-nowrap"
             >
-              {cat.name}
+              {t(`category.${cat.name}`, cat.name)}
             </Link>
           ))}
-          <Link to="/about" className="px-3 py-1.5 text-sm hover:bg-primary-foreground/10 rounded transition-colors whitespace-nowrap">About Us</Link>
-          <Link to="/blog" className="px-3 py-1.5 text-sm hover:bg-primary-foreground/10 rounded transition-colors whitespace-nowrap">Blog</Link>
-          <Link to="/contact" className="px-3 py-1.5 text-sm hover:bg-primary-foreground/10 rounded transition-colors whitespace-nowrap">Contact</Link>
+          <Link to="/about" className="px-3 py-1.5 text-sm hover:bg-primary-foreground/10 rounded transition-colors whitespace-nowrap">{t("nav.about")}</Link>
+          <Link to="/blog" className="px-3 py-1.5 text-sm hover:bg-primary-foreground/10 rounded transition-colors whitespace-nowrap">{t("nav.blog")}</Link>
+          <Link to="/contact" className="px-3 py-1.5 text-sm hover:bg-primary-foreground/10 rounded transition-colors whitespace-nowrap">{t("nav.contact")}</Link>
         </div>
       </nav>
 

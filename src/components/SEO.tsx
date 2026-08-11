@@ -3,6 +3,7 @@ import { useLocation } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
 import { slugify } from "@/lib/utils";
 import { useProducts } from "@/hooks/useProducts";
+import { localizeProductName } from "@/lib/productLocalization";
 
 const SITE_URL = "https://annapurnaagroindustries.com";
 const DEFAULT_IMAGE = `${SITE_URL}/favicon.png`;
@@ -51,11 +52,12 @@ const SEO = () => {
       ? products.find((item) => item.id === productSlug || item.slug === productSlug || slugify(item.name) === productSlug)
       : undefined;
     const base = pageMeta[pathname] || pageMeta["/"];
+    const localizedProductName = product ? localizeProductName(product.name, language) : "";
     const title = product
-      ? `${product.name} Price & Details | Annapurna Agro Industries`
+      ? `${localizedProductName} Price & Details | Annapurna Agro Industries`
       : base.title;
     const description = product
-      ? `${product.name}: ${product.description} Get price, specifications and expert assistance from Annapurna Agro Industries.`
+      ? `${localizedProductName}: ${product.description} Get price, specifications and expert assistance from Annapurna Agro Industries.`
       : base.description;
     const canonicalPath = pathname === "/" ? "/" : pathname.replace(/\/$/, "");
     const canonical = `${SITE_URL}${canonicalPath}`;
@@ -68,11 +70,11 @@ const SEO = () => {
     setMeta('meta[property="og:url"]', "property", "og:url", canonical);
     setMeta('meta[property="og:type"]', "property", "og:type", product ? "product" : "website");
     setMeta('meta[property="og:image"]', "property", "og:image", image);
-    setMeta('meta[property="og:image:alt"]', "property", "og:image:alt", product ? `${product.name} agricultural equipment` : "Annapurna Agro Industries official logo");
+    setMeta('meta[property="og:image:alt"]', "property", "og:image:alt", product ? `${localizedProductName} agricultural equipment` : "Annapurna Agro Industries official logo");
     setMeta('meta[name="twitter:title"]', "name", "twitter:title", title);
     setMeta('meta[name="twitter:description"]', "name", "twitter:description", description);
     setMeta('meta[name="twitter:image"]', "name", "twitter:image", image);
-    setMeta('meta[name="twitter:image:alt"]', "name", "twitter:image:alt", product ? `${product.name} agricultural equipment` : "Annapurna Agro Industries official logo");
+    setMeta('meta[name="twitter:image:alt"]', "name", "twitter:image:alt", product ? `${localizedProductName} agricultural equipment` : "Annapurna Agro Industries official logo");
 
     let canonicalLink = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonicalLink) {
@@ -104,7 +106,7 @@ const SEO = () => {
     schema.textContent = JSON.stringify(product ? {
       "@context": "https://schema.org",
       "@type": "Product",
-      name: product.name,
+      name: localizedProductName,
       image: [product.image, product.image2, ...(product.images || [])].filter(Boolean),
       description: product.description,
       sku: product.id,

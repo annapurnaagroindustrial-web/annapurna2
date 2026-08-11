@@ -118,7 +118,7 @@ const Shop = () => {
           {/* Sidebar */}
           <aside className="hidden w-64 shrink-0 md:block">
             <div className="sticky top-36 rounded-2xl border border-border/70 bg-card p-4 shadow-sm">
-              <div className="mb-4 flex items-center gap-2"><span className="grid h-9 w-9 place-items-center rounded-xl bg-primary/10 text-primary"><SlidersHorizontal className="h-4 w-4" /></span><div><h3 className="font-bold text-foreground">Categories</h3><p className="text-[11px] text-muted-foreground">Find the right equipment</p></div></div>
+              <div className="mb-4 flex items-center gap-2"><span className="grid h-9 w-9 place-items-center rounded-xl bg-primary/10 text-primary"><SlidersHorizontal className="h-4 w-4" /></span><div><h3 className="font-bold text-foreground">{t("shop.categories")}</h3><p className="text-[11px] text-muted-foreground">{t("shop.findRight")}</p></div></div>
               <ul className="space-y-1">
                 {categories.map((cat) => (
                   <li key={cat.name}>
