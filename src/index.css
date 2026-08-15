@@ -433,12 +433,31 @@
 
   .location-testimonials__track {
     @apply flex w-max gap-3 px-3;
-    animation: location-testimonials-scroll 34s linear infinite;
+    animation: location-testimonials-scroll 40s linear infinite;
     will-change: transform;
+    backface-visibility: hidden;
   }
 
   .location-testimonials__card {
     @apply w-[280px] shrink-0 rounded-xl border border-white/15 bg-white/[0.08] p-4 shadow-lg backdrop-blur-sm sm:w-[320px];
+  }
+
+  .location-cta {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-6 font-bold shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0;
+  }
+
+  .location-cta--green,
+  .location-product-cta--green {
+    @apply bg-[#17ad5b] text-white hover:bg-[#10994f];
+  }
+
+  .location-cta--yellow,
+  .location-product-cta--yellow {
+    @apply border border-[#f0b600] bg-[#ffc720] text-[#153b28] hover:bg-[#f5b800];
+  }
+
+  .location-product-cta {
+    @apply mt-3 inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg px-2 text-[10px] font-bold shadow-sm transition active:scale-[.98] md:text-xs;
   }
 
   .location-testimonials:hover .location-testimonials__track,
@@ -449,13 +468,14 @@
 
   @media (max-width: 639px) {
     .location-landing .container { @apply px-4; }
-    .location-testimonials__track { animation-duration: 26s; }
-    .location-testimonials__card { @apply w-[calc(100vw-3.5rem)] max-w-[310px]; }
+    .location-testimonials__track { @apply gap-2 px-2; animation-duration: 32s; }
+    .location-testimonials__card { @apply w-[calc(100vw-4.5rem)] max-w-[292px] p-3; }
+    .location-testimonials__card > p { @apply line-clamp-3 text-xs leading-5; }
+    .location-cta { @apply min-h-11 w-full px-4 text-sm; }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .location-testimonials__track { animation: none; }
-    .location-testimonials { overflow-x: auto; }
+    .location-testimonials__track { animation-duration: 55s; }
   }
 }
 
