@@ -8,7 +8,7 @@ const equipment = [
   ["Tractor Mounted Sprayers", "Sprayer", "/images/categories/sprayers.webp"],
   ["Rotavators", "Rotovators", "/images/categories/rotavators.webp"],
   ["Ploughs", "Ploughs", "/images/categories/ploughs.webp"],
-  ["Cultivators", "Cultivator", "/images/categories/rotavators.webp"],
+  ["Cultivators", "Cultivator", "/images/categories/cultivator.webp"],
   ["Balers", "Baling Machines", "/images/categories/balers.webp"],
   ["Seed Drills", "Seed Drilling Equipment", "/images/categories/seed-drills.webp"],
 ];
@@ -76,9 +76,9 @@ const GoogleAdsLanding = () => {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 md:py-14">
-        <div className="text-center"><p className="text-xs font-bold uppercase tracking-[.18em] text-[#a87400]">Choose your equipment</p><h2 className="mt-2 text-2xl font-black text-[#075c35] sm:text-3xl">Popular Farm Machinery</h2><p className="mx-auto mt-2 max-w-2xl text-sm text-[#637168]">Select a category to compare available products and specifications.</p></div>
-        <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-          {equipment.map(([name, category, image]) => <Link key={name} to={`/shop?category=${encodeURIComponent(category)}`} className="group rounded-xl border border-[#dfe7df] bg-white p-3 text-center shadow-sm transition hover:-translate-y-1 hover:border-[#0b7043]/40 hover:shadow-lg"><img src={image} alt={`${name} agricultural machinery`} width="220" height="165" loading="lazy" decoding="async" className="aspect-[4/3] w-full object-contain" /><h3 className="mt-2 text-xs font-bold text-[#193629] group-hover:text-[#075c35]">{name}</h3></Link>)}
+        <div className="hidden text-center md:block"><p className="text-xs font-bold uppercase tracking-[.18em] text-[#a87400]">Choose your equipment</p><h2 className="mt-2 text-2xl font-black text-[#075c35] sm:text-3xl">Popular Farm Machinery</h2><p className="mx-auto mt-2 max-w-2xl text-sm text-[#637168]">Select a category to compare available products and specifications.</p></div>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:mt-7 lg:grid-cols-6">
+          {equipment.map(([name, category, image]) => <Link key={name} to={`/shop?category=${encodeURIComponent(category)}`} className="group rounded-xl border border-[#dfe7df] bg-white p-3 text-center shadow-sm transition hover:-translate-y-1 hover:border-[#0b7043]/40 hover:shadow-lg"><img src={image} alt={`${name} agricultural machinery`} width="220" height="165" loading="lazy" decoding="async" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = category === "Cultivator" ? "/images/categories/ploughs.webp" : "/images/categories/sprayers.webp"; }} className="aspect-[4/3] w-full object-contain" /><h3 className="mt-2 text-xs font-bold text-[#193629] group-hover:text-[#075c35]">{name}</h3></Link>)}
         </div>
       </section>
 
