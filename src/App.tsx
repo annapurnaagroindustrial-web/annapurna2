@@ -4,7 +4,6 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "@/context/AuthContext";
 import { SiteThemeProvider } from "@/context/SiteThemeContext";
 import { LanguageProvider } from "@/context/LanguageContext";
-import LanguageWelcomeModal from "@/components/LanguageWelcomeModal";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
@@ -50,7 +49,6 @@ const AdminSettings = lazy(() => import("./pages/admin/AdminSettings"));
 
 const App = () => (
   <LanguageProvider>
-      <LanguageWelcomeModal />
       <SiteThemeProvider>
           <Toaster />
           <BrowserRouter>
