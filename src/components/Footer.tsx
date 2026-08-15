@@ -9,6 +9,7 @@ const Footer = () => {
   const quickLinks = [
     [t("nav.home"), "/"], [t("common.products"), "/shop"], [t("nav.about"), "/about"],
     [t("nav.blog"), "/blog"], [t("nav.contact"), "/contact"],
+    ["Service Areas", "/service-areas"],
     ["Telangana", "/telangana"], ["Andhra Pradesh", "/andhra-pradesh"],
   ];
   const equipmentLinks = [

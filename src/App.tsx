@@ -20,6 +20,10 @@ const Contact = lazy(() => import("./pages/Contact"));
 const Blog = lazy(() => import("./pages/Blog"));
 const StateService = lazy(() => import("./pages/StateService"));
 const EquipmentLanding = lazy(() => import("./pages/EquipmentLanding"));
+const GoogleAdsLanding = lazy(() => import("./pages/GoogleAdsLanding"));
+const WestGodavariService = lazy(() => import("./pages/WestGodavariService"));
+const ServiceAreas = lazy(() => import("./pages/ServiceAreas"));
+const LocationLanding = lazy(() => import("./pages/LocationLanding"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const Login = lazy(() => import("./pages/Login"));
 const Signup = lazy(() => import("./pages/Signup"));
@@ -67,6 +71,9 @@ const App = () => (
                 <Route path="settings" element={<AdminSettings />} />
               </Route>
 
+              {/* Focused paid-campaign landing page without site navigation distractions */}
+              <Route path="/agricultural-equipment-offer" element={<GoogleAdsLanding />} />
+
               {/* Public routes with header/footer */}
               <Route
                 path="*"
@@ -83,6 +90,9 @@ const App = () => (
                       <Route path="/blog" element={<Blog />} />
                       <Route path="/telangana" element={<StateService />} />
                       <Route path="/andhra-pradesh" element={<StateService />} />
+                      <Route path="/andhra-pradesh/west-godavari-farm-equipment" element={<WestGodavariService />} />
+                      <Route path="/service-areas" element={<ServiceAreas />} />
+                      <Route path="/andhra-pradesh/west-godavari/:town" element={<LocationLanding />} />
                       <Route path="/farm-equipment/:slug" element={<EquipmentLanding />} />
                       <Route path="/login" element={<AuthProvider><Login /></AuthProvider>} />
                       <Route path="/signup" element={<AuthProvider><Signup /></AuthProvider>} />

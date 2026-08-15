@@ -6,6 +6,8 @@ import { useProducts } from "@/hooks/useProducts";
 import { localizeProductName } from "@/lib/productLocalization";
 import { products as staticProducts } from "@/data/products";
 import { getEquipmentLanding } from "@/data/equipmentLanding";
+import { allServiceAreas } from "@/data/serviceAreas";
+import { getWestGodavariLocation } from "@/data/westGodavariLocations";
 
 const SITE_URL = "https://www.annapurnaagroindustries.com";
 const DEFAULT_IMAGE = `${SITE_URL}/images/themes/annapurna-agro-editorial-harvest-tractor-hero.webp`;
@@ -59,6 +61,18 @@ const pageMeta: Record<string, { title: string; description: string }> = {
     title: "Agricultural Machinery in Andhra Pradesh | Annapurna Agro",
     description: "Explore sprayers, rotavators, ploughs, cultivators and farm machinery in Andhra Pradesh with product guidance, subsidy information and delivery support.",
   },
+  "/agricultural-equipment-offer": {
+    title: "Agricultural Equipment Price & Offers | Annapurna Agro",
+    description: "Get agricultural equipment prices, availability, subsidy guidance and delivery support for sprayers, rotavators, ploughs, cultivators and balers.",
+  },
+  "/andhra-pradesh/west-godavari-farm-equipment": {
+    title: "Agricultural Equipment in West Godavari | Annapurna Agro",
+    description: "Find sprayers, pumps, power weeders and irrigation equipment for paddy, cocoa, oil palm and coconut farms across Bhimavaram, Tadepalligudem, Tanuku, Palakollu and Narasapuram.",
+  },
+  "/service-areas": {
+    title: "Farm Equipment Service Areas | AP & Telangana",
+    description: "Agricultural equipment pricing, subsidy guidance and delivery support across major towns in Andhra Pradesh and Telangana. Find your nearest Annapurna Agro service area.",
+  },
 };
 
 const teluguLocationMeta: Record<string, { title: string; description: string }> = {
@@ -104,12 +118,18 @@ const SEO = () => {
       ? teluguLocationMeta[pathname]
       : pageMeta[pathname] || pageMeta["/"];
     const serviceState = pathname === "/telangana" ? "Telangana" : pathname === "/andhra-pradesh" ? "Andhra Pradesh" : null;
+    const isWestGodavari = pathname === "/andhra-pradesh/west-godavari-farm-equipment";
+    const isServiceAreas = pathname === "/service-areas";
+    const locationMatch = pathname.match(/^\/andhra-pradesh\/west-godavari\/([^/]+)-farm-equipment$/);
+    const townLanding = getWestGodavariLocation(locationMatch?.[1]);
     const localizedProductName = product ? localizeProductName(product.name, language) : "";
     const title = product
       ? concise(`${localizedProductName} | Annapurna Agro`, 60)
+      : townLanding ? concise(`Agricultural Equipment in ${townLanding.name} | Annapurna Agro`, 60)
       : base.title;
     const description = product
       ? concise(`Buy ${localizedProductName} in India. View features, specifications, availability, delivery and subsidy guidance from Annapurna Agro Industries.`, 155)
+      : townLanding ? concise(`Find sprayers, rotavators, power weeders and farm machinery in ${townLanding.name}, Andhra Pradesh. Get pricing, delivery and subsidy guidance.`, 155)
       : base.description;
     const canonicalPath = pathname === "/" ? "/" : pathname.replace(/\/$/, "");
     const canonical = `${SITE_URL}${canonicalPath}`;
@@ -227,6 +247,25 @@ const SEO = () => {
           { "@type": "ListItem", position: 3, name: localizedProductName, item: canonical },
         ],
       }],
+    } : townLanding ? {
+      "@context": "https://schema.org",
+      "@graph": [{
+        "@type": "Service",
+        "@id": `${canonical}#service`,
+        name: `Agricultural equipment sales and delivery support in ${townLanding.name}`,
+        description,
+        url: canonical,
+        serviceType: ["Agricultural sprayers", "Rotavators", "Power weeders", "Farm machinery"],
+        areaServed: { "@type": "City", name: townLanding.name, containedInPlace: { "@type": "AdministrativeArea", name: `${townLanding.district}, Andhra Pradesh` } },
+        provider: { "@type": "LocalBusiness", "@id": `${SITE_URL}/#organization`, name: "Annapurna Agro Industries", telephone: "+91-9885291682" },
+      }, {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "Andhra Pradesh", item: `${SITE_URL}/andhra-pradesh` },
+          { "@type": "ListItem", position: 3, name: townLanding.name, item: canonical },
+        ],
+      }],
     } : equipmentLanding ? {
       "@context": "https://schema.org",
       "@graph": [{
@@ -244,6 +283,43 @@ const SEO = () => {
           { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
           { "@type": "ListItem", position: 2, name: "Farm Equipment", item: `${SITE_URL}/shop` },
           { "@type": "ListItem", position: 3, name: equipmentLanding.heading, item: canonical },
+        ],
+      }],
+    } : isServiceAreas ? {
+      "@context": "https://schema.org",
+      "@graph": [{
+        "@type": "Service",
+        "@id": `${canonical}#service`,
+        name: "Agricultural equipment sales and delivery support in Andhra Pradesh and Telangana",
+        description,
+        url: canonical,
+        serviceType: ["Agricultural machinery", "Farm equipment", "Product guidance", "Delivery support"],
+        areaServed: allServiceAreas.map(({ name, state }) => ({ "@type": "City", name, containedInPlace: { "@type": "State", name: state } })),
+        provider: { "@type": "LocalBusiness", "@id": `${SITE_URL}/#organization`, name: "Annapurna Agro Industries", telephone: "+91-9885291682" },
+      }, {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "Service Areas", item: canonical },
+        ],
+      }],
+    } : isWestGodavari ? {
+      "@context": "https://schema.org",
+      "@graph": [{
+        "@type": "Service",
+        "@id": `${canonical}#service`,
+        name: "Agricultural equipment sales and support in West Godavari",
+        description,
+        url: canonical,
+        serviceType: ["Agricultural sprayers", "Agricultural pumps", "Power weeders", "Irrigation equipment"],
+        areaServed: ["Bhimavaram", "Tadepalligudem", "Tanuku", "Palakollu", "Narasapuram"].map((name) => ({ "@type": "City", name, containedInPlace: { "@type": "AdministrativeArea", name: "West Godavari, Andhra Pradesh" } })),
+        provider: { "@type": "LocalBusiness", "@id": `${SITE_URL}/#organization`, name: "Annapurna Agro Industries", telephone: "+91-9885291682" },
+      }, {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "Andhra Pradesh", item: `${SITE_URL}/andhra-pradesh` },
+          { "@type": "ListItem", position: 3, name: "West Godavari Farm Equipment", item: canonical },
         ],
       }],
     } : serviceState ? {
