@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { Search, Menu, X, Phone, Tractor, Wheat, Landmark, Truck, ShieldCheck, ChevronDown, Languages } from "lucide-react";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import { useProducts } from "@/hooks/useProducts";
-import logo from "@/assets/annapurna-agro-industries-logo.png";
+import logo from "@/assets/annapurna-agro-industries-logo-128.png";
 import { slugify } from "@/lib/utils";
 import { useSiteTheme } from "@/context/SiteThemeContext";
 import { languageOptions, useLanguage } from "@/context/LanguageContext";
@@ -107,16 +107,39 @@ const Header = () => {
         <div className="site-header__main-inner container flex items-center gap-2 py-3 md:gap-5 lg:py-4">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2 shrink-0">
-            <img src={logo} alt="Annapurna Agro Industries agricultural equipment manufacturer logo" width="180" height="72" loading="eager" decoding="async" className="h-9 w-auto md:h-14" />
+            <img src={logo} alt="Annapurna Agro Industries agricultural equipment manufacturer logo" width="128" height="128" loading="eager" decoding="async" className="h-9 w-9 object-contain md:h-14 md:w-14" />
             <div className="hidden lg:block">
-              <h1 className="text-sm font-bold text-foreground leading-tight">Annapurna Agro</h1>
+              <p className="text-sm font-bold text-foreground leading-tight">Annapurna Agro</p>
               <p className="text-xs text-muted-foreground">Industries</p>
             </div>
           </Link>
 
           <nav className="site-header__desktop-links hidden flex-1 items-center justify-center gap-5 lg:flex xl:gap-7">
             <Link to="/" className="site-header__desktop-link site-header__desktop-link--active">{t("nav.home")}</Link>
-            <Link to="/shop" className="site-header__desktop-link flex items-center gap-1">{t("nav.shop")} <ChevronDown className="h-3.5 w-3.5" /></Link>
+            <div className="group relative">
+              <Link to="/shop" className="site-header__desktop-link flex items-center gap-1" aria-haspopup="true">
+                {t("nav.shop")} <ChevronDown className="h-3.5 w-3.5 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
+              </Link>
+              <div className="invisible absolute left-1/2 top-full z-[70] w-[32rem] -translate-x-1/2 translate-y-2 pt-4 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                <div className="overflow-hidden rounded-2xl border border-border bg-card p-3 shadow-2xl">
+                  <Link to="/shop" className="mb-2 flex items-center justify-between rounded-xl bg-primary px-4 py-3 text-sm font-bold text-primary-foreground transition hover:opacity-90">
+                    <span>{t("header.shopAll")}</span><span>{products.length} {t("shop.products")}</span>
+                  </Link>
+                  <div className="grid grid-cols-2 gap-1">
+                    {categories.filter((category) => category.name !== "All").map((category) => (
+                      <Link
+                        key={category.name}
+                        to={`/shop?category=${encodeURIComponent(category.name)}`}
+                        className="flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-semibold text-foreground transition hover:bg-primary/10 hover:text-primary"
+                      >
+                        <span>{t(`category.${category.name}`, category.name)}</span>
+                        <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] text-muted-foreground">{category.count}</span>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
             <Link to="/about" className="site-header__desktop-link">{t("nav.about")}</Link>
             <Link to="/contact" className="site-header__desktop-link">{t("nav.services")}</Link>
             <Link to="/blog" className="site-header__desktop-link">{t("nav.subsidy")}</Link>
@@ -198,7 +221,7 @@ const Header = () => {
       <nav className="site-header__nav hidden bg-primary text-primary-foreground">
         <div className="container flex items-center gap-1 overflow-x-auto py-2">
           <Link to="/shop" className="px-3 py-1.5 text-sm font-medium hover:bg-primary-foreground/10 rounded transition-colors whitespace-nowrap">
-            All Products
+            {t("home.allProducts")}
           </Link>
           {categories.filter(c => c.name !== "All").slice(0, 6).map((cat) => (
             <Link
@@ -206,12 +229,12 @@ const Header = () => {
               to={`/shop?category=${encodeURIComponent(cat.name)}`}
               className="px-3 py-1.5 text-sm hover:bg-primary-foreground/10 rounded transition-colors whitespace-nowrap"
             >
-              {cat.name}
+              {t(`category.${cat.name}`, cat.name)}
             </Link>
           ))}
-          <Link to="/about" className="px-3 py-1.5 text-sm hover:bg-primary-foreground/10 rounded transition-colors whitespace-nowrap">About Us</Link>
-          <Link to="/blog" className="px-3 py-1.5 text-sm hover:bg-primary-foreground/10 rounded transition-colors whitespace-nowrap">Blog</Link>
-          <Link to="/contact" className="px-3 py-1.5 text-sm hover:bg-primary-foreground/10 rounded transition-colors whitespace-nowrap">Contact</Link>
+          <Link to="/about" className="px-3 py-1.5 text-sm hover:bg-primary-foreground/10 rounded transition-colors whitespace-nowrap">{t("nav.about")}</Link>
+          <Link to="/blog" className="px-3 py-1.5 text-sm hover:bg-primary-foreground/10 rounded transition-colors whitespace-nowrap">{t("nav.blog")}</Link>
+          <Link to="/contact" className="px-3 py-1.5 text-sm hover:bg-primary-foreground/10 rounded transition-colors whitespace-nowrap">{t("nav.contact")}</Link>
         </div>
       </nav>
 
@@ -231,7 +254,19 @@ const Header = () => {
               </select>
             </div>
             <Link to="/" onClick={() => setMobileMenuOpen(false)} className="farmer-mobile-menu__item block rounded-lg px-3 py-2.5 text-sm font-semibold text-foreground hover:bg-primary/5">{t("nav.home")}</Link>
-            <Link to="/shop" onClick={() => setMobileMenuOpen(false)} className="farmer-mobile-menu__item block rounded-lg px-3 py-2.5 text-sm font-semibold text-foreground hover:bg-primary/5">{t("header.shopAll")}</Link>
+            <details className="farmer-mobile-menu__item group rounded-lg border border-primary/10 bg-primary/[0.035]">
+              <summary className="flex cursor-pointer list-none items-center justify-between px-3 py-2.5 text-sm font-semibold text-foreground">
+                {t("nav.shop")}<ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" />
+              </summary>
+              <div className="grid grid-cols-2 gap-1 border-t border-primary/10 p-2">
+                <Link to="/shop" onClick={() => setMobileMenuOpen(false)} className="col-span-2 rounded-md bg-primary px-3 py-2 text-xs font-bold text-primary-foreground">{t("header.shopAll")}</Link>
+                {categories.filter((category) => category.name !== "All").map((category) => (
+                  <Link key={category.name} to={`/shop?category=${encodeURIComponent(category.name)}`} onClick={() => setMobileMenuOpen(false)} className="flex min-h-10 items-center justify-between gap-1 rounded-md px-2.5 py-2 text-xs font-semibold text-foreground hover:bg-primary/10">
+                    <span>{t(`category.${category.name}`, category.name)}</span><span className="text-[10px] text-muted-foreground">{category.count}</span>
+                  </Link>
+                ))}
+              </div>
+            </details>
 
             <Link to="/about" onClick={() => setMobileMenuOpen(false)} className="farmer-mobile-menu__item block rounded-lg px-3 py-2.5 text-sm font-semibold text-foreground hover:bg-primary/5">{t("nav.about")}</Link>
             <Link to="/contact" onClick={() => setMobileMenuOpen(false)} className="farmer-mobile-menu__item block rounded-lg px-3 py-2.5 text-sm font-semibold text-foreground hover:bg-primary/5">{t("nav.services")}</Link>

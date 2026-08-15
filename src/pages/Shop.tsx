@@ -118,7 +118,7 @@ const Shop = () => {
           {/* Sidebar */}
           <aside className="hidden w-64 shrink-0 md:block">
             <div className="sticky top-36 rounded-2xl border border-border/70 bg-card p-4 shadow-sm">
-              <div className="mb-4 flex items-center gap-2"><span className="grid h-9 w-9 place-items-center rounded-xl bg-primary/10 text-primary"><SlidersHorizontal className="h-4 w-4" /></span><div><h3 className="font-bold text-foreground">Categories</h3><p className="text-[11px] text-muted-foreground">Find the right equipment</p></div></div>
+              <div className="mb-4 flex items-center gap-2"><span className="grid h-9 w-9 place-items-center rounded-xl bg-primary/10 text-primary"><SlidersHorizontal className="h-4 w-4" /></span><div><h3 className="font-bold text-foreground">{t("shop.categories")}</h3><p className="text-[11px] text-muted-foreground">{t("shop.findRight")}</p></div></div>
               <ul className="space-y-1">
                 {categories.map((cat) => (
                   <li key={cat.name}>
@@ -141,7 +141,7 @@ const Shop = () => {
           {/* Products */}
           <div className="flex-1">
             <div className="mb-5 flex items-end justify-between gap-3">
-              <div><p className="text-xs font-semibold uppercase tracking-wider text-primary">{t("shop.collection")}</p><h2 className="mt-0.5 text-xl font-black text-foreground sm:text-2xl">{categoryParam === "All" ? t("shop.allProducts") : t(`category.${categoryParam}`, categoryParam)}</h2></div>
+              <div><p className="text-xs font-semibold uppercase tracking-wider text-primary">{t("shop.collection")}</p><h1 className="mt-0.5 text-xl font-black text-foreground sm:text-2xl">{categoryParam === "All" ? t("shop.allProducts") : t(`category.${categoryParam}`, categoryParam)}</h1></div>
               <p className="shrink-0 rounded-full bg-muted px-3 py-1.5 text-xs font-semibold text-muted-foreground">{filteredProducts.length} {t("shop.products")}</p>
             </div>
 

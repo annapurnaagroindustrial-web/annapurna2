@@ -19,6 +19,11 @@ const LanguageWelcomeModal = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
+    if (window.location.pathname === "/agricultural-equipment-offer") {
+      setIsOpen(false);
+      document.body.style.overflow = "";
+      return;
+    }
     const queryLanguage = new URLSearchParams(window.location.search).get("lang");
     if (queryLanguage && choices.some((choice) => choice.code === queryLanguage)) {
       localStorage.setItem("annapurna-language-selected", "true");

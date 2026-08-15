@@ -1,16 +1,8 @@
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
 import { ArrowRight, Award, Headphones, Shield, Truck, Landmark, Search } from "lucide-react";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import { useSiteTheme } from "@/context/SiteThemeContext";
 import { useLanguage } from "@/context/LanguageContext";
-
-const trustBadges = [
-  { icon: Shield, title: "Government Subsidy", detail: "Approved assistance available" },
-  { icon: Truck, title: "Door Step Service", detail: "Reliable support at your farm" },
-  { icon: Award, title: "1 Year Warranty", detail: "Assured quality and peace of mind" },
-  { icon: Headphones, title: "Expert Guidance", detail: "Help choosing the right machine" },
-];
 
 const themeContent = {
   editorial: {
@@ -51,6 +43,12 @@ const HeroBanner = () => {
     description: t("hero.description"),
     primary: t("hero.shop"),
   };
+  const trustBadges = [
+    { icon: Shield, title: t("trust.subsidy"), detail: t("trust.subsidyDetail") },
+    { icon: Truck, title: t("header.delivery"), detail: t("trust.deliveryDetail") },
+    { icon: Award, title: t("header.warranty"), detail: t("trust.warrantyDetail") },
+    { icon: Headphones, title: t("trust.guidance"), detail: t("trust.guidanceDetail") },
+  ];
 
   return (
     <section className="home-hero" data-theme-hero={theme}>
@@ -67,28 +65,22 @@ const HeroBanner = () => {
         <div className="home-hero__overlay" />
       </div>
       <div className="container home-hero__inner">
-        <motion.div
-          key={theme}
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55 }}
-          className="home-hero__copy"
-        >
+        <div key={theme} className="home-hero__copy">
           <p className="home-hero__eyebrow">{localizedContent.eyebrow}</p>
           <h1><strong>{localizedContent.titleLead}</strong><span>{localizedContent.titleRest}</span></h1>
           <p className="home-hero__description">{localizedContent.description}</p>
           {theme === "editorial" && (
             <div className="home-hero__proof">
-              <span><Landmark className="h-6 w-6" /> Government<br />Subsidy Available</span>
-              <span><Truck className="h-6 w-6" /> Door Step<br />Service</span>
-              <span><Shield className="h-6 w-6" /> 1 Year<br />Warranty</span>
+              <span><Landmark className="h-6 w-6" /> {t("hero.govtShort")}</span>
+              <span><Truck className="h-6 w-6" /> {t("header.delivery")}</span>
+              <span><Shield className="h-6 w-6" /> {t("header.warranty")}</span>
             </div>
           )}
           {theme === "marketplace" && (
             <form className="home-hero__finder" action="/shop">
               <Search className="h-5 w-5" />
-              <input name="search" placeholder="Find Your Equipment" aria-label="Find your equipment" />
-              <button type="submit">Shop Now</button>
+              <input name="search" placeholder={t("hero.find")} aria-label={t("hero.find")} />
+              <button type="submit">{t("hero.shopNow")}</button>
             </form>
           )}
           <div className="home-hero__actions">
@@ -104,16 +96,16 @@ const HeroBanner = () => {
               <WhatsAppIcon className="h-4 w-4" /> {t("hero.expert")}
             </a>
           </div>
-        </motion.div>
+        </div>
         <div className="home-hero__dots" aria-hidden="true"><span /><span /><span /></div>
       </div>
 
       {theme === "showroom" && (
         <form className="home-showroom-search" action="/shop">
-          <strong><Search className="h-7 w-7" /> Search by product or category</strong>
-          <select name="category" aria-label="Select category"><option value="">Select Category</option><option>Sprayer</option><option>Rotovators</option><option>Ploughs</option></select>
-          <select name="type" aria-label="Select equipment type"><option value="">Select Equipment Type</option><option>Tractor Mounted</option><option>Self Propelled</option></select>
-          <button type="submit">Search Equipment</button>
+          <strong><Search className="h-7 w-7" /> {t("hero.searchBy")}</strong>
+          <select name="category" aria-label={t("hero.selectCategory")}><option value="">{t("hero.selectCategory")}</option><option>{t("category.Sprayer")}</option><option>{t("category.Rotovators")}</option><option>{t("category.Ploughs")}</option></select>
+          <select name="type" aria-label={t("hero.selectType")}><option value="">{t("hero.selectType")}</option><option>{t("hero.tractorMounted")}</option><option>{t("hero.selfPropelled")}</option></select>
+          <button type="submit">{t("hero.searchEquipment")}</button>
         </form>
       )}
 

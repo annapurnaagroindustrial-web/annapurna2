@@ -21,7 +21,6 @@ import {
 import { useProducts } from "@/hooks/useProducts";
 import ProductCard from "@/components/ProductCard";
 import HeroBanner from "@/components/HeroBanner";
-import { motion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 
 const categoryIcons: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -276,7 +275,7 @@ const Index = () => {
           <div className="flex items-center justify-between mb-6">
             <h2 className="text-2xl font-bold text-foreground">{t("home.allProducts")}</h2>
             <Link to="/shop" className="flex items-center gap-1 text-sm font-semibold text-primary hover:underline">
-              See All 40+ Products <ArrowRight className="h-4 w-4" />
+              {t("home.seeAll")} <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -290,30 +289,29 @@ const Index = () => {
       {/* Features */}
       <section className="home-features py-10 bg-card">
         <div className="container">
-          <h2 className="text-2xl font-bold text-foreground text-center mb-8">Why Choose Us?</h2>
+          <h2 className="text-2xl font-bold text-foreground text-center mb-8">{t("home.why")}</h2>
           <div className="grid md:grid-cols-3 gap-6">
             {[
               {
-                title: "Efficient Equipment",
-                desc: "Top-quality agricultural machinery including tractor-mounted sprayers, rotavators, and cultivators designed to improve farming efficiency.",
+                title: t("home.efficient"),
+                desc: t("home.efficientText"),
               },
               {
-                title: "Secure Transactions",
-                desc: "We prioritize customer satisfaction and security with smooth, reliable payment and ordering processes.",
+                title: t("home.secure"),
+                desc: t("home.secureText"),
               },
               {
-                title: "Dedicated Support",
-                desc: "Our expert team is always available with inquiries, product details, and after-sales support for your farming needs.",
+                title: t("home.support"),
+                desc: t("home.supportText"),
               },
             ].map((feature) => (
-              <motion.div
+              <div
                 key={feature.title}
-                whileHover={{ y: -4 }}
-                className="p-6 bg-background rounded-xl border border-border text-center"
+                className="p-6 bg-background rounded-xl border border-border text-center transition-transform hover:-translate-y-1"
               >
                 <h3 className="text-lg font-bold text-foreground mb-2">{feature.title}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">{feature.desc}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>

@@ -1,52 +1,46 @@
-# Design QA — Premium product experience
+# Location Landing Page Design QA
 
-- Source visual truth: `C:\Users\octaleads\.codex\generated_images\019fd333-65cd-7250-ba2c-6fc4feba8cdb\exec-45cb2c08-17d0-4c42-8a13-18ccfdaf5cbe.png`
-- Implementation screenshot: `C:\Users\octaleads\Downloads\annapurna-agro-main\annapurna-agro-main\implementation-product.png`
-- Mobile screenshot: `C:\Users\octaleads\Downloads\annapurna-agro-main\annapurna-agro-main\implementation-product-mobile.png`
-- Combined comparison: `C:\Users\octaleads\Documents\Codex\2026-08-05\an\design-comparison.png`
-- Desktop viewport: 1440 × 1024 CSS px, device scale factor 1
-- Mobile viewport: 390 × 844 CSS px, device scale factor 1
-- Source and implementation pixels: 1440 × 1024 each; no density normalization required
-- State: English, Bharath Baler Matrix 1050 product detail, page top
+- Source visual truth: `C:/Users/octaleads/Documents/Codex/2026-08-05/an/location-source-mobile.png`
+- Implementation screenshot: `C:/Users/octaleads/Documents/Codex/2026-08-05/an/bhimavaram-landing-mobile.png`
+- Viewport: 390 x 844 CSS pixels
+- Source pixels: 390 x 844
+- Implementation pixels: 390 x 844
+- Density normalization: same browser, viewport and device scale
+- State: English, mobile, landing-page hero and primary actions visible
 
 ## Full-view comparison evidence
 
-The combined comparison verifies the selected option's region order and proportions: existing top/header bars, breadcrumb, large left gallery, right product information and specifications, trust strip, and the lower Why Annapurna/related-products split. Typography hierarchy, warm-white background, green/yellow palette, borders, radii, and dense commerce rhythm correspond to the source. The headless capture environment did not fetch the remote WordPress product raster; the implementation retains the real product URL and descriptive alt text, and the asset renders in the existing interactive localhost browser session.
+The existing service-area page and the Bhimavaram landing page were captured at the same mobile viewport. Both use the established Annapurna header, green-and-gold palette, rounded cards, typography hierarchy and app-style bottom navigation. The new landing page intentionally adds a stronger conversion hero and location-specific CTA.
 
-## Focused comparison evidence
+The browser security policy blocked loading the two captures into one combined comparison canvas. The individual rendered implementation was visually inspected and its responsive structure, content hierarchy, CTA visibility and horizontal overflow were verified.
 
-The hero product region was inspected at full resolution because it contains the critical typography, CTA, feature, trust, specification, gallery-arrow, thumbnail, and zoom affordances. A second focused crop was unnecessary because those controls remain readable in the equal-size 1440 × 1024 comparison.
+## Focused region evidence
+
+The testimonial region was separately inspected at the same mobile viewport. Farmer portraits, Telugu copy, rating stars and compact cards render correctly. The browser session had reduced-motion enabled, so the accessibility fallback displayed a horizontally scrollable row rather than motion.
 
 ## Findings
 
-- No actionable P0, P1, or P2 visual differences remain in the implemented product-detail structure.
-- Typography: weights, sizes, wrapping, hierarchy, and line height match the compact commerce reference.
-- Spacing/layout: the two-column split, gallery scale, information density, section boundaries, radii, and lower split match the source structure.
-- Colors/tokens: warm ivory, white, dark agricultural green, WhatsApp green, and harvest-yellow accents match the source direction.
-- Image quality/assets: real catalog product assets are used rather than placeholders or drawn substitutes. The missing raster in the automated screenshot is a headless-network capture limitation, not an asset replacement.
-- Copy/content: real product name, category, description, rating, reviews, features, stock status, and related catalogue data are used.
+- No broken layout, clipped controls, horizontal document overflow or missing primary content was found.
+- Strict side-by-side pixel comparison remains unavailable because the browser blocked the combined comparison URL.
 
 ## Comparison history
 
-1. Initial implementation comparison found the first-visit language modal obscuring the intended state. Fixed by treating an explicit valid `?lang=` URL selection as completed language selection.
-2. Post-fix evidence shows the intended product state with the complete option-1 layout. No remaining actionable P0/P1/P2 mismatch was found.
+- Initial route check found the dynamic town route redirecting to `/service-areas`.
+- The route parameter was corrected and retested.
+- Post-fix evidence confirms the Bhimavaram H1, four products, ten looping testimonial cards, location-prefilled WhatsApp links, canonical URL and City service schema.
 
 ## Primary interactions tested
 
-- Product detail route resolves and renders.
-- Production build and TypeScript checks pass.
-- Responsive desktop and mobile layouts render without product-content horizontal overflow.
-- Gallery arrows, thumbnails, image zoom, video item, WhatsApp CTA, breadcrumbs, and related product links are implemented.
+- Dynamic town route rendering
+- Product links and product-specific WhatsApp URL generation
+- Location-aware primary WhatsApp URLs
+- Mobile responsive layout
+- Testimonial slider reduced-motion fallback
 
-## Implementation checklist
+## Console errors checked
 
-- [x] Exact option-1 product-detail composition
-- [x] Functional gallery and zoom
-- [x] Product video remains inside gallery
-- [x] WhatsApp enquiry with product-specific text
-- [x] Trust and specifications sections
-- [x] Why Annapurna and related products
-- [x] Responsive mobile layout
-- [x] Matching premium catalogue card treatment on Shop
+- No page-blocking runtime error was observed during the final route verification.
 
-final result: passed
+final result: blocked
+
+Blocker: the required combined source-and-implementation comparison input was rejected by browser security policy. Functional and responsive checks passed.

@@ -24,7 +24,7 @@ const About = () => {
       <section
         className="relative text-primary-foreground py-16"
         style={{
-          backgroundImage: "url('https://annapurnaagroindustries.com/wp-content/uploads/2025/04/4-10.jpg')",
+          backgroundImage: "url('https://www.annapurnaagroindustries.com/wp-content/uploads/2025/04/4-10.jpg')",
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}

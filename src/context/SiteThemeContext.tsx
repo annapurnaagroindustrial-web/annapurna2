@@ -67,6 +67,7 @@ export const SiteThemeProvider = ({ children }: { children: React.ReactNode }) =
   useEffect(() => {
     if (getPreviewTheme()) return;
     let unsubscribe: (() => void) | undefined;
+    let timeoutId: number | undefined;
 
     const subscribe = async () => {
       try {
@@ -88,8 +89,16 @@ export const SiteThemeProvider = ({ children }: { children: React.ReactNode }) =
       }
     };
 
-    subscribe();
-    return () => unsubscribe?.();
+    const scheduleSubscription = () => subscribe();
+    // The cached theme is available synchronously, so Firestore can subscribe
+    // after first paint instead of competing with the hero on slower phones.
+    timeoutId = window.setTimeout(scheduleSubscription, 8000);
+    return () => {
+      if (timeoutId !== undefined) {
+        window.clearTimeout(timeoutId);
+      }
+      unsubscribe?.();
+    };
   }, [applyTheme]);
 
   const setTheme = useCallback(async (nextTheme: SiteTheme) => {
