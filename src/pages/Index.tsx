@@ -240,30 +240,38 @@ const Index = () => {
       </section>
 
       {/* About banner */}
-      <section className="home-about py-12 bg-card">
+      <section className="home-about bg-gradient-to-b from-card to-primary/[0.04] py-8 md:py-12">
         <div className="container">
-          <div className="bg-primary rounded-2xl p-8 md:p-12 text-primary-foreground">
-            <div className="max-w-2xl">
-              <h2 className="text-2xl md:text-3xl font-bold mb-4">{t("home.aboutTitle")}</h2>
-              <p className="opacity-80 mb-2 leading-relaxed">
+          <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-primary px-5 py-7 text-primary-foreground shadow-xl shadow-primary/15 md:p-12">
+            <div className="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full border-[26px] border-secondary/15" />
+            <div className="pointer-events-none absolute -bottom-20 -left-16 h-48 w-48 rounded-full bg-secondary/10 blur-2xl" />
+            <div className="relative max-w-2xl">
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-secondary/35 bg-secondary/10 px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.16em] text-secondary md:hidden">
+                <ShieldCheck className="h-3.5 w-3.5" /> {t("footer.certified")}
+              </div>
+              <h2 className="mb-3 text-2xl font-black leading-tight md:mb-4 md:text-3xl">{t("home.aboutTitle")}</h2>
+              <p className="mb-2 text-sm leading-6 text-primary-foreground/80 md:text-base md:leading-relaxed">
                 {t("home.aboutText")}
               </p>
-              <p className="opacity-80 mb-6 leading-relaxed">
+              <p className="mb-5 text-sm leading-6 text-primary-foreground/80 md:mb-6 md:text-base md:leading-relaxed">
                 {t("home.aboutText2")}
               </p>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <div className="grid grid-cols-2 gap-2.5 md:grid-cols-4 md:gap-4">
                 {[
                   { num: "40+", label: t("home.productsStat") },
                   { num: "1000+", label: t("home.farmersStat") },
                   { num: "14+", label: t("home.categoriesStat") },
                   { num: "1", label: t("home.warrantyStat") },
                 ].map((stat) => (
-                  <div key={stat.label} className="text-center">
-                    <p className="text-2xl font-bold text-secondary">{stat.num}</p>
-                    <p className="text-xs opacity-70">{stat.label}</p>
+                  <div key={stat.label} className="rounded-xl border border-white/10 bg-white/[0.07] px-2 py-3 text-center backdrop-blur-sm md:border-0 md:bg-transparent md:p-0">
+                    <p className="text-xl font-black text-secondary md:text-2xl">{stat.num}</p>
+                    <p className="mt-0.5 text-[10px] font-semibold text-primary-foreground/70 md:text-xs">{stat.label}</p>
                   </div>
                 ))}
               </div>
+              <Link to="/about" className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-secondary px-5 text-sm font-black text-secondary-foreground shadow-md transition active:scale-[.98] md:hidden">
+                {t("nav.about")} <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
           </div>
         </div>

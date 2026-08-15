@@ -34,8 +34,8 @@ const concise = (value: string, limit: number) => {
 
 const pageMeta: Record<string, { title: string; description: string }> = {
   "/": {
-    title: "Farm Machinery Manufacturer India | Annapurna Agro",
-    description: "Buy tractor-mounted sprayers, rotavators, ploughs, cultivators and balers from Annapurna Agro Industries, with service and enquiries across India.",
+    title: "Agricultural Equipment in Kalwakurthy | Annapurna Agro",
+    description: "Kalwakurthy agricultural equipment manufacturer supplying sprayers, rotavators, ploughs and balers to farmers across Telangana and Andhra Pradesh.",
   },
   "/shop": {
     title: "Farm Machinery & Agricultural Equipment | Annapurna Agro",
@@ -73,6 +73,12 @@ const pageMeta: Record<string, { title: string; description: string }> = {
     title: "Farm Equipment Service Areas | AP & Telangana",
     description: "Agricultural equipment pricing, subsidy guidance and delivery support across major towns in Andhra Pradesh and Telangana. Find your nearest Annapurna Agro service area.",
   },
+};
+
+const pageKeywords: Record<string, string> = {
+  "/": "agricultural equipment Kalwakurthy, farm machinery Kalwakurthy, agricultural equipment manufacturer Telangana, tractor mounted sprayer Telangana, farm equipment supplier Andhra Pradesh, rotavator dealer Telangana, agricultural machinery near Kalwakurthy, sprayers ploughs cultivators balers, Annapurna Agro Industries",
+  "/shop": "agricultural machinery, farm equipment, tractor mounted sprayers, rotavators, ploughs, cultivators, balers, seed drills, farm machinery India",
+  "/service-areas": "farm equipment service areas, agricultural machinery Telangana, agricultural equipment Andhra Pradesh, farm machinery delivery support",
 };
 
 const teluguLocationMeta: Record<string, { title: string; description: string }> = {
@@ -142,6 +148,7 @@ const SEO = () => {
     document.title = title;
     document.documentElement.lang = `${language}-IN`;
     setMeta('meta[name="description"]', "name", "description", description);
+    setMeta('meta[name="keywords"]', "name", "keywords", pageKeywords[pathname] || pageKeywords["/"]);
     setMeta('meta[property="og:title"]', "property", "og:title", title);
     setMeta('meta[property="og:description"]', "property", "og:description", description);
     setMeta('meta[property="og:url"]', "property", "og:url", canonical);
