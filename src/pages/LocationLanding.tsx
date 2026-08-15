@@ -90,13 +90,18 @@ const LocationLanding = () => {
       </div>
     </section>
 
+    <section className="overflow-hidden bg-white py-9 text-white md:hidden">
+      <div className="container max-w-6xl text-center"><h2 className="text-2xl font-black text-[#0b4b2d]">{copy.testimonials}</h2></div>
+      <div className="location-testimonials mt-6" aria-label="Farmer testimonials" tabIndex={0}><div className="location-testimonials__track">{[...reviews, ...reviews].map((review, index) => <article key={`mobile-${review.name}-${index}`} className="location-testimonials__card"><div className="flex items-center gap-3"><FarmerPortrait index={index % 5} /><div><strong className="block text-sm">{review.name}</strong><span className="text-xs text-white/60">{review.place}, ఆంధ్రప్రదేశ్</span><div className="mt-1 flex text-[#ffc72c]" aria-label="5 out of 5 stars">{[0,1,2,3,4].map((star) => <Star key={star} className="h-3 w-3 fill-current" />)}</div></div></div><p className="mt-3 text-sm leading-6 text-white/78">“{review.text}”</p></article>)}</div></div>
+    </section>
+
     <section className="container grid max-w-6xl gap-6 py-10 md:grid-cols-[1fr_.8fr] md:py-14">
       <div><p className="text-xs font-bold uppercase tracking-[.16em] text-[#a87400]">{copy.guidance}</p><h2 className="mt-2 text-2xl font-black text-primary md:text-3xl">{copy.equipmentAround} {location.name}</h2><p className="mt-4 leading-7 text-muted-foreground">{language === "en" ? `${location.farmNote} ` : ""}{copy.guidanceText}</p><div className="mt-5 flex flex-wrap gap-2">{location.crops.map((crop) => <span key={crop} className="rounded-full border border-primary/15 bg-white px-4 py-2 text-sm font-bold text-primary">{crop}</span>)}</div></div>
       <div className="grid grid-cols-2 gap-3 rounded-2xl border border-border bg-white p-5 shadow-sm"><div className="rounded-xl bg-[#eef7f0] p-4"><Truck className="h-6 w-6 text-primary" /><strong className="mt-3 block text-sm">{copy.delivery}</strong><span className="mt-1 block text-xs leading-5 text-muted-foreground">{copy.deliveryText}</span></div><div className="rounded-xl bg-[#fff8df] p-4"><ShieldCheck className="h-6 w-6 text-[#a87400]" /><strong className="mt-3 block text-sm">{copy.support}</strong><span className="mt-1 block text-xs leading-5 text-muted-foreground">{copy.supportText}</span></div></div>
     </section>
 
-    <section className="overflow-hidden bg-[#0b4b2d] py-9 text-white md:py-12">
-      <div className="container max-w-6xl text-center"><h2 className="text-2xl font-black text-[#ffc72c] md:text-3xl">{copy.testimonials}</h2></div>
+    <section className="hidden overflow-hidden bg-[#ffc72c] py-9 text-white md:block md:py-12">
+      <div className="container max-w-6xl text-center"><h2 className="text-2xl font-black text-[#0b4b2d] md:text-3xl">{copy.testimonials}</h2></div>
       <div className="location-testimonials mt-6" aria-label="Farmer testimonials" tabIndex={0}><div className="location-testimonials__track">{[...reviews, ...reviews].map((review, index) => <article key={`${review.name}-${index}`} className="location-testimonials__card"><div className="flex items-center gap-3"><FarmerPortrait index={index % 5} /><div><strong className="block text-sm">{review.name}</strong><span className="text-xs text-white/60">{review.place}, ఆంధ్రప్రదేశ్</span><div className="mt-1 flex text-[#ffc72c]" aria-label="5 out of 5 stars">{[0,1,2,3,4].map((star) => <Star key={star} className="h-3 w-3 fill-current" />)}</div></div></div><p className="mt-3 text-sm leading-6 text-white/78">“{review.text}”</p></article>)}</div></div>
     </section>
 

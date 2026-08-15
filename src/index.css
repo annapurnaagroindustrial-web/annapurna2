@@ -439,7 +439,7 @@
   }
 
   .location-testimonials__card {
-    @apply w-[280px] shrink-0 rounded-xl border border-white/15 bg-white/[0.08] p-4 shadow-lg backdrop-blur-sm sm:w-[320px];
+    @apply w-[280px] shrink-0 rounded-xl border border-white/15 bg-[#0b4b2d] p-4 shadow-lg sm:w-[320px];
   }
 
   .location-cta {
