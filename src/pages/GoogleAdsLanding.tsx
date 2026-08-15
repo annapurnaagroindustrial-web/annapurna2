@@ -26,13 +26,13 @@ const pushLeadEvent = (method: "whatsapp" | "call" | "form", equipmentName = "Ag
 
 const GoogleAdsLanding = () => {
   const [searchParams] = useSearchParams();
-  const [form, setForm] = useState({ name: "", phone: "", district: "", equipment: "Tractor Mounted Sprayer" });
+  const [form, setForm] = useState({ name: "", equipment: "Tractor Mounted Sprayers" });
   const campaign = useMemo(() => searchParams.get("utm_campaign") || "Google Ads", [searchParams]);
 
   const submitLead = (event: FormEvent) => {
     event.preventDefault();
     pushLeadEvent("form", form.equipment);
-    const message = encodeURIComponent(`Hello Annapurna Agro Industries,\n\nName: ${form.name}\nPhone: ${form.phone}\nDistrict: ${form.district}\nEquipment required: ${form.equipment}\nCampaign: ${campaign}\n\nPlease share price, availability, subsidy guidance and delivery details.`);
+    const message = encodeURIComponent(`Hello Annapurna Agro Industries,\n\nName: ${form.name}\nEquipment required: ${form.equipment}\nCampaign: ${campaign}\n\nPlease share price, availability, subsidy guidance and delivery details.`);
     window.open(`https://wa.me/919885291682?text=${message}`, "_blank", "noopener,noreferrer");
   };
 
@@ -63,13 +63,13 @@ const GoogleAdsLanding = () => {
               <a href="https://wa.me/919885291682?text=Hello%20Annapurna%20Agro%20Industries%2C%20I%20need%20agricultural%20equipment%20price%20and%20availability%20details." target="_blank" rel="noreferrer" onClick={() => pushLeadEvent("whatsapp")} className="inline-flex min-h-12 min-w-0 items-center justify-center gap-1.5 rounded-lg border border-white/30 px-3 text-center text-sm font-bold sm:gap-2 sm:px-6 sm:text-base"><WhatsAppIcon className="h-5 w-5 shrink-0" /><span className="sm:hidden">WhatsApp</span><span className="hidden sm:inline">Chat on WhatsApp</span></a>
             </div>
           </div>
-          <div className="rounded-2xl bg-white p-3 shadow-2xl shadow-black/30">
+          <div className="hidden rounded-2xl bg-white p-3 shadow-2xl shadow-black/30 md:block">
             <img src="/images/themes/annapurna-agro-editorial-harvest-tractor-hero.webp" alt="Agricultural tractor and farm equipment from Annapurna Agro Industries" width="900" height="650" fetchPriority="high" decoding="async" className="aspect-[4/3] w-full rounded-xl object-cover" />
           </div>
         </div>
       </section>
 
-      <section className="border-b border-[#dfe7df] bg-white">
+      <section className="hidden border-b border-[#dfe7df] bg-white md:block">
         <div className="mx-auto grid max-w-6xl grid-cols-2 px-4 sm:grid-cols-4 sm:px-6">
           {[[ShieldCheck, "Trusted Quality"], [Truck, "Doorstep Delivery"], [Award, "1 Year Warranty"], [Headphones, "After-Sales Support"]].map(([Icon, label]) => <div key={String(label)} className="flex min-h-20 items-center justify-center gap-2 border-[#e3e9e3] px-2 text-center text-xs font-bold text-[#075c35] sm:border-r"><Icon className="h-5 w-5 shrink-0 text-[#bd8500]" />{String(label)}</div>)}
         </div>
@@ -87,13 +87,11 @@ const GoogleAdsLanding = () => {
           <div className="self-center">
             <p className="text-xs font-bold uppercase tracking-[.18em] text-[#a87400]">Quick enquiry</p>
             <h2 className="mt-2 text-3xl font-black leading-tight text-[#075c35]">Tell Us What Your Farm Needs</h2>
-            <p className="mt-4 leading-7 text-[#637168]">Share your district and equipment requirement. Our team will respond on WhatsApp with suitable models, pricing and delivery details.</p>
+            <p className="mt-4 leading-7 text-[#637168]">Share your name and equipment requirement. Our team will respond on WhatsApp with suitable models, pricing and delivery details.</p>
             <div className="mt-6 space-y-3 text-sm font-semibold"><p className="flex items-center gap-3"><MapPin className="h-5 w-5 text-[#bd8500]" />Kalwakurthy, Telangana, India</p><p className="flex items-center gap-3"><PhoneCall className="h-5 w-5 text-[#bd8500]" />+91-9885291682</p></div>
           </div>
           <form onSubmit={submitLead} className="grid gap-4 rounded-2xl border border-[#dfe7df] bg-[#fbfaf5] p-5 shadow-lg sm:grid-cols-2 md:p-7">
             <label className="text-xs font-bold text-[#32483c]">Your Name<input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="mt-1.5 h-12 w-full rounded-lg border border-[#ced9d0] bg-white px-3 text-sm font-normal outline-none focus:border-[#0b7043]" placeholder="Enter your name" /></label>
-            <label className="text-xs font-bold text-[#32483c]">Mobile Number<input required inputMode="tel" pattern="[0-9+ -]{10,15}" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="mt-1.5 h-12 w-full rounded-lg border border-[#ced9d0] bg-white px-3 text-sm font-normal outline-none focus:border-[#0b7043]" placeholder="10-digit mobile number" /></label>
-            <label className="text-xs font-bold text-[#32483c]">District<input required value={form.district} onChange={(e) => setForm({ ...form, district: e.target.value })} className="mt-1.5 h-12 w-full rounded-lg border border-[#ced9d0] bg-white px-3 text-sm font-normal outline-none focus:border-[#0b7043]" placeholder="Your district" /></label>
             <label className="text-xs font-bold text-[#32483c]">Equipment<select value={form.equipment} onChange={(e) => setForm({ ...form, equipment: e.target.value })} className="mt-1.5 h-12 w-full rounded-lg border border-[#ced9d0] bg-white px-3 text-sm font-normal outline-none focus:border-[#0b7043]">{equipment.map(([name]) => <option key={name}>{name}</option>)}</select></label>
             <button type="submit" className="col-span-full inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#08a957] px-5 font-black text-white transition hover:bg-[#078b49]"><WhatsAppIcon className="h-5 w-5" />Get Details on WhatsApp</button>
             <p className="col-span-full text-center text-[11px] text-[#718078]">By continuing, you agree to be contacted about your equipment enquiry.</p>
