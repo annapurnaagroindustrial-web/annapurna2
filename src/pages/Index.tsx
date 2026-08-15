@@ -21,7 +21,6 @@ import {
 import { useProducts } from "@/hooks/useProducts";
 import ProductCard from "@/components/ProductCard";
 import HeroBanner from "@/components/HeroBanner";
-import { motion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 
 const categoryIcons: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -306,14 +305,13 @@ const Index = () => {
                 desc: t("home.supportText"),
               },
             ].map((feature) => (
-              <motion.div
+              <div
                 key={feature.title}
-                whileHover={{ y: -4 }}
-                className="p-6 bg-background rounded-xl border border-border text-center"
+                className="p-6 bg-background rounded-xl border border-border text-center transition-transform hover:-translate-y-1"
               >
                 <h3 className="text-lg font-bold text-foreground mb-2">{feature.title}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">{feature.desc}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>

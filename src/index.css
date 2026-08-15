@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -594,7 +592,7 @@
   :root[data-site-theme="marketplace"] input,
   :root[data-site-theme="marketplace"] h3,
   :root[data-site-theme="marketplace"] h4 {
-    font-family: "Outfit", sans-serif;
+    font-family: "Segoe UI", Arial, sans-serif;
   }
 
   :root[data-site-theme="marketplace"] .home-hero__overlay {
@@ -665,6 +663,11 @@
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  .home-page > section:not(.home-hero) {
+    content-visibility: auto;
+    contain-intrinsic-size: 720px;
   }
 }
 

@@ -5,10 +5,24 @@ import { slugify } from "@/lib/utils";
 import { useProducts } from "@/hooks/useProducts";
 import { localizeProductName } from "@/lib/productLocalization";
 import { products as staticProducts } from "@/data/products";
+import { getEquipmentLanding } from "@/data/equipmentLanding";
 
-const SITE_URL = "https://annapurnaagroindustries.com";
-const DEFAULT_IMAGE = `${SITE_URL}/favicon.png`;
+const SITE_URL = "https://www.annapurnaagroindustries.com";
+const DEFAULT_IMAGE = `${SITE_URL}/images/themes/annapurna-agro-editorial-harvest-tractor-hero.webp`;
 const LANGUAGE_LOCALES = { en: "en_IN", te: "te_IN", hi: "hi_IN", kn: "kn_IN" } as const;
+const CATEGORY_IMAGES: Record<string, string> = {
+  Sprayer: "/images/categories/sprayers.webp",
+  Rotovators: "/images/categories/rotavators.webp",
+  Ploughs: "/images/categories/ploughs.webp",
+  "Chaff Cutter": "/images/categories/chaff-cutters.webp",
+  "Baling Machines": "/images/categories/balers.webp",
+  "Seed Drilling Equipment": "/images/categories/seed-drills.webp",
+  "Construction Materials": "/images/categories/construction-equipment.webp",
+  "Harvester Attachments": "/images/categories/harvester-attachments.webp",
+  Thresher: "/images/categories/thresher.webp",
+  Weeder: "/images/categories/weeder.webp",
+  Wheels: "/images/categories/wheels.webp",
+};
 
 const concise = (value: string, limit: number) => {
   const normalized = value.replace(/\s+/g, " ").trim();
@@ -18,11 +32,11 @@ const concise = (value: string, limit: number) => {
 
 const pageMeta: Record<string, { title: string; description: string }> = {
   "/": {
-    title: "Agricultural Equipment Manufacturer in India | Annapurna Agro Industries",
-    description: "Buy tractor-mounted sprayers, rotavators, ploughs, cultivators, balers and dependable farm machinery from Annapurna Agro Industries, serving farmers across India.",
+    title: "Farm Machinery Manufacturer India | Annapurna Agro",
+    description: "Buy tractor-mounted sprayers, rotavators, ploughs, cultivators and balers from Annapurna Agro Industries, with service and enquiries across India.",
   },
   "/shop": {
-    title: "Farm Machinery & Agricultural Equipment in India | Annapurna Agro",
+    title: "Farm Machinery & Agricultural Equipment | Annapurna Agro",
     description: "Explore field-ready sprayers, rotavators, ploughs, seed drills, balers, cultivators and farm equipment with expert guidance and doorstep service across India.",
   },
   "/about": {
@@ -36,6 +50,25 @@ const pageMeta: Record<string, { title: string; description: string }> = {
   "/blog": {
     title: "Agricultural Machinery Guides & Farming Tips | Annapurna Agro Blog",
     description: "Read practical farming tips, agricultural machinery buying guides, equipment maintenance advice and productivity insights for Indian farmers.",
+  },
+  "/telangana": {
+    title: "Agricultural Machinery in Telangana | Annapurna Agro",
+    description: "Explore sprayers, rotavators, ploughs, cultivators and farm machinery in Telangana with product guidance, subsidy information and delivery support.",
+  },
+  "/andhra-pradesh": {
+    title: "Agricultural Machinery in Andhra Pradesh | Annapurna Agro",
+    description: "Explore sprayers, rotavators, ploughs, cultivators and farm machinery in Andhra Pradesh with product guidance, subsidy information and delivery support.",
+  },
+};
+
+const teluguLocationMeta: Record<string, { title: string; description: string }> = {
+  "/telangana": {
+    title: "తెలంగాణలో వ్యవసాయ యంత్రాలు | అన్నపూర్ణ అగ్రో",
+    description: "తెలంగాణ రైతుల కోసం స్ప్రేయర్లు, రోటావేటర్లు, నాగళ్లు, కల్టివేటర్లు మరియు వ్యవసాయ పరికరాలు. సబ్సిడీ సమాచారం మరియు డెలివరీ సహాయం పొందండి.",
+  },
+  "/andhra-pradesh": {
+    title: "ఆంధ్రప్రదేశ్‌లో వ్యవసాయ యంత్రాలు | అన్నపూర్ణ అగ్రో",
+    description: "ఆంధ్రప్రదేశ్ రైతుల కోసం స్ప్రేయర్లు, రోటావేటర్లు, నాగళ్లు, కల్టివేటర్లు మరియు వ్యవసాయ పరికరాలు. సబ్సిడీ సమాచారం మరియు డెలివరీ సహాయం పొందండి.",
   },
 };
 
@@ -63,26 +96,41 @@ const SEO = () => {
     const product = productSlug
       ? products.find(matchesProductSlug) || staticProducts.find(matchesProductSlug)
       : undefined;
-    const base = pageMeta[pathname] || pageMeta["/"];
+    const equipmentSlug = pathname.startsWith("/farm-equipment/") ? decodeURIComponent(pathname.split("/").pop() || "") : "";
+    const equipmentLanding = getEquipmentLanding(equipmentSlug);
+    const base = equipmentLanding
+      ? { title: equipmentLanding.title, description: equipmentLanding.description }
+      : language === "te" && teluguLocationMeta[pathname]
+      ? teluguLocationMeta[pathname]
+      : pageMeta[pathname] || pageMeta["/"];
+    const serviceState = pathname === "/telangana" ? "Telangana" : pathname === "/andhra-pradesh" ? "Andhra Pradesh" : null;
     const localizedProductName = product ? localizeProductName(product.name, language) : "";
     const title = product
-      ? concise(`${localizedProductName} Price & Specifications | Annapurna Agro`, 65)
+      ? concise(`${localizedProductName} | Annapurna Agro`, 60)
       : base.title;
     const description = product
-      ? concise(`Buy ${localizedProductName} in India. ${product.description} Check price, specifications, availability, subsidy guidance and doorstep delivery.`, 160)
+      ? concise(`Buy ${localizedProductName} in India. View features, specifications, availability, delivery and subsidy guidance from Annapurna Agro Industries.`, 155)
       : base.description;
     const canonicalPath = pathname === "/" ? "/" : pathname.replace(/\/$/, "");
     const canonical = `${SITE_URL}${canonicalPath}`;
-    const image = product?.image || DEFAULT_IMAGE;
+    const publicProductImage = product?.image && /^https:\/\//i.test(product.image) ? product.image : null;
+    const image = product
+      ? publicProductImage || `${SITE_URL}${CATEGORY_IMAGES[product.category] || "/favicon.png"}`
+      : equipmentLanding ? `${SITE_URL}${equipmentLanding.image}` : DEFAULT_IMAGE;
     const imageAlt = product ? `${localizedProductName} ${product.category} agricultural equipment in India` : "Annapurna Agro Industries official logo";
 
     document.title = title;
+    document.documentElement.lang = `${language}-IN`;
     setMeta('meta[name="description"]', "name", "description", description);
     setMeta('meta[property="og:title"]', "property", "og:title", title);
     setMeta('meta[property="og:description"]', "property", "og:description", description);
     setMeta('meta[property="og:url"]', "property", "og:url", canonical);
     setMeta('meta[property="og:type"]', "property", "og:type", product ? "product" : "website");
     setMeta('meta[property="og:image"]', "property", "og:image", image);
+    setMeta('meta[property="og:image:secure_url"]', "property", "og:image:secure_url", image);
+    setMeta('meta[property="og:image:type"]', "property", "og:image:type", image.endsWith(".webp") ? "image/webp" : "image/png");
+    removeMeta('meta[property="og:image:width"]');
+    removeMeta('meta[property="og:image:height"]');
     setMeta('meta[property="og:image:alt"]', "property", "og:image:alt", imageAlt);
     setMeta('meta[property="og:site_name"]', "property", "og:site_name", "Annapurna Agro Industries");
     setMeta('meta[property="og:locale"]', "property", "og:locale", LANGUAGE_LOCALES[language]);
@@ -93,14 +141,12 @@ const SEO = () => {
     setMeta('meta[name="twitter:card"]', "name", "twitter:card", "summary_large_image");
     setMeta('meta[name="robots"]', "name", "robots", "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1");
     if (product) {
-      setMeta('meta[name="keywords"]', "name", "keywords", `${localizedProductName}, ${product.category} price in India, agricultural equipment, farm machinery, Annapurna Agro Industries`);
       if (product.price) {
         setMeta('meta[property="product:price:amount"]', "property", "product:price:amount", String(product.price));
         setMeta('meta[property="product:price:currency"]', "property", "product:price:currency", "INR");
       }
       setMeta('meta[property="product:availability"]', "property", "product:availability", product.inStock ? "in stock" : "out of stock");
     } else {
-      removeMeta('meta[name="keywords"]');
       removeMeta('meta[property="product:price:amount"]');
       removeMeta('meta[property="product:price:currency"]');
       removeMeta('meta[property="product:availability"]');
@@ -133,7 +179,7 @@ const SEO = () => {
     const schema = document.createElement("script");
     schema.id = "page-structured-data";
     schema.type = "application/ld+json";
-    const productImages = product ? [...new Set([product.image, product.image2, ...(product.images || [])].filter(Boolean))] : [];
+    const productImages = product ? [image] : [];
     schema.textContent = JSON.stringify(product ? {
       "@context": "https://schema.org",
       "@graph": [{
@@ -144,6 +190,7 @@ const SEO = () => {
         image: productImages,
         description,
         sku: product.id,
+        mpn: product.id,
         category: product.category,
         inLanguage: `${language}-IN`,
         brand: { "@type": "Brand", name: "Annapurna Agro Industries" },
@@ -178,6 +225,43 @@ const SEO = () => {
           { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
           { "@type": "ListItem", position: 2, name: "Products", item: `${SITE_URL}/shop` },
           { "@type": "ListItem", position: 3, name: localizedProductName, item: canonical },
+        ],
+      }],
+    } : equipmentLanding ? {
+      "@context": "https://schema.org",
+      "@graph": [{
+        "@type": "CollectionPage",
+        "@id": `${canonical}#collection`,
+        name: equipmentLanding.heading,
+        description,
+        url: canonical,
+        image,
+        inLanguage: `${language}-IN`,
+        isPartOf: { "@type": "WebSite", name: "Annapurna Agro Industries", url: SITE_URL },
+      }, {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "Farm Equipment", item: `${SITE_URL}/shop` },
+          { "@type": "ListItem", position: 3, name: equipmentLanding.heading, item: canonical },
+        ],
+      }],
+    } : serviceState ? {
+      "@context": "https://schema.org",
+      "@graph": [{
+        "@type": "Service",
+        "@id": `${canonical}#service`,
+        name: `Agricultural machinery sales and support in ${serviceState}`,
+        description,
+        url: canonical,
+        areaServed: { "@type": "State", name: serviceState, containedInPlace: { "@type": "Country", name: "India" } },
+        provider: { "@type": "LocalBusiness", "@id": `${SITE_URL}/#organization`, name: "Annapurna Agro Industries", telephone: "+91-9885291682" },
+        serviceType: ["Agricultural equipment", "Farm machinery", "Product guidance", "Delivery support"],
+      }, {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: serviceState, item: canonical },
         ],
       }],
     } : {

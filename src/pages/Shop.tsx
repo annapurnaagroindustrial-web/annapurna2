@@ -141,7 +141,7 @@ const Shop = () => {
           {/* Products */}
           <div className="flex-1">
             <div className="mb-5 flex items-end justify-between gap-3">
-              <div><p className="text-xs font-semibold uppercase tracking-wider text-primary">{t("shop.collection")}</p><h2 className="mt-0.5 text-xl font-black text-foreground sm:text-2xl">{categoryParam === "All" ? t("shop.allProducts") : t(`category.${categoryParam}`, categoryParam)}</h2></div>
+              <div><p className="text-xs font-semibold uppercase tracking-wider text-primary">{t("shop.collection")}</p><h1 className="mt-0.5 text-xl font-black text-foreground sm:text-2xl">{categoryParam === "All" ? t("shop.allProducts") : t(`category.${categoryParam}`, categoryParam)}</h1></div>
               <p className="shrink-0 rounded-full bg-muted px-3 py-1.5 text-xs font-semibold text-muted-foreground">{filteredProducts.length} {t("shop.products")}</p>
             </div>
 

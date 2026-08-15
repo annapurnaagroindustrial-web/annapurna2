@@ -3,6 +3,7 @@ import { Product, products as staticProducts, categories as staticCategories } f
 
 let cachedProducts: Product[] | null = null;
 let listeners: Array<(products: Product[]) => void> = [];
+let productFetchPromise: Promise<Product[]> | null = null;
 
 const isLocalDevelopment =
   import.meta.env.DEV && ["localhost", "127.0.0.1", "::1"].includes(window.location.hostname);
@@ -90,22 +91,34 @@ const fetchProducts = async (): Promise<Product[]> => {
   }
 };
 
-export const useProducts = () => {
+export const useProducts = ({ immediate = false }: { immediate?: boolean } = {}) => {
   const [products, setProducts] = useState<Product[]>(cachedProducts || staticProducts);
   const [loading, setLoading] = useState(!cachedProducts);
 
   useEffect(() => {
     listeners.push(setProducts);
     if (!cachedProducts) {
-      fetchProducts().then((p) => {
-        notify(p);
-        setLoading(false);
-      });
+      const loadProducts = () => {
+        productFetchPromise ||= fetchProducts();
+        productFetchPromise.then((p) => {
+          notify(p);
+          setLoading(false);
+        });
+      };
+      let scheduleId: number;
+      // Static product data renders immediately. Keep the much larger Firebase
+      // bundle outside the initial mobile rendering window, then refresh from
+      // Firestore once the visitor has had time to see and use the page.
+      scheduleId = window.setTimeout(loadProducts, immediate ? 0 : 8000);
+      return () => {
+        listeners = listeners.filter((l) => l !== setProducts);
+        window.clearTimeout(scheduleId);
+      };
     }
     return () => {
       listeners = listeners.filter((l) => l !== setProducts);
     };
-  }, []);
+  }, [immediate]);
 
   const refetch = useCallback(async () => {
     setLoading(true);

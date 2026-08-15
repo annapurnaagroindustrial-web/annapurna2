@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Award, ChevronDown, Mail, MapPin, Phone, ShieldCheck, Truck } from "lucide-react";
-import logo from "@/assets/annapurna-agro-industries-logo.png";
+import logo from "@/assets/annapurna-agro-industries-logo-128.png";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -9,8 +9,14 @@ const Footer = () => {
   const quickLinks = [
     [t("nav.home"), "/"], [t("common.products"), "/shop"], [t("nav.about"), "/about"],
     [t("nav.blog"), "/blog"], [t("nav.contact"), "/contact"],
+    ["Telangana", "/telangana"], ["Andhra Pradesh", "/andhra-pradesh"],
   ];
-  const services = [t("footer.subsidyService"), t("footer.loanService"), t("header.delivery"), t("header.warranty"), t("footer.spareService")];
+  const equipmentLinks = [
+    ["Tractor Mounted Sprayers", "/farm-equipment/tractor-mounted-sprayers"],
+    ["Rotavators", "/farm-equipment/rotavators"],
+    ["Ploughs & Cultivators", "/farm-equipment/ploughs-and-cultivators"],
+    ["Seed Drills & Threshers", "/farm-equipment/seed-drills-threshers-and-weeders"],
+  ];
 
   return (
     <footer className="site-footer">
@@ -36,7 +42,7 @@ const Footer = () => {
         <div className="site-footer__grid">
           <div className="site-footer__brand">
             <div className="site-footer__logo">
-              <span><img src={logo} alt="Annapurna Agro Industries logo" width="150" height="60" loading="lazy" decoding="async" /></span>
+              <span><img src={logo} alt="Annapurna Agro Industries logo" width="128" height="128" loading="lazy" decoding="async" /></span>
               <div><h3>Annapurna Agro Industries</h3><p>{t("footer.certified")}</p></div>
             </div>
             <p>{t("footer.description")}</p>
@@ -49,7 +55,7 @@ const Footer = () => {
 
           <div className="hidden md:block">
             <h4>{t("footer.services")}</h4>
-            <ul>{services.map((service) => <li key={service}><span className="site-footer__dot" />{service}</li>)}</ul>
+            <ul>{equipmentLinks.map(([label, href]) => <li key={href}><Link to={href}>{label}<ArrowRight /></Link></li>)}</ul>
           </div>
 
           <div className="site-footer__contact">
@@ -61,7 +67,7 @@ const Footer = () => {
 
           <div className="site-footer__mobile-menus md:hidden">
             <details><summary>{t("footer.quick")}<ChevronDown /></summary><ul>{quickLinks.map(([label, href]) => <li key={href}><Link to={href}>{label}</Link></li>)}</ul></details>
-            <details><summary>{t("footer.services")}<ChevronDown /></summary><ul>{services.map((service) => <li key={service}>{service}</li>)}</ul></details>
+            <details><summary>{t("footer.services")}<ChevronDown /></summary><ul>{equipmentLinks.map(([label, href]) => <li key={href}><Link to={href}>{label}</Link></li>)}</ul></details>
           </div>
         </div>
       </div>

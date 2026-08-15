@@ -122,7 +122,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   }, []);
 
   useEffect(() => {
-    document.documentElement.lang = language;
+    document.documentElement.lang = `${language}-IN`;
     document.documentElement.dir = "ltr";
   }, [language]);
 

@@ -14,8 +14,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['"Outfit"', "system-ui", "sans-serif"],
-        display: ['"Outfit"', "system-ui", "sans-serif"],
+        sans: ['"Segoe UI"', "Arial", "system-ui", "sans-serif"],
+        display: ['"Segoe UI"', "Arial", "system-ui", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",

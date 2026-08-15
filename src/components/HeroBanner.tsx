@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
 import { ArrowRight, Award, Headphones, Shield, Truck, Landmark, Search } from "lucide-react";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import { useSiteTheme } from "@/context/SiteThemeContext";
@@ -66,13 +65,7 @@ const HeroBanner = () => {
         <div className="home-hero__overlay" />
       </div>
       <div className="container home-hero__inner">
-        <motion.div
-          key={theme}
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55 }}
-          className="home-hero__copy"
-        >
+        <div key={theme} className="home-hero__copy">
           <p className="home-hero__eyebrow">{localizedContent.eyebrow}</p>
           <h1><strong>{localizedContent.titleLead}</strong><span>{localizedContent.titleRest}</span></h1>
           <p className="home-hero__description">{localizedContent.description}</p>
@@ -103,7 +96,7 @@ const HeroBanner = () => {
               <WhatsAppIcon className="h-4 w-4" /> {t("hero.expert")}
             </a>
           </div>
-        </motion.div>
+        </div>
         <div className="home-hero__dots" aria-hidden="true"><span /><span /><span /></div>
       </div>
 

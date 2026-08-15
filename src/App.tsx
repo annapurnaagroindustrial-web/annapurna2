@@ -1,5 +1,4 @@
 import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "@/context/AuthContext";
@@ -12,13 +11,15 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import ScrollToTop from "@/components/ScrollToTop";
 import SEO from "@/components/SEO";
 import MobileAppNav from "@/components/MobileAppNav";
+import Index from "./pages/Index";
 
-const Index = lazy(() => import("./pages/Index"));
 const Shop = lazy(() => import("./pages/Shop"));
 const ProductDetail = lazy(() => import("./pages/ProductDetail"));
 const About = lazy(() => import("./pages/About"));
 const Contact = lazy(() => import("./pages/Contact"));
 const Blog = lazy(() => import("./pages/Blog"));
+const StateService = lazy(() => import("./pages/StateService"));
+const EquipmentLanding = lazy(() => import("./pages/EquipmentLanding"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const Login = lazy(() => import("./pages/Login"));
 const Signup = lazy(() => import("./pages/Signup"));
@@ -48,7 +49,6 @@ const App = () => (
       <LanguageWelcomeModal />
       <SiteThemeProvider>
           <Toaster />
-          <Sonner />
           <BrowserRouter>
             <ScrollToTop />
             <SEO />
@@ -81,6 +81,9 @@ const App = () => (
                       <Route path="/about" element={<About />} />
                       <Route path="/contact" element={<Contact />} />
                       <Route path="/blog" element={<Blog />} />
+                      <Route path="/telangana" element={<StateService />} />
+                      <Route path="/andhra-pradesh" element={<StateService />} />
+                      <Route path="/farm-equipment/:slug" element={<EquipmentLanding />} />
                       <Route path="/login" element={<AuthProvider><Login /></AuthProvider>} />
                       <Route path="/signup" element={<AuthProvider><Signup /></AuthProvider>} />
                       <Route path="/forgot-password" element={<AuthProvider><ForgotPassword /></AuthProvider>} />

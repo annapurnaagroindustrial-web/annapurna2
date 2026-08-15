@@ -90,15 +90,12 @@ export const SiteThemeProvider = ({ children }: { children: React.ReactNode }) =
     };
 
     const scheduleSubscription = () => subscribe();
-    if ("requestIdleCallback" in window) {
-      timeoutId = window.requestIdleCallback(scheduleSubscription, { timeout: 2000 });
-    } else {
-      timeoutId = window.setTimeout(scheduleSubscription, 1200);
-    }
+    // The cached theme is available synchronously, so Firestore can subscribe
+    // after first paint instead of competing with the hero on slower phones.
+    timeoutId = window.setTimeout(scheduleSubscription, 8000);
     return () => {
       if (timeoutId !== undefined) {
-        if ("cancelIdleCallback" in window) window.cancelIdleCallback(timeoutId);
-        else window.clearTimeout(timeoutId);
+        window.clearTimeout(timeoutId);
       }
       unsubscribe?.();
     };

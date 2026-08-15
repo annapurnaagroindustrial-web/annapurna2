@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { Search, Menu, X, Phone, Tractor, Wheat, Landmark, Truck, ShieldCheck, ChevronDown, Languages } from "lucide-react";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import { useProducts } from "@/hooks/useProducts";
-import logo from "@/assets/annapurna-agro-industries-logo.png";
+import logo from "@/assets/annapurna-agro-industries-logo-128.png";
 import { slugify } from "@/lib/utils";
 import { useSiteTheme } from "@/context/SiteThemeContext";
 import { languageOptions, useLanguage } from "@/context/LanguageContext";
@@ -107,9 +107,9 @@ const Header = () => {
         <div className="site-header__main-inner container flex items-center gap-2 py-3 md:gap-5 lg:py-4">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2 shrink-0">
-            <img src={logo} alt="Annapurna Agro Industries agricultural equipment manufacturer logo" width="180" height="72" loading="eager" decoding="async" className="h-9 w-auto md:h-14" />
+            <img src={logo} alt="Annapurna Agro Industries agricultural equipment manufacturer logo" width="128" height="128" loading="eager" decoding="async" className="h-9 w-9 object-contain md:h-14 md:w-14" />
             <div className="hidden lg:block">
-              <h1 className="text-sm font-bold text-foreground leading-tight">Annapurna Agro</h1>
+              <p className="text-sm font-bold text-foreground leading-tight">Annapurna Agro</p>
               <p className="text-xs text-muted-foreground">Industries</p>
             </div>
           </Link>
