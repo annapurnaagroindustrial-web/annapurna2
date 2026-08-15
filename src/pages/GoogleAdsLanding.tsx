@@ -58,9 +58,9 @@ const GoogleAdsLanding = () => {
             <div className="mt-6 grid grid-cols-2 gap-3 text-xs font-semibold sm:flex sm:flex-wrap">
               {["1 Year Warranty", "Doorstep Service", "Expert Guidance", "Pan-India Support"].map((item) => <span key={item} className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-[#ffc21a]" />{item}</span>)}
             </div>
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <a href="#enquiry" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#f5b700] px-6 font-black text-[#143824]">Get Price & Availability <ArrowRight className="h-4 w-4" /></a>
-              <a href="https://wa.me/919885291682?text=Hello%20Annapurna%20Agro%20Industries%2C%20I%20need%20agricultural%20equipment%20price%20and%20availability%20details." target="_blank" rel="noreferrer" onClick={() => pushLeadEvent("whatsapp")} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-white/30 px-6 font-bold"><WhatsAppIcon className="h-5 w-5" />Chat on WhatsApp</a>
+            <div className="mt-7 grid grid-cols-2 gap-2 sm:flex sm:gap-3">
+              <a href="#enquiry" className="inline-flex min-h-12 min-w-0 items-center justify-center gap-1.5 rounded-lg bg-[#f5b700] px-3 text-center text-sm font-black text-[#143824] sm:gap-2 sm:px-6 sm:text-base"><span className="sm:hidden">Get Price</span><span className="hidden sm:inline">Get Price & Availability</span><ArrowRight className="h-4 w-4 shrink-0" /></a>
+              <a href="https://wa.me/919885291682?text=Hello%20Annapurna%20Agro%20Industries%2C%20I%20need%20agricultural%20equipment%20price%20and%20availability%20details." target="_blank" rel="noreferrer" onClick={() => pushLeadEvent("whatsapp")} className="inline-flex min-h-12 min-w-0 items-center justify-center gap-1.5 rounded-lg border border-white/30 px-3 text-center text-sm font-bold sm:gap-2 sm:px-6 sm:text-base"><WhatsAppIcon className="h-5 w-5 shrink-0" /><span className="sm:hidden">WhatsApp</span><span className="hidden sm:inline">Chat on WhatsApp</span></a>
             </div>
           </div>
           <div className="rounded-2xl bg-white p-3 shadow-2xl shadow-black/30">
