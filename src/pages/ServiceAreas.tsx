@@ -3,14 +3,7 @@ import { Link } from "react-router-dom";
 import { MapPin, Search, Tractor } from "lucide-react";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import { andhraPradeshServiceAreas, telanganaServiceAreas } from "@/data/serviceAreas";
-
-const westGodavariLandingSlugs: Record<string, string> = {
-  Bhimavaram: "bhimavaram",
-  Tadepalligudem: "tadepalligudem",
-  Tanuku: "tanuku",
-  Palakollu: "palakollu",
-  Narasapuram: "narasapuram",
-};
+import { getLocationLandingPath, westGodavariLocations } from "@/data/westGodavariLocations";
 
 const LocationGrid = ({ state, locations, query }: { state: string; locations: string[]; query: string }) => {
   const filtered = locations.filter((location) => location.toLowerCase().includes(query.toLowerCase()));
@@ -20,10 +13,10 @@ const LocationGrid = ({ state, locations, query }: { state: string; locations: s
     <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
       {filtered.map((location, index) => {
         const message = encodeURIComponent(`Hello Annapurna Agro Industries, I need agricultural equipment price and delivery information for ${location}, ${state}.`);
-        const landingSlug = state === "Andhra Pradesh" ? westGodavariLandingSlugs[location] : undefined;
+        const landing = state === "Andhra Pradesh" ? westGodavariLocations.find((item) => item.name === location) : undefined;
         const className = "group flex min-h-12 items-center gap-2 rounded-lg border border-border bg-[#fbfaf6] px-3 py-2 text-sm font-semibold text-[#304b3c] transition hover:border-primary/30 hover:bg-primary/5 hover:text-primary";
-        return landingSlug
-          ? <Link key={`${location}-${index}`} to={`/andhra-pradesh/west-godavari/${landingSlug}-farm-equipment`} className={className}><MapPin className="h-4 w-4 shrink-0 text-[#bd8500]" />{location}</Link>
+        return landing
+          ? <Link key={`${location}-${index}`} to={getLocationLandingPath(landing)} className={className}><MapPin className="h-4 w-4 shrink-0 text-[#bd8500]" />{location}</Link>
           : <a key={`${location}-${index}`} href={`https://wa.me/919885291682?text=${message}`} target="_blank" rel="noreferrer" className={className}><MapPin className="h-4 w-4 shrink-0 text-[#bd8500]" />{location}</a>;
       })}
     </div>

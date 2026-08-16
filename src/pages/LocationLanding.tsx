@@ -3,7 +3,7 @@ import { ArrowRight, CheckCircle2, MapPin, PhoneCall, ShieldCheck, Star, Truck }
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import { useProducts } from "@/hooks/useProducts";
 import { slugify } from "@/lib/utils";
-import { getWestGodavariLocation } from "@/data/westGodavariLocations";
+import { getLocationLanding } from "@/data/westGodavariLocations";
 import farmerPortraits from "@/assets/andhra-farmer-testimonials.webp";
 import { useLanguage, type SiteLanguage } from "@/context/LanguageContext";
 import { localizeProductName } from "@/lib/productLocalization";
@@ -49,8 +49,8 @@ const FarmerPortrait = ({ index }: { index: number }) => (
 );
 
 const LocationLanding = () => {
-  const { town } = useParams();
-  const location = getWestGodavariLocation(town?.replace(/-farm-equipment$/, ""));
+  const { district, town } = useParams();
+  const location = getLocationLanding(town?.replace(/-farm-equipment$/, ""), district);
   const { products } = useProducts();
   const { language, t } = useLanguage();
   if (!location) return <Navigate to="/service-areas" replace />;

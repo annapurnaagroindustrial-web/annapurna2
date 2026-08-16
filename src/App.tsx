@@ -90,7 +90,7 @@ const App = () => (
                       <Route path="/andhra-pradesh" element={<StateService />} />
                       <Route path="/andhra-pradesh/west-godavari-farm-equipment" element={<WestGodavariService />} />
                       <Route path="/service-areas" element={<ServiceAreas />} />
-                      <Route path="/andhra-pradesh/west-godavari/:town" element={<LocationLanding />} />
+                      <Route path="/andhra-pradesh/:district/:town" element={<LocationLanding />} />
                       <Route path="/farm-equipment/:slug" element={<EquipmentLanding />} />
                       <Route path="/login" element={<AuthProvider><Login /></AuthProvider>} />
                       <Route path="/signup" element={<AuthProvider><Signup /></AuthProvider>} />

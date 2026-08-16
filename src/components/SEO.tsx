@@ -7,7 +7,7 @@ import { localizeProductName } from "@/lib/productLocalization";
 import { products as staticProducts } from "@/data/products";
 import { getEquipmentLanding } from "@/data/equipmentLanding";
 import { allServiceAreas } from "@/data/serviceAreas";
-import { getWestGodavariLocation } from "@/data/westGodavariLocations";
+import { getLocationLanding } from "@/data/westGodavariLocations";
 import { useSiteTheme } from "@/context/SiteThemeContext";
 
 const SITE_URL = "https://www.annapurnaagroindustries.com";
@@ -128,8 +128,8 @@ const SEO = () => {
     const serviceState = pathname === "/telangana" ? "Telangana" : pathname === "/andhra-pradesh" ? "Andhra Pradesh" : null;
     const isWestGodavari = pathname === "/andhra-pradesh/west-godavari-farm-equipment";
     const isServiceAreas = pathname === "/service-areas";
-    const locationMatch = pathname.match(/^\/andhra-pradesh\/west-godavari\/([^/]+)-farm-equipment$/);
-    const townLanding = getWestGodavariLocation(locationMatch?.[1]);
+    const locationMatch = pathname.match(/^\/andhra-pradesh\/([^/]+)\/([^/]+)-farm-equipment$/);
+    const townLanding = getLocationLanding(locationMatch?.[2], locationMatch?.[1]);
     const localizedProductName = product ? localizeProductName(product.name, language) : "";
     const title = product
       ? concise(`${localizedProductName} | Annapurna Agro`, 60)
@@ -137,7 +137,7 @@ const SEO = () => {
       : base.title;
     const description = product
       ? concise(`Buy ${localizedProductName} in India. View features, specifications, availability, delivery and subsidy guidance from Annapurna Agro Industries.`, 155)
-      : townLanding ? concise(`Find sprayers, rotavators, power weeders and farm machinery in ${townLanding.name}, Andhra Pradesh. Get pricing, delivery and subsidy guidance.`, 155)
+      : townLanding ? concise(`Find sprayers, rotavators, power weeders and farm machinery in ${townLanding.name}, ${townLanding.district}. Get pricing, delivery and subsidy guidance.`, 155)
       : base.description;
     const canonicalPath = pathname === "/" ? "/" : pathname.replace(/\/$/, "");
     const canonical = `${SITE_URL}${canonicalPath}`;
@@ -150,7 +150,7 @@ const SEO = () => {
     document.title = title;
     document.documentElement.lang = `${language}-IN`;
     setMeta('meta[name="description"]', "name", "description", description);
-    setMeta('meta[name="keywords"]', "name", "keywords", pageKeywords[pathname] || pageKeywords["/"]);
+    setMeta('meta[name="keywords"]', "name", "keywords", townLanding ? `agricultural equipment ${townLanding.name}, farm machinery ${townLanding.name}, sprayer dealer ${townLanding.district}, rotavator ${townLanding.name}, power weeder Andhra Pradesh, farm equipment delivery ${townLanding.name}` : pageKeywords[pathname] || pageKeywords["/"]);
     setMeta('meta[property="og:title"]', "property", "og:title", title);
     setMeta('meta[property="og:description"]', "property", "og:description", description);
     setMeta('meta[property="og:url"]', "property", "og:url", canonical);
