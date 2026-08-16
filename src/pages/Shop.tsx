@@ -15,7 +15,7 @@ const sortOptions = [
 
 const Shop = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const { products, categories } = useProducts();
+  const { products, categories } = useProducts({ immediate: true });
   const { t } = useLanguage();
   const categoryParam = searchParams.get("category") || "All";
   const searchParam = searchParams.get("search") || "";
@@ -55,7 +55,7 @@ const Shop = () => {
     }
 
     return result;
-  }, [categoryParam, searchParam, sort]);
+  }, [products, categoryParam, searchParam, sort]);
 
   const selectCategory = (cat: string) => {
     const params = new URLSearchParams(searchParams);

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Star } from "lucide-react";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
@@ -25,6 +25,24 @@ const ProductCard = ({ product }: ProductCardProps) => {
   const formatPrice = (price: number) =>
     new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(price);
   const showSecondaryImage = isHovered && Boolean(product.image2) && !secondaryImageFailed;
+  const categoryFallbacks: Record<string, string> = {
+    Rotovators: "/images/categories/rotavators.webp",
+    Rotavators: "/images/categories/rotavators.webp",
+    Sprayer: "/images/categories/sprayers.webp",
+    Sprayers: "/images/categories/sprayers.webp",
+    Ploughs: "/images/categories/ploughs.webp",
+    Cultivator: "/images/categories/cultivator.webp",
+    Cultivators: "/images/categories/cultivator.webp",
+    Weeder: "/images/categories/weeder.webp",
+    Wheels: "/images/categories/wheels.webp",
+    "Baling Machines": "/images/categories/balers.webp",
+  };
+  const fallbackImage = categoryFallbacks[product.category] || "/images/logo.webp";
+
+  useEffect(() => {
+    setPrimaryImageFailed(false);
+    setSecondaryImageFailed(false);
+  }, [product.image, product.image2]);
 
   return (
     <div
@@ -36,7 +54,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
       {/* Image */}
       <div className="block relative aspect-[4/3] overflow-hidden bg-muted/30">
         <img
-          src={primaryImageFailed ? "/images/categories/rotavators.webp" : (showSecondaryImage ? product.image2 : product.image)}
+          src={primaryImageFailed ? fallbackImage : (showSecondaryImage ? product.image2 : product.image || fallbackImage)}
           alt={`${localizedName} agricultural equipment by Annapurna Agro Industries`}
           width="640"
           height="480"
