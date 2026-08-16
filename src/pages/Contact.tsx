@@ -1,7 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { Phone, Mail, MapPin, Clock, Send } from "lucide-react";
+import { ArrowRight, Clock, Mail, MapPin, Phone, Send } from "lucide-react";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -13,7 +11,7 @@ const GOOGLE_BUSINESS_URL = "https://www.google.com/maps/place/Annapurna+Agri+To
 
 const Contact = () => {
   const { toast } = useToast();
-  const { language, t } = useLanguage();
+  const { language } = useLanguage();
   const text = {
     en: { subtitle: "Get in touch with us", reach: "Reach out to us", address: "Address", call: "Call us at", hours: "Business hours", hoursValue: "Mon - Sat: 10:00 AM - 8:00 PM", chat: "Chat on WhatsApp", quick: "Quick response guaranteed", send: "Send us a message", name: "Name", namePlaceholder: "Your full name", mobile: "Mobile", message: "Your message", messagePlaceholder: "How can we help you?", submit: "Submit form", sending: "Sending...", sent: "Message sent!", reply: "We'll get back to you soon." },
     te: { subtitle: "మాతో సంప్రదించండి", reach: "మమ్మల్ని సంప్రదించండి", address: "చిరునామా", call: "కాల్ చేయండి", hours: "పని సమయాలు", hoursValue: "సోమ - శని: ఉదయం 10 - రాత్రి 8", chat: "వాట్సాప్‌లో చాట్ చేయండి", quick: "త్వరిత స్పందన అందుబాటులో ఉంది", send: "మాకు సందేశం పంపండి", name: "పేరు", namePlaceholder: "మీ పూర్తి పేరు", mobile: "మొబైల్", message: "మీ సందేశం", messagePlaceholder: "మేము మీకు ఎలా సహాయం చేయగలం?", submit: "సమర్పించండి", sending: "పంపుతోంది...", sent: "సందేశం పంపబడింది!", reply: "త్వరలో మిమ్మల్ని సంప్రదిస్తాము." },
@@ -22,6 +20,10 @@ const Contact = () => {
   }[language];
   const [form, setForm] = useState({ name: "", email: "", mobile: "", message: "" });
   const [loading, setLoading] = useState(false);
+  const heroTitle = language === "en" ? "We're here to help you" : text.reach;
+  const heroCopy = language === "en"
+    ? "Need product guidance, current availability or delivery support? Speak directly with our team."
+    : text.subtitle;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -33,171 +35,88 @@ const Contact = () => {
     }, 1000);
   };
 
+  const contactRows = [
+    { icon: MapPin, label: text.address, value: "Vidya Nagar, Kalwakurthy, Telangana, India", href: GOOGLE_BUSINESS_URL, external: true },
+    { icon: Phone, label: text.call, value: "+91-9885291682", href: "tel:+919885291682" },
+    { icon: Mail, label: "Email", value: "info@annapurnaagroindustries.com", href: "mailto:info@annapurnaagroindustries.com" },
+    { icon: Clock, label: text.hours, value: text.hoursValue },
+  ];
+
   return (
-    <main className="min-h-screen">
-      {/* Breadcrumb */}
-      <div className="hidden bg-card border-b border-border md:block">
-        <div className="container py-3 text-sm text-muted-foreground">
-          <Link to="/" className="hover:text-foreground">{t("nav.home")}</Link> / <span className="text-foreground font-medium">{t("nav.contact")}</span>
-        </div>
-      </div>
+    <main className="min-h-screen bg-[#fffdf8] pb-5 text-[#173c2b] md:pb-12">
+      <section className="container mx-auto max-w-[1180px] px-4 py-5 sm:px-6 md:py-14 lg:px-8">
+        <div className="grid gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-20">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#0b8a4b]">{text.subtitle}</p>
+            <h1 className="mt-2.5 max-w-xl text-[28px] font-bold leading-[1.12] tracking-[-0.035em] text-[#0a3d2a] sm:text-4xl lg:text-[48px]">
+              {heroTitle}
+            </h1>
+            <p className="mt-3 max-w-xl text-sm leading-6 text-[#657069] sm:text-base sm:leading-7">{heroCopy}</p>
 
-      {/* Hero */}
-      <section
-        className="relative hidden py-16 text-primary-foreground md:block"
-        style={{
-          backgroundImage: "url('https://www.annapurnaagroindustries.com/wp-content/uploads/2025/04/3-1.jpg')",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
-      >
-        <div className="absolute inset-0 bg-primary/85" />
-        <div className="container relative z-10 text-center">
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-3xl md:text-4xl font-bold mb-4"
-          >
-            {t("nav.contact")}
-          </motion.h1>
-          <p className="text-lg opacity-80">{text.subtitle}</p>
-        </div>
-      </section>
-
-      <section className="py-6 md:py-12">
-        <div className="container">
-          <div className="mx-auto grid max-w-5xl gap-7 md:grid-cols-2 md:gap-10">
-            {/* Contact Info */}
-            <div className="grid grid-cols-2 gap-3 md:block md:space-y-6">
-              <h2 className="col-span-2 mb-1 text-xl font-bold text-foreground md:mb-6 md:text-2xl">{text.reach}</h2>
-              {[
-                { icon: MapPin, title: text.address, value: "Kalwakurthy, Telangana", href: GOOGLE_BUSINESS_URL, external: true },
-                { icon: Phone, title: text.call, value: "+91-9885291682", href: "tel:+919885291682" },
-                { icon: Mail, title: "Email", value: "info@annapurnaagroindustries.com", href: "mailto:info@annapurnaagroindustries.com" },
-                { icon: Clock, title: text.hours, value: text.hoursValue, href: undefined },
-              ].map((item) => (
-                <motion.div
-                  key={item.title}
-                  whileHover={{ x: 4 }}
-                  className="flex min-w-0 flex-col items-start gap-2 rounded-xl border border-border bg-card p-3 md:flex-row md:gap-4 md:p-4"
-                >
-                  <div className="rounded-lg bg-primary/10 p-2 md:p-3">
-                    <item.icon className="h-4 w-4 text-primary md:h-5 md:w-5" />
-                  </div>
-                  <div className="min-w-0">
-                    <h3 className="text-sm font-semibold text-foreground md:text-base">{item.title}</h3>
-                    {item.href ? (
-                      <a href={item.href} target={item.external ? "_blank" : undefined} rel={item.external ? "noopener noreferrer" : undefined} className="break-words text-xs text-primary hover:underline md:text-sm">{item.value}</a>
-                    ) : (
-                      <p className="text-xs text-muted-foreground md:text-sm">{item.value}</p>
-                    )}
-                  </div>
-                </motion.div>
-              ))}
-
-              {/* WhatsApp */}
-              <a
-                href="https://wa.me/919885291682"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="col-span-2 flex items-center gap-3 rounded-xl border border-green-500/20 bg-green-500/10 p-3 transition-colors hover:bg-green-500/20 md:p-4"
-              >
-                <div className="p-3 bg-green-500 rounded-lg">
-                  <WhatsAppIcon className="h-5 w-5 text-white" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-foreground">{text.chat}</h3>
-                  <p className="text-sm text-muted-foreground">{text.quick}</p>
-                </div>
+            <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-4">
+              <a href="tel:+919885291682" className="flex min-h-[64px] items-center gap-2.5 rounded-xl bg-[#075e3c] px-3 text-white transition hover:bg-[#064d32] sm:min-h-[88px] sm:px-6">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-[#075e3c] sm:h-12 sm:w-12"><Phone className="h-[18px] w-[18px] sm:h-6 sm:w-6" /></span>
+                <span className="min-w-0"><strong className="block text-sm sm:text-base">Call Us</strong><small className="mt-0.5 block truncate text-[11px] text-white/80 sm:text-sm">+91-9885291682</small></span>
+              </a>
+              <a href="https://wa.me/919885291682" target="_blank" rel="noopener noreferrer" className="flex min-h-[64px] items-center gap-2.5 rounded-xl bg-[#18a857] px-3 text-white transition hover:bg-[#148e4a] sm:min-h-[88px] sm:px-6">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-[#18a857] sm:h-12 sm:w-12"><WhatsAppIcon className="h-[18px] w-[18px] sm:h-6 sm:w-6" /></span>
+                <span><strong className="block text-sm sm:text-base">WhatsApp</strong><small className="mt-0.5 block text-[11px] text-white/80 sm:text-sm">{text.quick}</small></span>
               </a>
             </div>
 
-            {/* Contact Form */}
-            <div>
-              <h2 className="mb-4 text-xl font-bold text-foreground md:mb-6 md:text-2xl">{text.send}</h2>
-              <form onSubmit={handleSubmit} className="grid grid-cols-2 gap-3 md:block md:space-y-4">
+            <div className="mt-7">
+              <h2 className="text-xl font-bold tracking-[-0.02em] text-[#123d2c] sm:text-2xl">Contact details</h2>
+              <div className="mt-3 divide-y divide-[#dfe4df] border-y border-[#dfe4df]">
+                {contactRows.map((item) => (
+                  <div key={item.label} className="flex items-center gap-3 py-3 sm:gap-4 sm:py-5">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#e9f3ed] text-[#0b7043] sm:h-10 sm:w-10"><item.icon className="h-4 w-4 sm:h-[18px] sm:w-[18px]" /></span>
+                    <div className="min-w-0 flex-1">
+                      <span className="block text-xs font-semibold text-[#657069]">{item.label}</span>
+                      {item.href ? <a href={item.href} target={item.external ? "_blank" : undefined} rel={item.external ? "noopener noreferrer" : undefined} className="mt-0.5 block break-words text-sm font-medium text-[#173c2b] hover:text-[#0b7043]">{item.value}</a> : <p className="mt-0.5 text-sm font-medium text-[#173c2b]">{item.value}</p>}
+                    </div>
+                    {item.href && <ArrowRight className="h-4 w-4 shrink-0 text-[#7b8b82]" />}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:pt-3">
+            <div className="border-t border-[#dfe4df] pt-8 lg:border-l lg:border-t-0 lg:pl-16 lg:pt-0">
+              <h2 className="text-2xl font-bold tracking-[-0.025em] text-[#123d2c]">{text.send}</h2>
+              <p className="mt-2 text-sm leading-6 text-[#6b746f]">Share your requirement and our team will contact you shortly.</p>
+              <form onSubmit={handleSubmit} className="mt-6 grid grid-cols-2 gap-x-3 gap-y-4">
                 <div>
-                  <label className="text-sm font-medium text-foreground mb-1 block">{text.name}</label>
-                  <Input
-                    value={form.name}
-                    onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    placeholder={text.namePlaceholder}
-                    required
-                  />
+                  <label className="mb-1.5 block text-xs font-semibold text-[#274c3a]">{text.name}</label>
+                  <Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder={text.namePlaceholder} required className="h-12 rounded-lg border-[#d8ddd9] bg-white shadow-none focus-visible:ring-[#0b7043]" />
                 </div>
                 <div>
-                  <label className="text-sm font-medium text-foreground mb-1 block">Email</label>
-                  <Input
-                    type="email"
-                    value={form.email}
-                    onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    placeholder="your@email.com"
-                    required
-                  />
+                  <label className="mb-1.5 block text-xs font-semibold text-[#274c3a]">Email</label>
+                  <Input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="your@email.com" required className="h-12 rounded-lg border-[#d8ddd9] bg-white shadow-none focus-visible:ring-[#0b7043]" />
                 </div>
-                <div className="col-span-2 md:col-span-1">
-                  <label className="text-sm font-medium text-foreground mb-1 block">{text.mobile}</label>
-                  <Input
-                    type="tel"
-                    value={form.mobile}
-                    onChange={(e) => setForm({ ...form, mobile: e.target.value })}
-                    placeholder="+91 XXXXX XXXXX"
-                    required
-                  />
+                <div className="col-span-2">
+                  <label className="mb-1.5 block text-xs font-semibold text-[#274c3a]">{text.mobile}</label>
+                  <Input type="tel" value={form.mobile} onChange={(e) => setForm({ ...form, mobile: e.target.value })} placeholder="+91 XXXXX XXXXX" required className="h-12 rounded-lg border-[#d8ddd9] bg-white shadow-none focus-visible:ring-[#0b7043]" />
                 </div>
-                <div className="col-span-2 md:col-span-1">
-                  <label className="text-sm font-medium text-foreground mb-1 block">{text.message}</label>
-                  <Textarea
-                    value={form.message}
-                    onChange={(e) => setForm({ ...form, message: e.target.value })}
-                    placeholder={text.messagePlaceholder}
-                    rows={4}
-                    required
-                  />
+                <div className="col-span-2">
+                  <label className="mb-1.5 block text-xs font-semibold text-[#274c3a]">{text.message}</label>
+                  <Textarea value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder={text.messagePlaceholder} rows={4} required className="min-h-28 resize-none rounded-lg border-[#d8ddd9] bg-white shadow-none focus-visible:ring-[#0b7043]" />
                 </div>
-                <Button type="submit" className="col-span-2 w-full md:col-span-1" disabled={loading}>
-                  <Send className="h-4 w-4 mr-2" />
-                  {loading ? text.sending : text.submit}
+                <Button type="submit" className="col-span-2 h-12 rounded-lg bg-[#f7b900] font-bold text-[#153b29] shadow-none hover:bg-[#e7ad00]" disabled={loading}>
+                  <Send className="mr-2 h-4 w-4" />{loading ? text.sending : text.submit}
                 </Button>
               </form>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      {/* Map */}
-      <section className="border-t border-border bg-card py-5 md:py-8">
-        <div className="container mb-4 flex max-w-5xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between md:mb-6 md:gap-4">
-          <div className="flex items-start gap-3">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-              <MapPin className="h-5 w-5" />
-            </span>
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-primary">Our Location</p>
-              <h2 className="mt-1 text-xl font-bold text-foreground">Annapurna Agri Tools</h2>
-              <p className="mt-1 text-sm text-muted-foreground">Vidya Nagar, Kalwakurthy, Telangana, India</p>
+              <div className="mt-8 border-t border-[#dfe4df] pt-6">
+                <div className="mb-4 flex items-start justify-between gap-4">
+                  <div><p className="text-xs font-bold uppercase tracking-[0.17em] text-[#0b8a4b]">Our Location</p><h2 className="mt-1 text-lg font-bold text-[#123d2c]">Annapurna Agri Tools</h2><p className="mt-1 text-xs leading-5 text-[#68736c]">Vidya Nagar, Kalwakurthy, Telangana, India</p></div>
+                  <a href={GOOGLE_BUSINESS_URL} target="_blank" rel="noopener noreferrer" className="shrink-0 text-xs font-bold text-[#0b7043] hover:underline">Open Maps</a>
+                </div>
+                <iframe src="https://www.google.com/maps?q=Annapurna%20Agri%20Tools%2C%2016.6697572%2C78.4924993&z=17&output=embed" width="100%" height="220" className="h-[200px] rounded-xl border border-[#dfe4df] sm:h-[240px]" style={{ border: 0 }} allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade" title="Annapurna Agri Tools Location" />
+              </div>
             </div>
           </div>
-          <a
-            href={GOOGLE_BUSINESS_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90"
-          >
-            <MapPin className="h-4 w-4" /> Open in Google Maps
-          </a>
         </div>
-        <iframe
-          src="https://www.google.com/maps?q=Annapurna%20Agri%20Tools%2C%2016.6697572%2C78.4924993&z=17&output=embed"
-          width="100%"
-          height="380"
-          className="h-[250px] md:h-[380px]"
-          style={{ border: 0 }}
-          allowFullScreen
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-          title="Annapurna Agro Industries Location"
-        />
       </section>
     </main>
   );
