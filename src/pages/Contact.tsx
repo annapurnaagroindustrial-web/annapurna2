@@ -9,6 +9,8 @@ import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/context/LanguageContext";
 
+const GOOGLE_BUSINESS_URL = "https://www.google.com/maps/place/Annapurna+Agri+Tools/@16.6697572,78.4924993,17z/data=!3m1!4b1!4m6!3m5!1s0x3bca5d822908f013:0x3bc76ebe6a602518!8m2!3d16.6697572!4d78.4924993!16s%2Fg%2F11h8ft_m7q";
+
 const Contact = () => {
   const { toast } = useToast();
   const { language, t } = useLanguage();
@@ -34,7 +36,7 @@ const Contact = () => {
   return (
     <main className="min-h-screen">
       {/* Breadcrumb */}
-      <div className="bg-card border-b border-border">
+      <div className="hidden bg-card border-b border-border md:block">
         <div className="container py-3 text-sm text-muted-foreground">
           <Link to="/" className="hover:text-foreground">{t("nav.home")}</Link> / <span className="text-foreground font-medium">{t("nav.contact")}</span>
         </div>
@@ -42,7 +44,7 @@ const Contact = () => {
 
       {/* Hero */}
       <section
-        className="relative text-primary-foreground py-16"
+        className="relative hidden py-16 text-primary-foreground md:block"
         style={{
           backgroundImage: "url('https://www.annapurnaagroindustries.com/wp-content/uploads/2025/04/3-1.jpg')",
           backgroundSize: "cover",
@@ -62,14 +64,14 @@ const Contact = () => {
         </div>
       </section>
 
-      <section className="py-12">
+      <section className="py-6 md:py-12">
         <div className="container">
-          <div className="grid md:grid-cols-2 gap-10 max-w-5xl mx-auto">
+          <div className="mx-auto grid max-w-5xl gap-7 md:grid-cols-2 md:gap-10">
             {/* Contact Info */}
-            <div className="space-y-6">
-              <h2 className="text-2xl font-bold text-foreground mb-6">{text.reach}</h2>
+            <div className="grid grid-cols-2 gap-3 md:block md:space-y-6">
+              <h2 className="col-span-2 mb-1 text-xl font-bold text-foreground md:mb-6 md:text-2xl">{text.reach}</h2>
               {[
-                { icon: MapPin, title: text.address, value: "Kalwakurthy, Telangana", href: undefined },
+                { icon: MapPin, title: text.address, value: "Kalwakurthy, Telangana", href: GOOGLE_BUSINESS_URL, external: true },
                 { icon: Phone, title: text.call, value: "+91-9885291682", href: "tel:+919885291682" },
                 { icon: Mail, title: "Email", value: "info@annapurnaagroindustries.com", href: "mailto:info@annapurnaagroindustries.com" },
                 { icon: Clock, title: text.hours, value: text.hoursValue, href: undefined },
@@ -77,17 +79,17 @@ const Contact = () => {
                 <motion.div
                   key={item.title}
                   whileHover={{ x: 4 }}
-                  className="flex items-start gap-4 p-4 bg-card border border-border rounded-xl"
+                  className="flex min-w-0 flex-col items-start gap-2 rounded-xl border border-border bg-card p-3 md:flex-row md:gap-4 md:p-4"
                 >
-                  <div className="p-3 bg-primary/10 rounded-lg">
-                    <item.icon className="h-5 w-5 text-primary" />
+                  <div className="rounded-lg bg-primary/10 p-2 md:p-3">
+                    <item.icon className="h-4 w-4 text-primary md:h-5 md:w-5" />
                   </div>
-                  <div>
-                    <h3 className="font-semibold text-foreground">{item.title}</h3>
+                  <div className="min-w-0">
+                    <h3 className="text-sm font-semibold text-foreground md:text-base">{item.title}</h3>
                     {item.href ? (
-                      <a href={item.href} className="text-sm text-primary hover:underline">{item.value}</a>
+                      <a href={item.href} target={item.external ? "_blank" : undefined} rel={item.external ? "noopener noreferrer" : undefined} className="break-words text-xs text-primary hover:underline md:text-sm">{item.value}</a>
                     ) : (
-                      <p className="text-sm text-muted-foreground">{item.value}</p>
+                      <p className="text-xs text-muted-foreground md:text-sm">{item.value}</p>
                     )}
                   </div>
                 </motion.div>
@@ -98,7 +100,7 @@ const Contact = () => {
                 href="https://wa.me/919885291682"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-3 p-4 bg-green-500/10 border border-green-500/20 rounded-xl hover:bg-green-500/20 transition-colors"
+                className="col-span-2 flex items-center gap-3 rounded-xl border border-green-500/20 bg-green-500/10 p-3 transition-colors hover:bg-green-500/20 md:p-4"
               >
                 <div className="p-3 bg-green-500 rounded-lg">
                   <WhatsAppIcon className="h-5 w-5 text-white" />
@@ -112,8 +114,8 @@ const Contact = () => {
 
             {/* Contact Form */}
             <div>
-              <h2 className="text-2xl font-bold text-foreground mb-6">{text.send}</h2>
-              <form onSubmit={handleSubmit} className="space-y-4">
+              <h2 className="mb-4 text-xl font-bold text-foreground md:mb-6 md:text-2xl">{text.send}</h2>
+              <form onSubmit={handleSubmit} className="grid grid-cols-2 gap-3 md:block md:space-y-4">
                 <div>
                   <label className="text-sm font-medium text-foreground mb-1 block">{text.name}</label>
                   <Input
@@ -133,7 +135,7 @@ const Contact = () => {
                     required
                   />
                 </div>
-                <div>
+                <div className="col-span-2 md:col-span-1">
                   <label className="text-sm font-medium text-foreground mb-1 block">{text.mobile}</label>
                   <Input
                     type="tel"
@@ -143,7 +145,7 @@ const Contact = () => {
                     required
                   />
                 </div>
-                <div>
+                <div className="col-span-2 md:col-span-1">
                   <label className="text-sm font-medium text-foreground mb-1 block">{text.message}</label>
                   <Textarea
                     value={form.message}
@@ -153,7 +155,7 @@ const Contact = () => {
                     required
                   />
                 </div>
-                <Button type="submit" className="w-full" disabled={loading}>
+                <Button type="submit" className="col-span-2 w-full md:col-span-1" disabled={loading}>
                   <Send className="h-4 w-4 mr-2" />
                   {loading ? text.sending : text.submit}
                 </Button>
@@ -164,11 +166,32 @@ const Contact = () => {
       </section>
 
       {/* Map */}
-      <section className="py-0">
+      <section className="border-t border-border bg-card py-5 md:py-8">
+        <div className="container mb-4 flex max-w-5xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between md:mb-6 md:gap-4">
+          <div className="flex items-start gap-3">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+              <MapPin className="h-5 w-5" />
+            </span>
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-widest text-primary">Our Location</p>
+              <h2 className="mt-1 text-xl font-bold text-foreground">Annapurna Agri Tools</h2>
+              <p className="mt-1 text-sm text-muted-foreground">Vidya Nagar, Kalwakurthy, Telangana, India</p>
+            </div>
+          </div>
+          <a
+            href={GOOGLE_BUSINESS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90"
+          >
+            <MapPin className="h-4 w-4" /> Open in Google Maps
+          </a>
+        </div>
         <iframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d30548.70!2d78.49!3d16.67!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc99ebb5e12ecbd%3A0x1a0f16ccd27b50ff!2sKalwakurthy%2C%20Telangana!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+          src="https://www.google.com/maps?q=Annapurna%20Agri%20Tools%2C%2016.6697572%2C78.4924993&z=17&output=embed"
           width="100%"
-          height="350"
+          height="380"
+          className="h-[250px] md:h-[380px]"
           style={{ border: 0 }}
           allowFullScreen
           loading="lazy"

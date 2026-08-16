@@ -11,6 +11,14 @@ const LOCAL_PRODUCT_OVERRIDES_KEY = "annapurna-local-product-overrides";
 
 type LocalProductOverride = Partial<Product> & { __deleted?: boolean };
 
+const normalizeProductRating = (rating: unknown) =>
+  Math.min(5, Math.max(4.5, Number(rating) || 4.5));
+
+const normalizeProduct = (product: Product): Product => ({
+  ...product,
+  rating: normalizeProductRating(product.rating),
+});
+
 const readLocalOverrides = (): Record<string, LocalProductOverride> => {
   if (!isLocalDevelopment) return {};
   try {
@@ -32,7 +40,7 @@ const applyLocalOverrides = (products: Product[]): Product[] => {
   const added = Object.entries(overrides)
     .filter(([id, value]) => id.startsWith("local-") && !value.__deleted)
     .map(([id, value]) => ({ ...value, id } as Product));
-  return [...existing, ...added];
+  return [...existing, ...added].map(normalizeProduct);
 };
 
 const saveLocalOverride = (id: string, data: LocalProductOverride) => {
@@ -52,7 +60,7 @@ const fetchProducts = async (): Promise<Product[]> => {
     if (!db) throw new Error("No db");
     const { collection, getDocs, orderBy, query } = await import("firebase/firestore");
     const snap = await getDocs(query(collection(db, "products"), orderBy("name")));
-    if (snap.empty) return applyLocalOverrides(staticProducts);
+    if (snap.empty) return applyLocalOverrides(staticProducts.map(normalizeProduct));
     const fetchedProducts = snap.docs.filter((doc) => doc.id !== "_site_appearance" && doc.data().kind !== "siteAppearance").map((doc) => {
       const d = doc.data();
       const images = Array.isArray(d.images) ? d.images.filter(Boolean) : [];
@@ -76,7 +84,7 @@ const fetchProducts = async (): Promise<Product[]> => {
         description: d.description || "",
         features: d.features || [],
         inStock: d.inStock ?? true,
-        rating: d.rating ?? 4.0,
+        rating: normalizeProductRating(d.rating),
         reviews: d.reviews ?? 0,
         testimonials: Array.isArray(d.testimonials) ? d.testimonials : staticProd?.testimonials,
         badge: d.badge,
@@ -87,12 +95,12 @@ const fetchProducts = async (): Promise<Product[]> => {
     });
     return applyLocalOverrides(fetchedProducts);
   } catch {
-    return applyLocalOverrides(staticProducts);
+    return applyLocalOverrides(staticProducts.map(normalizeProduct));
   }
 };
 
 export const useProducts = ({ immediate = false }: { immediate?: boolean } = {}) => {
-  const [products, setProducts] = useState<Product[]>(cachedProducts || staticProducts);
+  const [products, setProducts] = useState<Product[]>(cachedProducts || staticProducts.map(normalizeProduct));
   const [loading, setLoading] = useState(!cachedProducts);
 
   useEffect(() => {
@@ -147,7 +155,7 @@ export const addProduct = async (product: Omit<Product, "id">): Promise<string> 
   if (isLocalDevelopment) {
     const id = `local-${Date.now()}`;
     saveLocalOverride(id, product);
-    notify(applyLocalOverrides(cachedProducts || staticProducts));
+    notify(applyLocalOverrides(cachedProducts || staticProducts.map(normalizeProduct)));
     return id;
   }
   const { db } = await import("@/lib/firebase");
@@ -161,7 +169,7 @@ export const addProduct = async (product: Omit<Product, "id">): Promise<string> 
 export const updateProduct = async (id: string, data: Partial<Product>): Promise<void> => {
   if (isLocalDevelopment) {
     saveLocalOverride(id, data);
-    notify(applyLocalOverrides(cachedProducts || staticProducts));
+    notify(applyLocalOverrides(cachedProducts || staticProducts.map(normalizeProduct)));
     return;
   }
   const { db } = await import("@/lib/firebase");
@@ -175,7 +183,7 @@ export const updateProduct = async (id: string, data: Partial<Product>): Promise
 export const deleteProduct = async (id: string): Promise<void> => {
   if (isLocalDevelopment) {
     saveLocalOverride(id, { __deleted: true });
-    notify(applyLocalOverrides(cachedProducts || staticProducts));
+    notify(applyLocalOverrides(cachedProducts || staticProducts.map(normalizeProduct)));
     return;
   }
   const { db } = await import("@/lib/firebase");

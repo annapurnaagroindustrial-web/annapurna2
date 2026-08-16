@@ -83,7 +83,7 @@ const AdminProducts = () => {
         description: form.description,
         features: form.features.map((feature) => feature.trim()).filter(Boolean),
         inStock: form.inStock,
-        rating: Math.min(5, Math.max(1, Number(form.rating) || 1)),
+        rating: Math.min(5, Math.max(4.5, Number(form.rating) || 4.5)),
         reviews: Math.max(0, Number(form.reviews) || 0),
         testimonials: form.testimonials
           .map((item) => ({ ...item, rating: Math.min(5, Math.max(1, Number(item.rating) || 5)) }))
@@ -247,8 +247,8 @@ const AdminProducts = () => {
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <Label htmlFor="product-rating" className="text-xs text-muted-foreground">Rating (1–5)</Label>
-                    <Input id="product-rating" type="number" min="1" max="5" step="0.1" value={form.rating} onChange={(e) => setForm({ ...form, rating: Number(e.target.value) })} />
+                    <Label htmlFor="product-rating" className="text-xs text-muted-foreground">Rating (4.5–5.0)</Label>
+                    <Input id="product-rating" type="number" min="4.5" max="5" step="0.1" value={form.rating} onChange={(e) => setForm({ ...form, rating: Math.min(5, Math.max(4.5, Number(e.target.value) || 4.5)) })} />
                   </div>
                   <div>
                     <Label htmlFor="product-reviews" className="text-xs text-muted-foreground">Number of reviews</Label>

@@ -4,6 +4,8 @@ import logo from "@/assets/annapurna-agro-industries-logo-128.png";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import { useLanguage } from "@/context/LanguageContext";
 
+const GOOGLE_BUSINESS_URL = "https://www.google.com/maps/place/Annapurna+Agri+Tools/@16.6697572,78.4924993,17z/data=!3m1!4b1!4m6!3m5!1s0x3bca5d822908f013:0x3bc76ebe6a602518!8m2!3d16.6697572!4d78.4924993!16s%2Fg%2F11h8ft_m7q";
+
 const Footer = () => {
   const { t } = useLanguage();
   const quickLinks = [
@@ -63,7 +65,7 @@ const Footer = () => {
             <h4>{t("footer.contact")}</h4>
             <a href="tel:+919885291682"><Phone /><span><small>{t("footer.callTeam")}</small>+91-9885291682</span></a>
             <a href="mailto:info@annapurnaagroindustries.com"><Mail /><span><small>{t("footer.emailUs")}</small>info@annapurnaagroindustries.com</span></a>
-            <div><MapPin /><span><small>{t("footer.visitUs")}</small>{t("footer.location")}</span></div>
+            <a href={GOOGLE_BUSINESS_URL} target="_blank" rel="noopener noreferrer" aria-label="View Annapurna Agri Tools on Google Maps"><MapPin /><span><small>{t("footer.visitUs")}</small>{t("footer.location")}</span></a>
           </div>
 
           <div className="site-footer__mobile-menus md:hidden">
