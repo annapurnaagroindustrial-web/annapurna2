@@ -7,6 +7,7 @@ import { slugify } from "@/lib/utils";
 import { useLanguage } from "@/context/LanguageContext";
 import { localizeProductName } from "@/lib/productLocalization";
 import { trackCommerceLead } from "@/lib/commerceTracking";
+import { useSiteTheme } from "@/context/SiteThemeContext";
 
 interface ProductCardProps {
   product: Product;
@@ -18,6 +19,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
   const [secondaryImageFailed, setSecondaryImageFailed] = useState(false);
   const [primaryImageFailed, setPrimaryImageFailed] = useState(false);
   const { language, t } = useLanguage();
+  const { showProductPrices } = useSiteTheme();
   const localizedName = localizeProductName(product.name, language);
 
   const formatPrice = (price: number) =>
@@ -87,7 +89,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
           <span className="text-[11px] text-muted-foreground">({product.reviews})</span>
         </div>
 
-        {product.price && (
+        {showProductPrices && product.price && (
           <div className="flex items-center justify-between gap-2">
             <strong className="text-base font-black text-primary">{formatPrice(product.price)}</strong>
             <span className={`text-[10px] font-bold ${product.inStock ? "text-emerald-700" : "text-amber-700"}`}>
@@ -99,7 +101,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
         {/* Action Buttons */}
         <div className="mt-auto flex pt-1">
           <a
-            href={`https://wa.me/919885291682?text=${encodeURIComponent(`Hello Annapurna Agro Industries! I want to order *${localizedName}* listed at *${product.price ? formatPrice(product.price) : "the displayed price"}*. Please confirm availability, delivery charges and order details.`)}`}
+            href={`https://wa.me/919885291682?text=${encodeURIComponent(`Hello Annapurna Agro Industries! I am interested in *${localizedName}*${showProductPrices && product.price ? ` listed at *${formatPrice(product.price)}*` : ""}. Please confirm the price, availability, delivery charges and order details.`)}`}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackCommerceLead({ id: product.id, name: product.name, category: product.category, value: product.price, source: "product_card" })}

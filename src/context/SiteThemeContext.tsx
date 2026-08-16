@@ -31,11 +31,14 @@ export const siteThemes: Array<{
 type SiteThemeContextValue = {
   theme: SiteTheme;
   saving: boolean;
+  showProductPrices: boolean;
   setTheme: (theme: SiteTheme) => Promise<void>;
+  setShowProductPrices: (show: boolean) => Promise<void>;
 };
 
 const SiteThemeContext = createContext<SiteThemeContextValue | null>(null);
 const THEME_STORAGE_KEY = "annapurna-site-theme";
+const PRICE_VISIBILITY_STORAGE_KEY = "annapurna-show-product-prices";
 
 const isSiteTheme = (value: unknown): value is SiteTheme =>
   value === "editorial" || value === "showroom" || value === "marketplace";
@@ -53,6 +56,9 @@ export const SiteThemeProvider = ({ children }: { children: React.ReactNode }) =
     return isSiteTheme(saved) ? saved : "editorial";
   });
   const [saving, setSaving] = useState(false);
+  const [showProductPrices, setShowProductPricesState] = useState(
+    () => localStorage.getItem(PRICE_VISIBILITY_STORAGE_KEY) === "true",
+  );
 
   const applyTheme = useCallback((nextTheme: SiteTheme) => {
     setThemeState(nextTheme);
@@ -77,8 +83,12 @@ export const SiteThemeProvider = ({ children }: { children: React.ReactNode }) =
         unsubscribe = onSnapshot(
           doc(db, "products", "_site_appearance"),
           (snapshot) => {
-            const savedTheme = snapshot.data()?.theme;
+            const data = snapshot.data();
+            const savedTheme = data?.theme;
             if (isSiteTheme(savedTheme)) applyTheme(savedTheme);
+            const savedPriceVisibility = data?.showProductPrices === true;
+            setShowProductPricesState(savedPriceVisibility);
+            localStorage.setItem(PRICE_VISIBILITY_STORAGE_KEY, String(savedPriceVisibility));
           },
           () => {
             // Public read rules may be disabled; keep the locally cached theme.
@@ -125,7 +135,36 @@ export const SiteThemeProvider = ({ children }: { children: React.ReactNode }) =
     }
   }, [applyTheme, theme]);
 
-  const value = useMemo(() => ({ theme, saving, setTheme }), [theme, saving, setTheme]);
+  const setShowProductPrices = useCallback(async (show: boolean) => {
+    const previousValue = showProductPrices;
+    setShowProductPricesState(show);
+    localStorage.setItem(PRICE_VISIBILITY_STORAGE_KEY, String(show));
+    const localDevelopment =
+      import.meta.env.DEV && ["localhost", "127.0.0.1", "::1"].includes(window.location.hostname);
+    if (localDevelopment) return;
+    setSaving(true);
+    try {
+      const { db } = await import("@/lib/firebase");
+      if (!db) return;
+      const { doc, setDoc } = await import("firebase/firestore");
+      await setDoc(
+        doc(db, "products", "_site_appearance"),
+        { kind: "siteAppearance", name: "__SITE_APPEARANCE__", showProductPrices: show },
+        { merge: true },
+      );
+    } catch (error) {
+      setShowProductPricesState(previousValue);
+      localStorage.setItem(PRICE_VISIBILITY_STORAGE_KEY, String(previousValue));
+      throw error;
+    } finally {
+      setSaving(false);
+    }
+  }, [showProductPrices]);
+
+  const value = useMemo(
+    () => ({ theme, saving, showProductPrices, setTheme, setShowProductPrices }),
+    [theme, saving, showProductPrices, setTheme, setShowProductPrices],
+  );
   return <SiteThemeContext.Provider value={value}>{children}</SiteThemeContext.Provider>;
 };
 

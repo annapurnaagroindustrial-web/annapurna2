@@ -10,6 +10,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { localizeProductName } from "@/lib/productLocalization";
 import { trackCommerceLead } from "@/lib/commerceTracking";
 import { products as staticProducts } from "@/data/products";
+import { useSiteTheme } from "@/context/SiteThemeContext";
 
 const categoryImageFallback: Record<string, string> = {
   "Baling Machines": "/images/categories/balers.webp",
@@ -30,6 +31,7 @@ const ProductDetail = () => {
   const { id } = useParams();
   const { products, loading } = useProducts({ immediate: true });
   const { language, t } = useLanguage();
+  const { showProductPrices } = useSiteTheme();
   const [selected, setSelected] = useState(0);
   const [zoomed, setZoomed] = useState(false);
   const matchesRoute = (p: (typeof products)[number]) => p.id === id || p.slug === id || slugify(p.name) === id;
@@ -54,7 +56,7 @@ const ProductDetail = () => {
   if (!product) return <main className="grid min-h-[55vh] place-items-center"><div className="text-center"><h1 className="text-2xl font-bold">{t("product.notFound")}</h1><Link to="/shop" className="mt-3 inline-block text-primary underline">{t("product.back")}</Link></div></main>;
 
   const localizedName = localizeProductName(product.name, language);
-  const formattedPrice = product.price
+  const formattedPrice = showProductPrices && product.price
     ? new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(product.price)
     : null;
   const fallbackImage = categoryImageFallback[product.category] || "/favicon.png";

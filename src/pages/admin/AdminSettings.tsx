@@ -3,12 +3,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
-import { Check, Loader2, Palette } from "lucide-react";
+import { Check, IndianRupee, Loader2, Palette } from "lucide-react";
 import { siteThemes, useSiteTheme, type SiteTheme } from "@/context/SiteThemeContext";
+import { Switch } from "@/components/ui/switch";
 
 const AdminSettings = () => {
   const { toast } = useToast();
-  const { theme, saving, setTheme } = useSiteTheme();
+  const { theme, saving, showProductPrices, setTheme, setShowProductPrices } = useSiteTheme();
   const [company, setCompany] = useState({
     name: "Annapurna Agro Industries",
     email: "info@annapurnaagro.com",
@@ -31,6 +32,17 @@ const AdminSettings = () => {
       toast({ title: "Website theme updated", description: "The new design is now live for customers." });
     } catch (error: any) {
       toast({ title: "Could not update theme", description: error?.message, variant: "destructive" });
+    }
+  };
+  const handlePriceVisibilityChange = async (show: boolean) => {
+    try {
+      await setShowProductPrices(show);
+      toast({
+        title: show ? "Product prices are now visible" : "Product prices are now hidden",
+        description: show ? "Customers can now see prices across the website." : "Customers will be asked to enquire for pricing.",
+      });
+    } catch (error: any) {
+      toast({ title: "Could not update price visibility", description: error?.message, variant: "destructive" });
     }
   };
 
@@ -82,6 +94,31 @@ const AdminSettings = () => {
               </button>
             );
           })}
+        </div>
+      </section>
+
+      <section className="rounded-xl border border-border bg-card p-5 md:p-6">
+        <div className="flex items-center justify-between gap-5">
+          <div className="flex items-start gap-3">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+              <IndianRupee className="h-5 w-5" />
+            </span>
+            <div>
+              <h2 className="font-semibold text-foreground">Show Product Prices</h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Enable this only when customers should see prices on product cards, product pages and search previews.
+              </p>
+              <p className="mt-2 text-xs font-semibold text-primary">
+                Current status: {showProductPrices ? "Visible" : "Hidden"}
+              </p>
+            </div>
+          </div>
+          <Switch
+            checked={showProductPrices}
+            onCheckedChange={handlePriceVisibilityChange}
+            disabled={saving}
+            aria-label="Show product prices on the customer website"
+          />
         </div>
       </section>
 

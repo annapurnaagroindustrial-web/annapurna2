@@ -8,6 +8,7 @@ import { products as staticProducts } from "@/data/products";
 import { getEquipmentLanding } from "@/data/equipmentLanding";
 import { allServiceAreas } from "@/data/serviceAreas";
 import { getWestGodavariLocation } from "@/data/westGodavariLocations";
+import { useSiteTheme } from "@/context/SiteThemeContext";
 
 const SITE_URL = "https://www.annapurnaagroindustries.com";
 const DEFAULT_IMAGE = `${SITE_URL}/images/themes/annapurna-agro-editorial-harvest-tractor-hero.webp`;
@@ -107,6 +108,7 @@ const removeMeta = (selector: string) => document.head.querySelector(selector)?.
 const SEO = () => {
   const { pathname } = useLocation();
   const { language } = useLanguage();
+  const { showProductPrices } = useSiteTheme();
   const { products } = useProducts();
 
   useEffect(() => {
@@ -168,9 +170,12 @@ const SEO = () => {
     setMeta('meta[name="twitter:card"]', "name", "twitter:card", "summary_large_image");
     setMeta('meta[name="robots"]', "name", "robots", "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1");
     if (product) {
-      if (product.price) {
+      if (showProductPrices && product.price) {
         setMeta('meta[property="product:price:amount"]', "property", "product:price:amount", String(product.price));
         setMeta('meta[property="product:price:currency"]', "property", "product:price:currency", "INR");
+      } else {
+        removeMeta('meta[property="product:price:amount"]');
+        removeMeta('meta[property="product:price:currency"]');
       }
       setMeta('meta[property="product:availability"]', "property", "product:availability", product.inStock ? "in stock" : "out of stock");
     } else {
@@ -236,7 +241,7 @@ const SEO = () => {
           reviewBody: item.message,
           reviewRating: { "@type": "Rating", ratingValue: item.rating, bestRating: 5, worstRating: 1 },
         })),
-        offers: product.price ? {
+        offers: showProductPrices && product.price ? {
           "@type": "Offer",
           url: canonical,
           priceCurrency: "INR",
@@ -360,7 +365,7 @@ const SEO = () => {
     document.head.appendChild(schema);
 
     return () => schema.remove();
-  }, [pathname, language, products]);
+  }, [pathname, language, products, showProductPrices]);
 
   return null;
 };
