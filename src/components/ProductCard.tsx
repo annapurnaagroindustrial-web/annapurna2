@@ -25,19 +25,8 @@ const ProductCard = ({ product }: ProductCardProps) => {
   const formatPrice = (price: number) =>
     new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(price);
   const showSecondaryImage = isHovered && Boolean(product.image2) && !secondaryImageFailed;
-  const categoryFallbacks: Record<string, string> = {
-    Rotovators: "/images/categories/rotavators.webp",
-    Rotavators: "/images/categories/rotavators.webp",
-    Sprayer: "/images/categories/sprayers.webp",
-    Sprayers: "/images/categories/sprayers.webp",
-    Ploughs: "/images/categories/ploughs.webp",
-    Cultivator: "/images/categories/cultivator.webp",
-    Cultivators: "/images/categories/cultivator.webp",
-    Weeder: "/images/categories/weeder.webp",
-    Wheels: "/images/categories/wheels.webp",
-    "Baling Machines": "/images/categories/balers.webp",
-  };
-  const fallbackImage = categoryFallbacks[product.category] || "/images/logo.webp";
+  // Never substitute another machine for a product whose image is unavailable.
+  const fallbackImage = "/favicon-128.png";
 
   useEffect(() => {
     setPrimaryImageFailed(false);

@@ -128,16 +128,19 @@ const SEO = () => {
     const serviceState = pathname === "/telangana" ? "Telangana" : pathname === "/andhra-pradesh" ? "Andhra Pradesh" : null;
     const isWestGodavari = pathname === "/andhra-pradesh/west-godavari-farm-equipment";
     const isServiceAreas = pathname === "/service-areas";
-    const locationMatch = pathname.match(/^\/andhra-pradesh\/([^/]+)\/([^/]+)-farm-equipment$/);
+    const locationMatch = pathname.match(/^\/(?:andhra-pradesh|telangana)\/([^/]+)\/([^/]+)-farm-equipment$/);
     const townLanding = getLocationLanding(locationMatch?.[2], locationMatch?.[1]);
+    const townDistrictQualifier = townLanding
+      ? townLanding.district.toLowerCase() === townLanding.name.toLowerCase() ? (townLanding.state || "Andhra Pradesh") : townLanding.district
+      : "";
     const localizedProductName = product ? localizeProductName(product.name, language) : "";
     const title = product
       ? concise(`${localizedProductName} | Annapurna Agro`, 60)
-      : townLanding ? concise(`Agricultural Equipment in ${townLanding.name} | Annapurna Agro`, 60)
+      : townLanding ? concise(`Farm Equipment in ${townLanding.name}, ${townDistrictQualifier} | Annapurna Agro`, 60)
       : base.title;
     const description = product
       ? concise(`Buy ${localizedProductName} in India. View features, specifications, availability, delivery and subsidy guidance from Annapurna Agro Industries.`, 155)
-      : townLanding ? concise(`Find sprayers, rotavators, power weeders and farm machinery in ${townLanding.name}, ${townLanding.district}. Get pricing, delivery and subsidy guidance.`, 155)
+      : townLanding ? concise(`Find sprayers, rotavators, power weeders and farm machinery in ${townLanding.name}, ${townDistrictQualifier}. Get price, delivery and product guidance.`, 155)
       : base.description;
     const canonicalPath = pathname === "/" ? "/" : pathname.replace(/\/$/, "");
     const canonical = `${SITE_URL}${canonicalPath}`;
@@ -150,7 +153,7 @@ const SEO = () => {
     document.title = title;
     document.documentElement.lang = `${language}-IN`;
     setMeta('meta[name="description"]', "name", "description", description);
-    setMeta('meta[name="keywords"]', "name", "keywords", townLanding ? `agricultural equipment ${townLanding.name}, farm machinery ${townLanding.name}, sprayer dealer ${townLanding.district}, rotavator ${townLanding.name}, power weeder Andhra Pradesh, farm equipment delivery ${townLanding.name}` : pageKeywords[pathname] || pageKeywords["/"]);
+    setMeta('meta[name="keywords"]', "name", "keywords", townLanding ? `agricultural equipment ${townLanding.name}, farm machinery ${townLanding.name}, farm equipment dealer near me, sprayer price ${townLanding.district}, rotavator price ${townLanding.name}, power weeder ${(townLanding.state || "Andhra Pradesh")}, farm equipment delivery ${townLanding.name}` : pageKeywords[pathname] || pageKeywords["/"]);
     setMeta('meta[property="og:title"]', "property", "og:title", title);
     setMeta('meta[property="og:description"]', "property", "og:description", description);
     setMeta('meta[property="og:url"]', "property", "og:url", canonical);
@@ -268,13 +271,13 @@ const SEO = () => {
         description,
         url: canonical,
         serviceType: ["Agricultural sprayers", "Rotavators", "Power weeders", "Farm machinery"],
-        areaServed: { "@type": "City", name: townLanding.name, containedInPlace: { "@type": "AdministrativeArea", name: `${townLanding.district}, Andhra Pradesh` } },
+        areaServed: { "@type": "City", name: townLanding.name, containedInPlace: { "@type": "AdministrativeArea", name: `${townLanding.district}, ${townLanding.state || "Andhra Pradesh"}` } },
         provider: { "@type": "LocalBusiness", "@id": `${SITE_URL}/#organization`, name: "Annapurna Agro Industries", telephone: "+91-9885291682" },
       }, {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-          { "@type": "ListItem", position: 2, name: "Andhra Pradesh", item: `${SITE_URL}/andhra-pradesh` },
+          { "@type": "ListItem", position: 2, name: townLanding.state || "Andhra Pradesh", item: `${SITE_URL}/${townLanding.stateSlug || "andhra-pradesh"}` },
           { "@type": "ListItem", position: 3, name: townLanding.name, item: canonical },
         ],
       }],

@@ -1,17 +1,14 @@
-import { Toaster } from "@/components/ui/toaster";
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "@/context/AuthContext";
 import { SiteThemeProvider } from "@/context/SiteThemeContext";
 import { LanguageProvider } from "@/context/LanguageContext";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import WhatsAppButton from "@/components/WhatsAppButton";
 import ScrollToTop from "@/components/ScrollToTop";
-import SEO from "@/components/SEO";
-import MobileAppNav from "@/components/MobileAppNav";
-import Index from "./pages/Index";
 
+const Toaster = lazy(() => import("@/components/ui/toaster").then((module) => ({ default: module.Toaster })));
+const SEO = lazy(() => import("@/components/SEO"));
+const PublicSiteShell = lazy(() => import("@/components/PublicSiteShell"));
+const Index = lazy(() => import("./pages/Index"));
 const Shop = lazy(() => import("./pages/Shop"));
 const ProductDetail = lazy(() => import("./pages/ProductDetail"));
 const About = lazy(() => import("./pages/About"));
@@ -50,10 +47,10 @@ const AdminSettings = lazy(() => import("./pages/admin/AdminSettings"));
 const App = () => (
   <LanguageProvider>
       <SiteThemeProvider>
-          <Toaster />
+          <Suspense fallback={null}><Toaster /></Suspense>
           <BrowserRouter>
             <ScrollToTop />
-            <SEO />
+            <Suspense fallback={null}><SEO /></Suspense>
             <Suspense fallback={<div className="min-h-screen bg-[#fffdf7]" aria-label="Loading page" />}>
             <Routes>
               {/* Admin routes - no header/footer */}
@@ -76,8 +73,7 @@ const App = () => (
               <Route
                 path="*"
                 element={
-                  <>
-                    <Header />
+                  <PublicSiteShell>
                     <Routes>
                       <Route path="/" element={<Index />} />
                       <Route path="/shop" element={<Shop />} />
@@ -91,6 +87,7 @@ const App = () => (
                       <Route path="/andhra-pradesh/west-godavari-farm-equipment" element={<WestGodavariService />} />
                       <Route path="/service-areas" element={<ServiceAreas />} />
                       <Route path="/andhra-pradesh/:district/:town" element={<LocationLanding />} />
+                      <Route path="/telangana/:district/:town" element={<LocationLanding />} />
                       <Route path="/farm-equipment/:slug" element={<EquipmentLanding />} />
                       <Route path="/login" element={<AuthProvider><Login /></AuthProvider>} />
                       <Route path="/signup" element={<AuthProvider><Signup /></AuthProvider>} />
@@ -108,10 +105,7 @@ const App = () => (
                       <Route path="/profile" element={<Navigate to="/account" replace />} />
                       <Route path="*" element={<NotFound />} />
                     </Routes>
-                    <Footer />
-                    <MobileAppNav />
-                    <WhatsAppButton />
-                  </>
+                  </PublicSiteShell>
                 }
               />
             </Routes>

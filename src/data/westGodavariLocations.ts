@@ -7,6 +7,8 @@ export type WestGodavariLocation = {
   farmNote: string;
   crops: string[];
   equipmentPriorities: string[];
+  state?: "Andhra Pradesh" | "Telangana";
+  stateSlug?: "andhra-pradesh" | "telangana";
 };
 
 export const westGodavariLocations: WestGodavariLocation[] = [
@@ -155,8 +157,86 @@ export const westGodavariLocations: WestGodavariLocation[] = [
 export const getWestGodavariLocation = (slug?: string) =>
   westGodavariLocations.find((location) => location.slug === slug);
 
+type DistrictGroup = {
+  state: "Andhra Pradesh" | "Telangana";
+  stateSlug: "andhra-pradesh" | "telangana";
+  district: string;
+  districtSlug: string;
+  names: string[];
+  crops: string[];
+};
+
+const districtGroups: DistrictGroup[] = [
+  { state: "Andhra Pradesh", stateSlug: "andhra-pradesh", district: "East Godavari", districtSlug: "east-godavari", names: ["Anaparthi", "Rajanagaram"], crops: ["Paddy", "Banana", "Coconut", "Maize"] },
+  { state: "Andhra Pradesh", stateSlug: "andhra-pradesh", district: "Kakinada", districtSlug: "kakinada", names: ["Kakinada", "Peddapuram", "Samalkot", "Pithapuram", "Tuni", "Jaggampeta", "Prathipadu"], crops: ["Paddy", "Coconut", "Sugarcane", "Pulses"] },
+  { state: "Andhra Pradesh", stateSlug: "andhra-pradesh", district: "NTR", districtSlug: "ntr", names: ["Vijayawada", "Jaggayyapeta", "Nandigama", "Mylavaram", "Tiruvuru", "Gampalagudem", "Kanchikacherla"], crops: ["Paddy", "Cotton", "Chilli", "Maize"] },
+  { state: "Andhra Pradesh", stateSlug: "andhra-pradesh", district: "Krishna", districtSlug: "krishna", names: ["Gudivada", "Vuyyuru", "Pedana", "Avanigadda", "Pamarru", "Kaikalur", "Challapalli", "Movva", "Kankipadu"], crops: ["Paddy", "Sugarcane", "Maize", "Vegetables"] },
+  { state: "Andhra Pradesh", stateSlug: "andhra-pradesh", district: "Guntur", districtSlug: "guntur", names: ["Guntur", "Tenali", "Mangalagiri", "Ponnur", "Tadepalle", "Pedakakani", "Prathipadu", "Duggirala", "Pedanandipadu"], crops: ["Chilli", "Cotton", "Paddy", "Tobacco"] },
+  { state: "Andhra Pradesh", stateSlug: "andhra-pradesh", district: "Palnadu", districtSlug: "palnadu", names: ["Narasaraopet", "Sattenapalle", "Chilakaluripet", "Vinukonda", "Piduguralla", "Macherla", "Karempudi", "Dachepalle", "Gurazala", "Rentachintala", "Krosuru"], crops: ["Cotton", "Chilli", "Pulses", "Maize"] },
+  { state: "Andhra Pradesh", stateSlug: "andhra-pradesh", district: "Bapatla", districtSlug: "bapatla", names: ["Bapatla", "Repalle", "Chirala", "Addanki"], crops: ["Paddy", "Tobacco", "Cotton", "Groundnut"] },
+  { state: "Andhra Pradesh", stateSlug: "andhra-pradesh", district: "Prakasam", districtSlug: "prakasam", names: ["Ongole", "Kandukur", "Markapur", "Kanigiri", "Darsi", "Chimakurthy", "Tangutur", "Podili", "Giddalur"], crops: ["Tobacco", "Cotton", "Groundnut", "Pulses"] },
+  { state: "Andhra Pradesh", stateSlug: "andhra-pradesh", district: "SPSR Nellore", districtSlug: "nellore", names: ["Nellore", "Kavali", "Atmakur", "Udayagiri", "Kovur", "Buchireddypalem", "Muthukur"], crops: ["Paddy", "Groundnut", "Sugarcane", "Vegetables"] },
+  { state: "Andhra Pradesh", stateSlug: "andhra-pradesh", district: "Tirupati", districtSlug: "tirupati", names: ["Tirupati", "Gudur", "Sullurpeta", "Naidupeta", "Srikalahasti", "Renigunta", "Vakadu"], crops: ["Paddy", "Groundnut", "Sugarcane", "Mango"] },
+  { state: "Andhra Pradesh", stateSlug: "andhra-pradesh", district: "Chittoor", districtSlug: "chittoor", names: ["Chittoor", "Punganur", "Palamaner", "Nagari", "Kuppam", "Bangarupalem"], crops: ["Groundnut", "Mango", "Tomato", "Millets"] },
+  { state: "Andhra Pradesh", stateSlug: "andhra-pradesh", district: "Annamayya", districtSlug: "annamayya", names: ["Madanapalle", "Rayachoti", "Pileru", "Vayalpadu"], crops: ["Groundnut", "Tomato", "Millets", "Mango"] },
+  { state: "Andhra Pradesh", stateSlug: "andhra-pradesh", district: "Anantapur", districtSlug: "anantapur", names: ["Anantapur", "Guntakal", "Tadipatri", "Rayadurg", "Gooty"], crops: ["Groundnut", "Millets", "Cotton", "Pulses"] },
+  { state: "Andhra Pradesh", stateSlug: "andhra-pradesh", district: "Sri Sathya Sai", districtSlug: "sri-sathya-sai", names: ["Hindupur", "Dharmavaram", "Kadiri", "Puttaparthi"], crops: ["Groundnut", "Millets", "Mulberry", "Pulses"] },
+  { state: "Andhra Pradesh", stateSlug: "andhra-pradesh", district: "Kurnool", districtSlug: "kurnool", names: ["Kurnool", "Adoni", "Yemmiganur"], crops: ["Cotton", "Groundnut", "Paddy", "Pulses"] },
+  { state: "Andhra Pradesh", stateSlug: "andhra-pradesh", district: "Nandyal", districtSlug: "nandyal", names: ["Nandyal", "Dhone", "Allagadda", "Atmakur", "Banaganapalle"], crops: ["Paddy", "Cotton", "Maize", "Pulses"] },
+  { state: "Andhra Pradesh", stateSlug: "andhra-pradesh", district: "YSR Kadapa", districtSlug: "kadapa", names: ["Kadapa", "Badvel", "Proddatur", "Jammalamadugu", "Mydukur"], crops: ["Groundnut", "Cotton", "Sunflower", "Pulses"] },
+  { state: "Andhra Pradesh", stateSlug: "andhra-pradesh", district: "Srikakulam", districtSlug: "srikakulam", names: ["Srikakulam", "Palasa", "Ichchapuram", "Amadalavalasa", "Narasannapeta"], crops: ["Paddy", "Cashew", "Coconut", "Pulses"] },
+  { state: "Andhra Pradesh", stateSlug: "andhra-pradesh", district: "Vizianagaram", districtSlug: "vizianagaram", names: ["Vizianagaram", "Bobbili", "Cheepurupalli", "Gajapathinagaram", "Kothavalasa"], crops: ["Paddy", "Maize", "Cashew", "Pulses"] },
+  { state: "Andhra Pradesh", stateSlug: "andhra-pradesh", district: "Parvathipuram Manyam", districtSlug: "parvathipuram-manyam", names: ["Parvathipuram", "Salur", "Palakonda"], crops: ["Paddy", "Maize", "Millets", "Pulses"] },
+  { state: "Andhra Pradesh", stateSlug: "andhra-pradesh", district: "Anakapalli", districtSlug: "anakapalli", names: ["Anakapalle", "Narsipatnam", "Chodavaram", "Yelamanchili", "Achutapuram"], crops: ["Sugarcane", "Paddy", "Cashew", "Groundnut"] },
+  { state: "Telangana", stateSlug: "telangana", district: "Adilabad", districtSlug: "adilabad", names: ["Adilabad", "Boath", "Ichoda", "Utnoor"], crops: ["Cotton", "Soybean", "Pulses", "Maize"] },
+  { state: "Telangana", stateSlug: "telangana", district: "Nirmal", districtSlug: "nirmal", names: ["Nirmal", "Bhainsa", "Mudhole", "Khanapur"], crops: ["Paddy", "Cotton", "Soybean", "Maize"] },
+  { state: "Telangana", stateSlug: "telangana", district: "Kumuram Bheem Asifabad", districtSlug: "asifabad", names: ["Asifabad", "Kagaznagar"], crops: ["Cotton", "Soybean", "Pulses", "Maize"] },
+  { state: "Telangana", stateSlug: "telangana", district: "Mancherial", districtSlug: "mancherial", names: ["Mancherial", "Bellampalli", "Mandamarri", "Chennur"], crops: ["Paddy", "Cotton", "Maize", "Pulses"] },
+  { state: "Telangana", stateSlug: "telangana", district: "Nizamabad", districtSlug: "nizamabad", names: ["Nizamabad", "Bodhan", "Armoor", "Bheemgal", "Balkonda"], crops: ["Paddy", "Turmeric", "Maize", "Soybean"] },
+  { state: "Telangana", stateSlug: "telangana", district: "Kamareddy", districtSlug: "kamareddy", names: ["Kamareddy", "Banswada", "Yellareddy", "Jukkal"], crops: ["Paddy", "Sugarcane", "Maize", "Soybean"] },
+  { state: "Telangana", stateSlug: "telangana", district: "Karimnagar", districtSlug: "karimnagar", names: ["Karimnagar", "Huzurabad", "Jammikunta"], crops: ["Paddy", "Cotton", "Maize", "Chilli"] },
+  { state: "Telangana", stateSlug: "telangana", district: "Jagtial", districtSlug: "jagtial", names: ["Jagtial", "Koratla", "Metpally", "Dharmapuri", "Raikal"], crops: ["Paddy", "Maize", "Turmeric", "Cotton"] },
+  { state: "Telangana", stateSlug: "telangana", district: "Peddapalli", districtSlug: "peddapalli", names: ["Peddapalli", "Manthani", "Sultanabad"], crops: ["Paddy", "Cotton", "Maize", "Pulses"] },
+  { state: "Telangana", stateSlug: "telangana", district: "Rajanna Sircilla", districtSlug: "rajanna-sircilla", names: ["Sircilla", "Vemulawada", "Gambhiraopet"], crops: ["Paddy", "Cotton", "Maize", "Vegetables"] },
+  { state: "Telangana", stateSlug: "telangana", district: "Siddipet", districtSlug: "siddipet", names: ["Siddipet", "Gajwel", "Dubbak", "Husnabad", "Cherial"], crops: ["Paddy", "Cotton", "Maize", "Vegetables"] },
+  { state: "Telangana", stateSlug: "telangana", district: "Medak", districtSlug: "medak", names: ["Medak"], crops: ["Paddy", "Cotton", "Maize", "Pulses"] },
+  { state: "Telangana", stateSlug: "telangana", district: "Sangareddy", districtSlug: "sangareddy", names: ["Sangareddy", "Zaheerabad", "Narayankhed", "Patancheru"], crops: ["Sugarcane", "Maize", "Pulses", "Vegetables"] },
+  { state: "Telangana", stateSlug: "telangana", district: "Vikarabad", districtSlug: "vikarabad", names: ["Vikarabad", "Tandur", "Kodangal"], crops: ["Cotton", "Maize", "Pulses", "Vegetables"] },
+  { state: "Telangana", stateSlug: "telangana", district: "Yadadri Bhuvanagiri", districtSlug: "yadadri-bhuvanagiri", names: ["Bhongir", "Aler", "Choutuppal", "Pochampally"], crops: ["Paddy", "Cotton", "Vegetables", "Pulses"] },
+  { state: "Telangana", stateSlug: "telangana", district: "Jangaon", districtSlug: "jangaon", names: ["Jangaon", "Ghanpur", "Station Ghanpur"], crops: ["Paddy", "Cotton", "Maize", "Pulses"] },
+  { state: "Telangana", stateSlug: "telangana", district: "Warangal", districtSlug: "warangal", names: ["Warangal", "Narsampet", "Wardhannapet", "Parkal"], crops: ["Cotton", "Paddy", "Chilli", "Maize"] },
+  { state: "Telangana", stateSlug: "telangana", district: "Hanamkonda", districtSlug: "hanamkonda", names: ["Hanamkonda"], crops: ["Paddy", "Cotton", "Vegetables", "Maize"] },
+  { state: "Telangana", stateSlug: "telangana", district: "Mahabubabad", districtSlug: "mahabubabad", names: ["Mahabubabad", "Kesamudram", "Dornakal"], crops: ["Cotton", "Paddy", "Chilli", "Maize"] },
+  { state: "Telangana", stateSlug: "telangana", district: "Khammam", districtSlug: "khammam", names: ["Khammam", "Sathupalli", "Madhira", "Wyra", "Kallur", "Penuballi"], crops: ["Cotton", "Chilli", "Paddy", "Maize"] },
+  { state: "Telangana", stateSlug: "telangana", district: "Bhadradri Kothagudem", districtSlug: "bhadradri-kothagudem", names: ["Kothagudem", "Palwancha", "Yellandu", "Manuguru", "Aswaraopeta"], crops: ["Paddy", "Cotton", "Maize", "Oil Palm"] },
+  { state: "Telangana", stateSlug: "telangana", district: "Nalgonda", districtSlug: "nalgonda", names: ["Nalgonda", "Miryalaguda", "Nakrekal", "Devarakonda"], crops: ["Paddy", "Cotton", "Chilli", "Pulses"] },
+  { state: "Telangana", stateSlug: "telangana", district: "Suryapet", districtSlug: "suryapet", names: ["Suryapet", "Huzurnagar", "Kodad", "Neredcherla"], crops: ["Paddy", "Cotton", "Chilli", "Maize"] },
+  { state: "Telangana", stateSlug: "telangana", district: "Mahabubnagar", districtSlug: "mahabubnagar", names: ["Mahabubnagar", "Jadcherla"], crops: ["Groundnut", "Cotton", "Maize", "Pulses"] },
+  { state: "Telangana", stateSlug: "telangana", district: "Narayanpet", districtSlug: "narayanpet", names: ["Narayanpet", "Makthal"], crops: ["Cotton", "Groundnut", "Pulses", "Millets"] },
+  { state: "Telangana", stateSlug: "telangana", district: "Jogulamba Gadwal", districtSlug: "jogulamba-gadwal", names: ["Gadwal", "Alampur"], crops: ["Cotton", "Groundnut", "Chilli", "Pulses"] },
+  { state: "Telangana", stateSlug: "telangana", district: "Wanaparthy", districtSlug: "wanaparthy", names: ["Wanaparthy"], crops: ["Groundnut", "Paddy", "Maize", "Pulses"] },
+  { state: "Telangana", stateSlug: "telangana", district: "Nagarkurnool", districtSlug: "nagarkurnool", names: ["Nagarkurnool", "Achampet", "Kalwakurthy", "Kollapur"], crops: ["Groundnut", "Cotton", "Paddy", "Pulses"] },
+];
+
+const toLocationSlug = (name: string) => name.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+const generatedLocationLandings: WestGodavariLocation[] = districtGroups.flatMap((group) =>
+  group.names.map((name) => ({
+    slug: toLocationSlug(name), name, district: group.district, districtSlug: group.districtSlug,
+    state: group.state, stateSlug: group.stateSlug,
+    summary: `Agricultural equipment, farm machinery price enquiries and delivery guidance for farmers in ${name}, ${group.district}.`,
+    farmNote: `Farmers around ${name} can compare machinery by crop, acreage, tractor HP, field condition and seasonal operating requirements.`,
+    crops: group.crops,
+    equipmentPriorities: ["Sprayer", "Rotovators", "Weeder", "Ploughs"],
+  }))
+);
+
+export const allLocationLandings: WestGodavariLocation[] = [
+  ...westGodavariLocations.map((location) => ({ ...location, state: "Andhra Pradesh" as const, stateSlug: "andhra-pradesh" as const })),
+  ...generatedLocationLandings.filter((generated) => !westGodavariLocations.some((existing) => existing.slug === generated.slug)),
+];
+
 export const getLocationLanding = (slug?: string, districtSlug?: string) =>
-  westGodavariLocations.find((location) => location.slug === slug && (!districtSlug || location.districtSlug === districtSlug));
+  allLocationLandings.find((location) => location.slug === slug && (!districtSlug || location.districtSlug === districtSlug));
 
 export const getLocationLandingPath = (location: WestGodavariLocation) =>
-  `/andhra-pradesh/${location.districtSlug}/${location.slug}-farm-equipment`;
+  `/${location.stateSlug || "andhra-pradesh"}/${location.districtSlug}/${location.slug}-farm-equipment`;

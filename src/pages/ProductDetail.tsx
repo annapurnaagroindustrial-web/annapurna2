@@ -12,21 +12,6 @@ import { trackCommerceLead } from "@/lib/commerceTracking";
 import { products as staticProducts } from "@/data/products";
 import { useSiteTheme } from "@/context/SiteThemeContext";
 
-const categoryImageFallback: Record<string, string> = {
-  "Baling Machines": "/images/categories/balers.webp",
-  "Chaff Cutter": "/images/categories/chaff-cutters.webp",
-  "Construction Materials": "/images/categories/construction-equipment.webp",
-  Cultivator: "/images/categories/rotavators.webp",
-  "Harvester Attachments": "/images/categories/harvester-attachments.webp",
-  Ploughs: "/images/categories/ploughs.webp",
-  Rotovators: "/images/categories/rotavators.webp",
-  "Seed Drilling Equipment": "/images/categories/seed-drills.webp",
-  Sprayer: "/images/categories/sprayers.webp",
-  Thresher: "/images/categories/thresher.webp",
-  Weeder: "/images/categories/weeder.webp",
-  Wheels: "/images/categories/wheels.webp",
-};
-
 const ProductDetail = () => {
   const { id } = useParams();
   const { products, loading } = useProducts({ immediate: true });
@@ -59,7 +44,8 @@ const ProductDetail = () => {
   const formattedPrice = showProductPrices && product.price
     ? new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(product.price)
     : null;
-  const fallbackImage = categoryImageFallback[product.category] || "/favicon.png";
+  // A branded neutral image is safer than displaying a different machine.
+  const fallbackImage = "/favicon-128.png";
   const images = product.images?.length ? product.images : [product.image, ...(product.image2 ? [product.image2] : [])];
   const embed = getYouTubeEmbedUrl(product.youtubeUrl);
   const items = [...images.map(url => ({ type: "image" as const, url })), ...(embed ? [{ type: "video" as const, url: `${embed}?autoplay=${product.videoAutoplay ? 1 : 0}&mute=${product.videoMuted === false ? 0 : 1}&controls=1&playsinline=1&rel=0` }] : [])];

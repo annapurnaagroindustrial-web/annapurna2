@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { MapPin, Search, Tractor } from "lucide-react";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import { andhraPradeshServiceAreas, telanganaServiceAreas } from "@/data/serviceAreas";
-import { getLocationLandingPath, westGodavariLocations } from "@/data/westGodavariLocations";
+import { allLocationLandings, getLocationLandingPath } from "@/data/westGodavariLocations";
 
 const LocationGrid = ({ state, locations, query }: { state: string; locations: string[]; query: string }) => {
   const filtered = locations.filter((location) => location.toLowerCase().includes(query.toLowerCase()));
@@ -13,7 +13,9 @@ const LocationGrid = ({ state, locations, query }: { state: string; locations: s
     <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
       {filtered.map((location, index) => {
         const message = encodeURIComponent(`Hello Annapurna Agro Industries, I need agricultural equipment price and delivery information for ${location}, ${state}.`);
-        const landing = state === "Andhra Pradesh" ? westGodavariLocations.find((item) => item.name === location) : undefined;
+        const matchingLandings = allLocationLandings.filter((item) => item.name === location && (item.state || "Andhra Pradesh") === state);
+        const occurrence = locations.slice(0, index).filter((item) => item === location).length;
+        const landing = matchingLandings[occurrence] || matchingLandings[0];
         const className = "group flex min-h-12 items-center gap-2 rounded-lg border border-border bg-[#fbfaf6] px-3 py-2 text-sm font-semibold text-[#304b3c] transition hover:border-primary/30 hover:bg-primary/5 hover:text-primary";
         return landing
           ? <Link key={`${location}-${index}`} to={getLocationLandingPath(landing)} className={className}><MapPin className="h-4 w-4 shrink-0 text-[#bd8500]" />{location}</Link>
