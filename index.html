@@ -2,6 +2,42 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <!-- IQ200 Google Ads contact-click measurement -->
+    <script>
+      (function () {
+        var isPublicPage = function () {
+          return !/^\/(admin|login|account|checkout)(\/|$)/i.test(location.pathname);
+        };
+        var production = /^(www\.)?annapurnaagroindustries\.com$/i.test(location.hostname);
+        var test = !production && location.hostname.endsWith('.vercel.app') && new URLSearchParams(location.search).get('iq200_tracking_test') === '1';
+        if (!isPublicPage() || (!production && !test)) return;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+        if (production) {
+          var tag = document.createElement('script');
+          tag.async = true;
+          tag.src = 'https://www.googletagmanager.com/gtag/js?id=AW-17432287825';
+          document.head.appendChild(tag);
+          window.gtag('js', new Date());
+          window.gtag('config', 'AW-17432287825', {allow_ad_personalization_signals: false});
+        }
+        document.addEventListener('click', function (event) {
+          if (!isPublicPage() || !event.isTrusted) return;
+          var link = event.target instanceof Element && event.target.closest('a[href]');
+          if (!link) return;
+          var url;
+          try { url = new URL(link.href, location.href); } catch (_) { return; }
+          var label;
+          if (url.protocol === 'tel:' && /^(91)?9885291682$/.test(url.pathname.replace(/\D/g, ''))) {
+            label = '_3oOCMaF9codENG0rvhA';
+          } else if (url.protocol === 'https:' && ((url.hostname === 'wa.me' && /^\/919885291682\/?$/.test(url.pathname)) || (['api.whatsapp.com', 'web.whatsapp.com'].includes(url.hostname) && url.searchParams.get('phone') === '919885291682'))) {
+            label = 'fXXYCMfB9codENG0rvhA';
+          }
+          if (label) window.gtag('event', 'conversion', {send_to: 'AW-17432287825/' + label, value: 1.0, currency: 'INR', transport_type: 'beacon'});
+        }, true);
+      })();
+    </script>
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Farm Machinery Manufacturer India | Annapurna Agro</title>
     <meta name="description" content="Buy tractor-mounted sprayers, rotavators, ploughs, cultivators and balers from Annapurna Agro Industries, with service and enquiries across India.">
