@@ -8,11 +8,11 @@ const b64 = x => Buffer.from(JSON.stringify(x)).toString('base64url');
 let cached;
 async function token() {
   if(cached && cached.exp > Date.now()+60000) return cached.value;
-  const a = JSON.parse(process.env.GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON || '{}');
-  if(a.type !== 'service_account' || a.client_email !== EMAIL || !a.private_key) throw Error('credential');
+  let a; try { a = JSON.parse(process.env.GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON || '{}'); } catch { throw Error('credential'); }
+  if(!a || a.type !== 'service_account' || a.client_email !== EMAIL || !a.private_key) throw Error('credential');
   const now = Math.floor(Date.now()/1000);
   const unsigned = b64({alg:'RS256',typ:'JWT'})+'.'+b64({iss:EMAIL,scope:'https://www.googleapis.com/auth/spreadsheets',aud:tokenUrl,iat:now,exp:now+3600});
-  const assertion = unsigned+'.'+createSign('RSA-SHA256').update(unsigned).end().sign(a.private_key,'base64url');
+  let assertion; try { assertion = unsigned+'.'+createSign('RSA-SHA256').update(unsigned).end().sign(a.private_key,'base64url'); } catch { throw Error('credential'); }
   const response=await fetch(tokenUrl,{method:'POST',body:new URLSearchParams({grant_type:'urn:ietf:params:oauth:grant-type:jwt-bearer',assertion}),signal:AbortSignal.timeout(12000)});
   if(!response.ok) throw Error('auth');
   const result=await response.json(); if(!result.access_token) throw Error('auth');
@@ -50,5 +50,5 @@ export default async function handler(req,res) {
     await saveRow(p);
     const label=process.env.ENQUIRY_CONVERSION_LABEL||'';
     return res.status(200).json({ok:true,id:p.id,...(production&&p.measurementConsent&&/^[A-Za-z0-9_-]+$/.test(label)?{conversionLabel:label}:{})});
-  }catch(err){const stage=(['credential','auth','sheet_access','append'].includes(err?.message)||/^sheet_access_[0-9]{3}_[A-Z_]+$/.test(err?.message||''))?err.message:'connection';return res.status(502).json({ok:false,...(!production?{stage}:{})});}
+  }catch(err){const stage=(['credential','auth','sheet_access','append'].includes(err?.message)||/^sheet_access_[0-9]{3}_[A-Z_]+$/.test(err?.message||''))?err.message:'connection';console.warn('farmer-enquiry save failed:',stage);return res.status(502).json({ok:false,...(!production?{stage}:{})});}
 }
