@@ -23,7 +23,7 @@ async function saveRow(p) {
   const opts={headers:{Authorization:authorization},signal:AbortSignal.timeout(12000)};
   // Only read lead IDs for duplicate detection, never return them to the browser.
   const check=await fetch(base+encodeURIComponent("'Website Enquiries'!A2:A"),opts);
-  if(!check.ok) throw Error('sheet_access');
+  if(!check.ok){const error=await check.json().catch(()=>({}));const reason=(error.error?.details||[]).find(d=>d.reason)?.reason||error.error?.status||'UNKNOWN';throw Error('sheet_access_'+check.status+'_'+String(reason).replace(/[^A-Z_]/g,''));}
   const ids=(await check.json()).values||[];
   if(ids.some(r=>r[0]===p.id)) return;
   const c=p.measurementConsent, t=p.test;
@@ -50,5 +50,5 @@ export default async function handler(req,res) {
     await saveRow(p);
     const label=process.env.ENQUIRY_CONVERSION_LABEL||'';
     return res.status(200).json({ok:true,id:p.id,...(production&&p.measurementConsent&&/^[A-Za-z0-9_-]+$/.test(label)?{conversionLabel:label}:{})});
-  }catch(err){const stage=['credential','auth','sheet_access','append'].includes(err?.message)?err.message:'connection';return res.status(502).json({ok:false,...(!production?{stage}:{})});}
+  }catch(err){const stage=(['credential','auth','sheet_access','append'].includes(err?.message)||/^sheet_access_[0-9]{3}_[A-Z_]+$/.test(err?.message||''))?err.message:'connection';return res.status(502).json({ok:false,...(!production?{stage}:{})});}
 }
