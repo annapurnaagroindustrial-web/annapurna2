@@ -70,7 +70,7 @@ const Footer = () => {
 
       <div className="site-footer__bottom">
         <div className="container">
-          <span>© 2025 Annapurna Agro Industries. {t("footer.rights")}</span>
+          <span>© 2025 Annapurna Agro Industries. {t("footer.rights")} · <a href="/privacy-policy.html">Privacy Policy</a></span>
           <span>{t("footer.developed")} <a href="https://octaleads.com" target="_blank" rel="noopener noreferrer">Octaleads Pvt. Ltd.</a></span>
         </div>
       </div>
