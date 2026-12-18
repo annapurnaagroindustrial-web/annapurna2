@@ -27,7 +27,7 @@ async function saveRow(p) {
   const ids=(await check.json()).values||[];
   if(ids.some(r=>r[0]===p.id)) return;
   const c=p.measurementConsent, t=p.test;
-  const row=[p.id,new Date().toISOString(),p.name,p.mobile,p.district,p.mandal,p.product,t?'Website TEST':(c?p.utm_source||'Website':'Website'),c?p.utm_campaign||'':'',c?p.utm_content||'':'',c?p.gclid||'':'',c?p.gbraid||'':'',c?p.wbraid||'':'',c?'Yes':'No',t?'TEST - do not call':(p.contactConsent?'New enquiry':'No callback consent - do not call'),'','','','','',t?'Automated dummy submission; not a lead':(p.contactConsent?'Callback consent: Yes':'Callback consent: No')];
+  const row=[p.id,new Date(Date.now()+330*60000).toISOString().slice(0,19).replace('T',' ')+' IST',p.name,p.mobile,p.district,p.mandal,p.product,t?'Website TEST':(c?p.utm_source||'Website':'Website'),c?p.utm_campaign||'':'',c?p.utm_content||'':'',c?p.gclid||'':'',c?p.gbraid||'':'',c?p.wbraid||'':'',c?'Yes':'No',t?'TEST - do not call':(p.contactConsent?'New enquiry':'No callback consent - do not call'),'','','','','',t?'Automated dummy submission; not a lead':(p.contactConsent?'Callback consent: Yes':'Callback consent: No')];
   const result=await fetch(base+encodeURIComponent("'Website Enquiries'!A:U")+':append?valueInputOption=RAW&insertDataOption=INSERT_ROWS',{...opts,method:'POST',headers:{...opts.headers,'Content-Type':'application/json'},body:JSON.stringify({values:[row]})});
   if(!result.ok) throw Error('append');
   if((await result.json()).updates?.updatedRows!==1) throw Error('append');
