@@ -27,7 +27,7 @@ async function saveRow(p) {
   const ids=(await check.json()).values||[];
   if(ids.some(r=>r[0]===p.id)) return;
   const c=p.measurementConsent, t=p.test;
-  const row=[p.id,new Date().toISOString(),p.name,p.mobile,p.district,p.mandal,p.product,t?'Website TEST':(c?p.utm_source||'Website':'Website'),c?p.utm_campaign||'':'',c?p.utm_content||'':'',c?p.gclid||'':'',c?p.gbraid||'':'',c?p.wbraid||'':'',c?'Yes':'No',t?'TEST - do not call':'New enquiry','','','','','',t?'Automated dummy submission; not a lead':''];
+  const row=[p.id,new Date().toISOString(),p.name,p.mobile,p.district,p.mandal,p.product,t?'Website TEST':(c?p.utm_source||'Website':'Website'),c?p.utm_campaign||'':'',c?p.utm_content||'':'',c?p.gclid||'':'',c?p.gbraid||'':'',c?p.wbraid||'':'',c?'Yes':'No',t?'TEST - do not call':(p.contactConsent?'New enquiry':'No callback consent - do not call'),'','','','','',t?'Automated dummy submission; not a lead':(p.contactConsent?'Callback consent: Yes':'Callback consent: No')];
   const result=await fetch(base+encodeURIComponent("'Website Enquiries'!A:U")+':append?valueInputOption=RAW&insertDataOption=INSERT_ROWS',{...opts,method:'POST',headers:{...opts.headers,'Content-Type':'application/json'},body:JSON.stringify({values:[row]})});
   if(!result.ok) throw Error('append');
   if((await result.json()).updates?.updatedRows!==1) throw Error('append');
@@ -40,11 +40,11 @@ export default async function handler(req,res) {
   if(req.headers.origin!=='https://'+host || !String(req.headers['content-type']||'').startsWith('application/json'))return res.status(403).json({ok:false});
   try {
     const b=typeof req.body==='string'?JSON.parse(req.body):req.body;
-    if(!b||JSON.stringify(b).length>5000||!(/^[a-f0-9-]{36}$/).test(b.id||'')||b.website||b.contactConsent!==true)return res.status(400).json({ok:false});
+    if(!b||JSON.stringify(b).length>5000||!(/^[a-f0-9-]{36}$/).test(b.id||'')||b.website)return res.status(400).json({ok:false});
     const test=b.test===true;
     if(production ? (test||process.env.ENQUIRY_LIVE!=='true'||!(/^(www\.)?annapurnaagroindustries\.com$/i).test(host)) : (!test||b.id!==TEST_ID))return res.status(403).json({ok:false});
     const trim=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'';
-    const p={id:b.id,name:test?'TEST Website Enquiry':trim(b.name,100),mobile:test?'0000000000':trim(b.mobile,10),district:test?'TEST District':trim(b.district,80),mandal:test?'TEST Mandal':trim(b.mandal,80),product:test?'Sprayer':b.product,measurementConsent:!test&&b.measurementConsent===true,test};
+    const p={id:b.id,name:test?'TEST Website Enquiry':trim(b.name,100),mobile:test?'0000000000':trim(b.mobile,10),district:test?'TEST District':trim(b.district,80),mandal:test?'TEST Mandal':trim(b.mandal,80),product:test?'Sprayer':b.product,contactConsent:!test&&b.contactConsent===true,measurementConsent:!test&&b.measurementConsent===true,test};
     if(!p.name||!p.district||!p.mandal||!['Slasher','Shredder','Sprayer','Other'].includes(p.product)||(!test&&!/^[6-9]\d{9}$/.test(p.mobile)))return res.status(400).json({ok:false});
     if(p.measurementConsent)for(const k of ['gclid','gbraid','wbraid','utm_source','utm_medium','utm_campaign','utm_content'])p[k]=trim(b[k],200);
     await saveRow(p);
