@@ -1,6 +1,35 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <!-- Google Ads website contact clicks -->
+    <script>
+      (() => {
+        const host = window.location.hostname;
+        if (host !== 'annapurnaagroindustries.com' && host !== 'www.annapurnaagroindustries.com') return;
+
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', 'AW-17432287825');
+        const tag = document.createElement('script');
+        tag.async = true;
+        tag.src = 'https://www.googletagmanager.com/gtag/js?id=AW-17432287825';
+        document.head.appendChild(tag);
+
+        const whatsappHosts = new Set(['wa.me', 'api.whatsapp.com', 'web.whatsapp.com']);
+        document.addEventListener('click', (event) => {
+          const link = event.target instanceof Element && event.target.closest('a[href]');
+          if (!link) return;
+          let destination;
+          if (link.protocol === 'tel:') {
+            destination = 'AW-17432287825/_3oOCMaF9codENG0rvhA';
+          } else if (link.protocol === 'https:' && whatsappHosts.has(link.hostname)) {
+            destination = 'AW-17432287825/fXXYCMfB9codENG0rvhA';
+          }
+          if (destination) window.gtag('event', 'conversion', { send_to: destination });
+        }, true);
+      })();
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Agricultural Equipment Manufacturer in India | Annapurna Agro Industries</title>
