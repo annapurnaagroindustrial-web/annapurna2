@@ -45,7 +45,7 @@ export default async function handler(req,res) {
     if(production ? (test||process.env.ENQUIRY_LIVE!=='true'||!(/^(www\.)?annapurnaagroindustries\.com$/i).test(host)) : (!test||b.id!==TEST_ID))return res.status(403).json({ok:false});
     const trim=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'';
     const p={id:b.id,name:test?'TEST Website Enquiry':trim(b.name,100),mobile:test?'0000000000':trim(b.mobile,10),district:test?'TEST District':trim(b.district,80),mandal:test?'TEST Mandal':trim(b.mandal,80),product:test?'Sprayer':b.product,contactConsent:!test&&b.contactConsent===true,measurementConsent:!test&&b.measurementConsent===true,test};
-    if(!p.name||!p.district||!p.mandal||!['Slasher','Shredder','Sprayer','Other'].includes(p.product)||(!test&&!/^[6-9]\d{9}$/.test(p.mobile)))return res.status(400).json({ok:false});
+    if(!p.name||!p.district||!p.mandal||!['Slasher','Shredder','Sprayer','Rotovator','Other'].includes(p.product)||(!test&&!/^[6-9]\d{9}$/.test(p.mobile)))return res.status(400).json({ok:false});
     if(p.measurementConsent)for(const k of ['gclid','gbraid','wbraid','utm_source','utm_medium','utm_campaign','utm_content'])p[k]=trim(b[k],200);
     await saveRow(p);
     const label=process.env.ENQUIRY_CONVERSION_LABEL||'';
